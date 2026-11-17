@@ -57,7 +57,7 @@ export const SaldoProdutoParticipante = ({ produtoParticipanteSaldo, chancesSald
         </div>
 
       </div>
-      <div className="saldo-bg-secondary  ">
+      <div className="saldo-bg-sec  ">
         <p className="text-center  text-base pb-4 ">
           Acumulados por <span className="text-sec-700">produtos participantes</span>
         </p>

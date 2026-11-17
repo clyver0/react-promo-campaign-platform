@@ -143,7 +143,7 @@ function App() {
                 >
                   <div
                     className={`wrapper-internas ${
-                      !isPrimaryPage ? " bg-secondary shadow-none" : "bg-primary"
+                      !isPrimaryPage ? " bg-sec shadow-none" : "bg-pri"
                     }`}
                   >
                     <section

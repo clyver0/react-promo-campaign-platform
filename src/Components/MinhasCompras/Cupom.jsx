@@ -57,7 +57,7 @@ const CupomDetails = ({ cupom, dataCadastro, animate }) => (
       initial={{ height: 0, opacity: 1 }}
       animate={animate}
       exit={{ height: 0, opacity: 1 }}
-      className={`${animate.height === "auto" ? "flex" : "hidden"} flex-col text-2xs rounded-b-md bg-secondary-100/10 px-4`}
+      className={`${animate.height === "auto" ? "flex" : "hidden"} flex-col text-2xs rounded-b-md bg-sec-100/10 px-4`}
     >
       <div
         className="flex-col text-sm pb-4 px-4 pt-4 "

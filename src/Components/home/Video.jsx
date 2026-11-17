@@ -11,7 +11,7 @@ export const Video = ({ linkVideo }) => {
     <section
     ref={ref}
       id="video"
-      className="section-home rounded-secondary-md bg-primary video-section "
+      className="section-home rounded-secondary-md bg-pri video-section "
     >
       <Detalhe
         type="2-pri"

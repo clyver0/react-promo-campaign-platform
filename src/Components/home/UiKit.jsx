@@ -10,14 +10,14 @@ export const UiKit = () => (
 
     <div className="text-white flex flex-col gap-4 rounded-3xl">
       <span className="bg-black p-2 font-title">Colors</span>
-      <div className="p-2 bg-primary-100  ">color-primary-100</div>
-      <div className="p-2 bg-primary-300 ">color-primary-300</div>
+      <div className="p-2 bg-pri-100  ">color-primary-100</div>
+      <div className="p-2 bg-pri-300 ">color-primary-300</div>
       <div className="p-2 bg-pri-main ">color-primary-500</div>
-      <div className="p-2 bg-primary-700 ">color-primary-700</div>
-      <div className="p-2 bg-primary-900 ">color-primary-900</div>
-      <div className="p-2 bg-secondary-100 ">color-secondary-100</div>
-      <div className="p-2 bg-secondary-300 ">color-secondary-300</div>
-      <div className="p-2 bg-secondary-500 ">color-secondary-500</div>
+      <div className="p-2 bg-pri-700 ">color-primary-700</div>
+      <div className="p-2 bg-pri-900 ">color-primary-900</div>
+      <div className="p-2 bg-sec-100 ">color-secondary-100</div>
+      <div className="p-2 bg-sec-300 ">color-secondary-300</div>
+      <div className="p-2 bg-sec-500 ">color-secondary-500</div>
       <div className="p-2 bg-sec-main ">color-secondary-700</div>
       <div className="p-2 bg-sec-main ">color-secondary-900</div>
     </div>
@@ -88,20 +88,20 @@ export const UiKit = () => (
     <div className="text-white flex flex-col gap-4 rounded-3xl">
       <span className="bg-black p-2 font-title">Bgs</span>
 
-      <div className="border-4 border-white w-[80vw] h-screen bg-primary ">
-        bg-primary
+      <div className="border-4 border-white w-[80vw] h-screen bg-pri ">
+        bg-pri
       </div>
-      <div className="border-4 border-white w-[80vw] h-screen bg-secondary ">
-        bg-secondary
+      <div className="border-4 border-white w-[80vw] h-screen bg-sec ">
+        bg-sec
       </div>
-      <div className="border-4 border-white w-[80vw] h-screen bg-accent ">
-        bg-accent
+      <div className="border-4 border-white w-[80vw] h-screen bg-acc ">
+        bg-acc
       </div>
     </div>
 
     <div className="text-white flex w-full flex-col gap-4 rounded-3xl">
       <span className="bg-black p-2 font-title">Buttons</span>
-      <div className="bg-primary items-center justify-center p-2 flex w-full flex-col gap-4 rounded-3xl">
+      <div className="bg-pri items-center justify-center p-2 flex w-full flex-col gap-4 rounded-3xl">
         <Button color="primary" fill="solid">
           texto
         </Button>
@@ -112,7 +112,7 @@ export const UiKit = () => (
           texto
         </Button>
       </div>
-      <div className=" bg-secondary items-center justify-center p-2 flex w-full flex-col gap-4 rounded-3xl">
+      <div className=" bg-sec items-center justify-center p-2 flex w-full flex-col gap-4 rounded-3xl">
         <Button color="secondary" fill="solid">
           texto
         </Button>

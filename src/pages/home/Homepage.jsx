@@ -68,13 +68,13 @@ export const Homepage = () => {
   }, []);
 
   return (
-    <main id="homepage" className="flex flex-col-reverse -space-y-16">
+    <main id="homepage" className="flex flex-col-reverse ">
       <Video linkVideo={"https://www.youtube.com/embed/kQWkOsxds2w"}/>
       {/* {siteVideo && <Video linkVideo={siteVideo} />} */}
 
       <Premios shadow={false} />
       <ComoParticipar />
-      {/* <UiKit/> */}
+      <UiKit/>
       <Hero />
 
       {!isMobile && <div />}

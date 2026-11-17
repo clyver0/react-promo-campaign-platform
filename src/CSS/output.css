@@ -2925,7 +2925,7 @@ body {
   background-color: rgb(249 131 17 / var(--tw-bg-opacity));
 }
 
-.bg-primary {
+.bg-pri {
   --tw-bg-opacity: 1;
   background-color: rgb(249 131 17 / var(--tw-bg-opacity));
 }
@@ -2975,7 +2975,7 @@ body {
   background-color: rgb(200 30 30 / var(--tw-bg-opacity));
 }
 
-.bg-secondary {
+.bg-sec {
   --tw-bg-opacity: 1;
   background-color: rgb(65 64 66 / var(--tw-bg-opacity));
 }

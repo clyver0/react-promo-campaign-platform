@@ -11,7 +11,7 @@ export const ComprasConsecutivas = ({ redes }) => {
   return (
     <div
       id="meus-cupons"
-      className="bg-primary text-center text-sm text-saldo-text p-4 shadow-medium-md justify-center flex flex-col items-center text-white relative "
+      className="bg-pri text-center text-sm text-saldo-text p-4 shadow-medium-md justify-center flex flex-col items-center text-white relative "
     >
       <h2 className="flex gap-2 font-black">Compras Consecutivas* </h2>
       <Swiper
@@ -50,7 +50,7 @@ export const ComprasConsecutivas = ({ redes }) => {
             className="!flex items-center justify-center !h-fit"
           >
             {}
-            <div className="bg-primary-gradient-linear rounded-sm shadow-medium-md w-full p-4 m-4 h-fit">
+            <div className="bg-pri-gradient-linear rounded-sm shadow-medium-md w-full p-4 m-4 h-fit">
               <h3 className="font-black text-sec-700 mb-3 line-clamp-2">
                 {loja.nome_fantasia}
               </h3>

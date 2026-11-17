@@ -36,7 +36,7 @@ export const MenuInterno = ({ width = '379px' }) => {
 
   return (
     <aside
-      className={`lg:flex w-auto hidden relative flex-col bg-primary pt-0 divide-y divide-menu items-start transition-all duration-100 font-title uppercase rounded-lg mt-8  shadow-primary border-2 border-[#fff58395]`}
+      className={`lg:flex w-auto hidden relative flex-col bg-pri pt-0 divide-y divide-menu items-start transition-all duration-100 font-title uppercase rounded-lg mt-8  shadow-primary border-2 border-[#fff58395]`}
       style={{ width }}
     >
       <div className='flex flex-col w-full   p-6 mt-'>
@@ -49,13 +49,13 @@ export const MenuInterno = ({ width = '379px' }) => {
             <Fragment key={index}>
               <div
                 className={`pb-2 text-center px-3 rounded-full ${active === link.link
-                    ? 'text-sec-700 hover:text-sec-700 active:text-sec-700 hover:drop-shadow-medium-sm bg-primary-gradient-linear rounded-xl drop-shadow-medium-sm transition-all duration-100'
-                    : 'text-white hover:text-pri-700 active:bg-primary-gradient-linear active:bg-clip-text active:text-transparent active:drop-shadow-medium-sm'
+                    ? 'text-sec-700 hover:text-sec-700 active:text-sec-700 hover:drop-shadow-medium-sm bg-pri-gradient-linear rounded-xl drop-shadow-medium-sm transition-all duration-100'
+                    : 'text-white hover:text-pri-700 active:bg-pri-gradient-linear active:bg-clip-text active:text-transparent active:drop-shadow-medium-sm'
                   }`}
               >
                 <Link
                   to={link.link}
-                  className='text-xl whitespace-nowrap active:bg-primary-gradient-linear active:bg-clip-text font-black transition-all duration-200 active:drop-shadow-medium-sm'
+                  className='text-xl whitespace-nowrap active:bg-pri-gradient-linear active:bg-clip-text font-black transition-all duration-200 active:drop-shadow-medium-sm'
                   style={{ borderRadius: 10 }}
                 >
                   {link.name}
@@ -67,7 +67,7 @@ export const MenuInterno = ({ width = '379px' }) => {
           ))}
         <button
           onClick={logout}
-          className='text-lg font-black text-white px-2 py-2 w-full cursor-pointer uppercase flex justify-end align-middle gap-3 active:bg-primary-gradient-linear active:bg-clip-text active:text-transparent  hover:text-pri-700 transition active:drop-shadow-medium-sm'
+          className='text-lg font-black text-white px-2 py-2 w-full cursor-pointer uppercase flex justify-end align-middle gap-3 active:bg-pri-gradient-linear active:bg-clip-text active:text-transparent  hover:text-pri-700 transition active:drop-shadow-medium-sm'
         >
           Sair
         </button>

@@ -22,7 +22,7 @@ export const Accordion = ({
   };
 
   return (
-    <div className='flex flex-col text-center rounded-lg border-2 bg-primary p-4'>
+    <div className='flex flex-col text-center rounded-lg border-2 bg-pri p-4'>
       
       <button
         className={`${backgroundColor} text-center w-full text-${textColor} flex justify-between items-center font-bold  text-duvidas-details uppercase gap-2 ${className}`}

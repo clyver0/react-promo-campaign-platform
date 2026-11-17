@@ -15,7 +15,7 @@ export const Card = ({
   // Definição de cores com base na variante
   const variantStyles = {
     default: "bg-white",
-    premios: "bg-primary-gradient-linear",
+    premios: "bg-pri-gradient-linear",
   };
 
   return (

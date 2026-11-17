@@ -10,13 +10,13 @@
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     font-variant-ligatures: none;
-    @apply bg-primary bg-cover bg-center bg-no-repeat bg-fixed font-paragraph text-white;
+    @apply bg-pri bg-cover bg-center bg-no-repeat font-paragraph text-white;
   }
 
-  .bg-primary,
-  .bg-secondary,
-  .bg-accent {
-    @apply bg-cover bg-center bg-no-repeat bg-fixed font-paragraph;
+  .bg-pri,
+  .bg-sec,
+  .bg-acc {
+    @apply bg-cover bg-center bg-no-repeat font-paragraph;
   }
 
 
@@ -29,7 +29,7 @@
   }
 
   .section-home {
-    @apply bg-cover bg-center bg-no-repeat bg-fixed overflow-hidden gap-12 md:gap-16 md:p-16 px-4 py-12 h-auto flex flex-col justify-center items-center relative rounded-b-4xl  pt-32 md:pt-32;
+    @apply bg-cover bg-center bg-no-repeat overflow-hidden gap-12 md:gap-16 md:p-16 px-4 py-12 h-auto flex flex-col justify-center items-center relative;
   }
 
   .wrapper-home {
@@ -38,15 +38,15 @@
 
   .section-home-primary,
   .section-home-secondary {
-    @apply bg-cover bg-no-repeat bg-center bg-fixed font-paragraph;
+    @apply bg-cover bg-no-repeat bg-center font-paragraph;
   }
 
   .section-home-primary {
-    @apply bg-primary bg-cover bg-center bg-no-repeat bg-fixed shadow-cont-mix-pri;
+    @apply bg-pri bg-cover bg-center bg-no-repeat shadow-cont-mix-pri;
   }
 
   .section-home-secondary {
-    @apply bg-secondary bg-cover bg-center bg-no-repeat bg-fixed shadow-cont-mix-sec;
+    @apply bg-sec bg-cover bg-center bg-no-repeat shadow-cont-mix-sec;
   }
 
   .section-internas {
@@ -79,7 +79,7 @@
   }
 
   .container-main {
-    @apply w-full text-center rounded-xl justify-center backdrop-blur-lg items-center flex flex-col gap-8 max-w-4xl px-4 py-8 md:p-8 bg-none bg-fixed bg-cover bg-no-repeat;
+    @apply w-full text-center rounded-xl justify-center backdrop-blur-lg items-center flex flex-col gap-8 max-w-4xl px-4 py-8 md:p-8 bg-none bg-cover bg-no-repeat;
   }
   .container-primary {
     @apply text-pri-text bg-cont-bg-pri shadow-cont-mix-sec;

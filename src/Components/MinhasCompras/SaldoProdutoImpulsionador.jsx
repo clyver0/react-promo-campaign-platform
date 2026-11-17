@@ -9,7 +9,7 @@ export const SaldoProdutoImpulsionador = ({ chancesSaldoImpulsionador }) => {
 
         <p className="w-full  flex gap-2  items-center ">
 
-          <span className="font-extrabold font-paragraph text-base md:text-lg  "> Ganhe <b className=" saldo-details-text">8 números da sorte</b> e <b className=" saldo-details-text">8  chances </b>a cada <b className=" saldo-details-text">produtos impulsionador</b>  </span><span className="bg-secondary bg-cover h-8 w-8 rounded-full flex items-center justify-center aspect-square"> <BiSolidStar className="text-sec-700" /></span>       </p>
+          <span className="font-extrabold font-paragraph text-base md:text-lg  "> Ganhe <b className=" saldo-details-text">8 números da sorte</b> e <b className=" saldo-details-text">8  chances </b>a cada <b className=" saldo-details-text">produtos impulsionador</b>  </span><span className="bg-sec bg-cover h-8 w-8 rounded-full flex items-center justify-center aspect-square"> <BiSolidStar className="text-sec-700" /></span>       </p>
         <p className=" "> *Válido após acumular ao menos R$100,00.
         </p>
 
@@ -17,7 +17,7 @@ export const SaldoProdutoImpulsionador = ({ chancesSaldoImpulsionador }) => {
 
 
       </div>
-      <div className="saldo-bg-secondary  ">
+      <div className="saldo-bg-sec  ">
         <p className="text-center  pb-2 ">
           Acumulados por <span className="text-sec-700">produtos impulsionadores</span>
         </p>
