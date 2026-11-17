@@ -1,0 +1,18 @@
+export const marcas = [
+  { src: "/images/home/festival/marcas/powerade.webp", alt: "Powerade" },
+  { src: "/images/home/festival/marcas/ades.webp", alt: "Ades" },
+  { src: "/images/home/festival/marcas/del-valle-kapo.webp", alt: "Del Valle Kapo" },
+  { src: "/images/home/festival/marcas/del-valle.webp", alt: "Del Valle" },
+  { src: "/images/home/festival/marcas/sprite.webp", alt: "Sprite" },
+  { src: "/images/home/festival/marcas/schweppes.webp", alt: "Schweppes" },
+  { src: "/images/home/festival/marcas/absolut-sprite.webp", alt: "Absolut Sprite" },
+  { src: "/images/home/festival/marcas/sch-mixed.webp", alt: "Schweppes Mixed" },
+  { src: "/images/home/festival/marcas/jack-daniels.webp", alt: "Jack Daniel's" },
+  { src: "/images/home/festival/marcas/cerpa.webp", alt: "Cerpa" },
+  { src: "/images/home/festival/marcas/therezopolis.webp", alt: "Therezópolis" },
+  { src: "/images/home/festival/marcas/estrella.webp", alt: "Estrella Galicia" },
+  { src: "/images/home/festival/marcas/1906.webp", alt: "1906" },
+  { src: "/images/home/festival/marcas/eisenbahn.webp", alt: "Eisenbahn" },
+  { src: "/images/home/festival/marcas/sol.webp", alt: "Sol" },
+  { src: "/images/home/festival/marcas/bavaria.webp", alt: "Bavaria" },
+];

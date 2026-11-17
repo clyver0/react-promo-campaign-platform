@@ -1,0 +1,35 @@
+@layer components {
+  .cp-sombra {
+    filter: drop-shadow(0 0.4em 0 #5b3f15) drop-shadow(0 0.4em 5em var(--color-pri-900));
+  }
+
+  .cp-numero {
+    @apply max-lg:-translate-x-[0.12em];
+  }
+
+  .cp-ouro {
+    @apply -mx-[0.08em] px-[0.08em] font-extrabold italic leading-none tracking-[0.01em] text-sec-500;
+    background-image: linear-gradient(
+      183deg,
+      #fdfcd0 0%,
+      var(--color-sec-500) 6.5%,
+      var(--color-sec-100) 22%,
+      #fff 35%,
+      var(--color-sec-500) 50%,
+      #fff 63%,
+      var(--color-sec-100) 76%,
+      var(--color-sec-500) 88%,
+      var(--color-sec-100) 100%
+    );
+    -webkit-text-stroke: 0.02em #aa702c;
+    paint-order: stroke fill;
+  }
+
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    .cp-ouro {
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+  }
+}

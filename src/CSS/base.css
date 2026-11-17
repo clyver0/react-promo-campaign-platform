@@ -1,0 +1,93 @@
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 60px;
+  }
+
+  body {
+    -webkit-text-size-adjust: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-variant-ligatures: none;
+    @apply bg-primary bg-cover bg-center bg-no-repeat bg-fixed font-paragraph text-white;
+  }
+
+  .bg-primary,
+  .bg-secondary,
+  .bg-accent {
+    @apply bg-cover bg-center bg-no-repeat bg-fixed font-paragraph;
+  }
+
+
+  .font-paragraph {
+    @apply  font-normal;
+  }
+
+  .font-title {
+    @apply  font-black;
+  }
+
+  .section-home {
+    @apply bg-cover bg-center bg-no-repeat bg-fixed overflow-hidden gap-12 md:gap-16 md:p-16 px-4 py-12 h-auto flex flex-col justify-center items-center relative rounded-bl-xl rounded-br-4xl  pt-32 md:pt-32;
+  }
+
+  .wrapper-home {
+    @apply max-w-8xl  gap-8 md:gap-12  h-auto flex flex-col justify-center items-center w-full;
+  }
+
+  .section-home-primary,
+  .section-home-secondary {
+    @apply bg-cover bg-no-repeat bg-center bg-fixed font-paragraph;
+  }
+
+  .section-home-primary {
+    @apply bg-primary bg-cover bg-center bg-no-repeat bg-fixed shadow-neon-md;
+  }
+
+  .section-home-secondary {
+    @apply bg-secondary bg-cover bg-center bg-no-repeat bg-fixed shadow-lg;
+  }
+
+  .section-internas {
+    @apply pt-28 md:pt-36  md:pb-14 px-4 md:px-14 flex flex-col w-full h-full;
+  }
+
+  .wrapper-internas {
+    @apply flex gap-8 w-full overflow-hidden relative rounded-b-4xl md:rounded-b-5xl min-h-screen h-full items-center  justify-center;
+  }
+
+  .content-internas {
+    @apply flex w-full flex-col justify-center items-center gap-4 md:gap-8 max-w-6xl;
+  }
+
+  .main-internas {
+    @apply flex gap-8 md:gap-10  flex-col justify-start items-center  relative pb-14 min-h-screen;
+  }
+
+  .rounded-secondary-md {
+    @apply rounded-2xl rounded-bl-4xl;
+  }
+  .rounded-secondary-sm {
+    @apply rounded-2xl rounded-bl-4xl;
+  }
+  .rounded-primary-md {
+    @apply rounded-2xl rounded-br-4xl;
+  }
+  .rounded-primary-sm {
+    @apply rounded-2xl rounded-br-4xl;
+  }
+
+  .container-main {
+    @apply w-full text-center rounded-xl justify-center backdrop-blur-lg items-center flex flex-col gap-8 max-w-4xl px-4 py-8 md:p-8 bg-none bg-fixed bg-cover bg-no-repeat;
+  }
+  .container-primary {
+    @apply text-pri-text bg-cont-bg-pri [box-shadow:var(--shadow-cont-sec),var(--shadow-cont-pri-blur)];
+  }
+  .container-secondary {
+    @apply text-sec-text bg-cont-bg-sec [box-shadow:var(--shadow-cont-sec),var(--shadow-cont-sec-blur)];
+  }
+  .container-reverse {
+    @apply rounded-t-5xl rounded-b-xl md:rounded-t-5xl md:rounded-b-2xl;
+  }
+}

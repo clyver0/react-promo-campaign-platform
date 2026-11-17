@@ -1,0 +1,48 @@
+{
+  "name": "front-homologacao",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "vite",
+    "dev": "vite",
+    "build": "vite build",
+    "images:webp": "node scripts/images-webp.mjs",
+    "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.101.4",
+    "axios": "^1.6.7",
+    "flowbite": "^4.0.0",
+    "imask": "^7.3.0",
+    "motion": "^12.23.24",
+    "qr-scanner": "^1.4.2",
+    "react": "^19.2.8",
+    "react-cookie": "^7.1.4",
+    "react-dom": "^19.2.8",
+    "react-icons": "^5.5.0",
+    "react-intersection-observer": "^9.5.3",
+    "react-modal": "^3.16.1",
+    "react-pdf": "^9.2.1",
+    "react-router-dom": "^7.18.2",
+    "react-router-hash-link": "^2.4.3",
+    "react-scroll-parallax": "^3.4.5",
+    "sweetalert2": "^11.6.13",
+    "sweetalert2-react-content": "^5.0.7",
+    "swiper": "^14.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.17",
+    "@vitejs/plugin-react": "^5.1.1",
+    "eslint": "^8.57.1",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "eslint-plugin-react-refresh": "^0.4.5",
+    "postcss": "^8.5.6",
+    "sharp": "^0.35.5",
+    "tailwindcss": "^4.1.17",
+    "tailwindcss-animated": "^1.0.1",
+    "vite": "^7.2.2",
+    "vite-plugin-javascript-obfuscator": "^3.1.0"
+  }
+}

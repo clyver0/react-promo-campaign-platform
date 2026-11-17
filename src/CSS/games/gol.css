@@ -1,0 +1,29 @@
+.campo-gol{
+  position: relative;
+  display:flex;
+  justify-content:center;
+}
+
+.campo-img {
+  width: 650px;
+  height: 100%;
+  object-fit: cover;
+
+}
+
+.alvo{
+  position:absolute;
+  width:10%;
+  max-width: 40px;
+  cursor:pointer;
+}
+
+.alvo-1 { bottom:40%; left:9%; }
+.alvo-2 { bottom:57%; left:9%; }
+.alvo-3 { top:19%; left:9%; }
+
+.alvo-4 { top:19%; left:46%; }
+
+.alvo-5 { bottom:40%; right:9%; }
+.alvo-6 { bottom:57%; right:9%; }
+.alvo-7 { top:19%; right:9%; }

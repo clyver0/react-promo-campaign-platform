@@ -1,0 +1,188 @@
+@font-face {
+  font-family: "Lufga";
+  src: url("/fonts/LufgaRegular.ttf");
+  font-weight: 500;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Lufga";
+  src: url("/fonts/LufgaBold.ttf");
+  font-weight: 600;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Lufga";
+  src: url("/fonts/LufgaBlack.ttf");
+  font-weight: 700;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Lufga";
+  src: url("/fonts/LufgaBold.ttf");
+  font-weight: 800;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Lufga";
+  src: url("/fonts/LufgaBlack.ttf");
+  font-weight: 900;
+  font-display: swap;
+  font-style: normal;
+}
+
+@theme static {
+  /* Fontes */
+
+  --font-paragraph: "Lufga", sans-serif;
+  --font-title: "Lufga", sans-serif;
+  /* Colors */
+
+  --color-sec-100: #f3f4b3;
+  --color-sec-300: #e5cd78;
+  --color-sec-500: #e3c152;
+  --color-sec-700: #af8632;
+  --color-sec-900: #8e6321;
+
+  --color-pri-100: #d0d6ec;
+  --color-pri-700: #0b1d61;
+  --color-pri-300: #7183c7;
+  --color-pri-500: #1231a1;
+  --color-pri-900: #040a20;
+
+  --color-acc-100: #e96778;
+  --color-acc-300: #db021e;
+  --color-acc-500: #830112;
+
+  --color-sec-main: var(--color-pri-700);
+  --color-sec-text: white;
+  --color-sec-click: var(--color-sec-500);
+  --color-sec-highlight: var(--color-pri-100);
+
+  --color-pri-main: var(--color-pri-500);
+  --color-pri-text: white;
+  --color-pri-click: var(--color-sec-100);
+  --color-pri-highlight: var(--color-sec-highlight);
+
+  --color-acc-text: var(--color-acc-500);
+  --color-acc-click: var(--color-acc-100);
+  --color-acc-highlight: var(--color-acc-300);
+
+  /* effect  */
+
+  --color-shadow: var(--color-pri-900);
+  --color-neon: var(--color-pri-click);
+
+  /* cont / bg  */
+
+  --color-cont-bg-pri: color-mix(
+    in srgb,
+    var(--color-pri-900) 40%,
+    transparent
+  );
+  --color-cont-bg-sec: color-mix(
+    in srgb,
+    var(--color-pri-main) 40%,
+    transparent
+  );
+
+  /* cont / shadow */
+
+  --color-cont-shadow-pri: var(--color-sec-100);
+  --color-cont-shadow-pri-blur: color-mix(
+    in srgb,
+    var(--color-pri-900) 50%,
+    transparent
+  );
+  --color-cont-shadow-sec: var(--color-sec-500);
+  --color-cont-shadow-sec-blur: color-mix(
+    in srgb,
+    var(--color-pri-900) 100%,
+    transparent
+  );
+
+  --color-effect-shadow: var(--color-pri-900);
+  --color-effect-neon: var(--color-pri-click);
+  --color-shadow: var(--color-effect-shadow);
+  --color-neon: var(--color-effect-neon);
+
+  --color-cont-bg-pri: color-mix(
+    in srgb,
+    var(--color-pri-900) 40%,
+    transparent
+  );
+  --color-cont-bg-sec: color-mix(
+    in srgb,
+    var(--color-pri-main) 40%,
+    transparent
+  );
+  --color-cont-shadow-pri: var(--color-sec-100);
+  --color-cont-shadow-pri-blur: color-mix(
+    in srgb,
+    var(--color-pri-900) 50%,
+    transparent
+  );
+  --color-cont-shadow-sec: var(--color-sec-500);
+  --color-cont-shadow-sec-blur: var(--color-pri-900);
+
+  --shadow-xs: 0px 4px 10px var(--color-shadow);
+  --shadow-sm: 0px 4px 25px var(--color-shadow);
+  --shadow-md: 0px 4px 50px var(--color-shadow);
+  --shadow-lg: 0px 4px 100px var(--color-shadow);
+  --shadow-xl: 0px 4px 200px var(--color-shadow);
+
+  --shadow-neon-xs: 0px 0px 10px var(--color-neon);
+  --shadow-neon-sm: 0px 0px 25px var(--color-neon);
+  --shadow-neon-md: 0px 0px 50px var(--color-neon);
+  --shadow-neon-lg: 0px 0px 100px var(--color-neon);
+  --shadow-neon-xl: 0px 0px 200px var(--color-neon);
+
+  --drop-shadow-xs: 0px 4px 10px var(--color-shadow);
+  --drop-shadow-sm: 0px 4px 25px var(--color-shadow);
+  --drop-shadow-md: 0px 4px 50px var(--color-shadow);
+  --drop-shadow-lg: 0px 4px 100px var(--color-shadow);
+  --drop-shadow-xl: 0px 4px 200px var(--color-shadow);
+
+  --drop-shadow-neon-xs: 0px 0px 10px var(--color-neon);
+  --drop-shadow-neon-sm: 0px 0px 25px var(--color-neon);
+  --drop-shadow-neon-md: 0px 0px 50px var(--color-neon);
+  --drop-shadow-neon-lg: 0px 0px 100px var(--color-neon);
+  --drop-shadow-neon-xl: 0px 0px 200px var(--color-neon);
+
+  --shadow-cont-pri: 0px 4px 0px var(--color-cont-shadow-pri);
+  --shadow-cont-pri-blur: 0px 16px 64px var(--color-cont-shadow-pri-blur);
+  --shadow-cont-sec: 0px 4px 0px var(--color-cont-shadow-sec);
+  --shadow-cont-sec-blur: 0px 16px 64px var(--color-cont-shadow-sec-blur);
+
+  --shadow-btn-pri: 0px 4px 0px 0px var(--color-sec-500);
+  --shadow-btn-sec: 0px 4px 0px 0px var(--color-sec-100);
+
+  --color-whatsapp-green: #25d366;
+  --color-whatsapp-cyan: #128c7e;
+  --color-whatsapp-dark-cyan: #075e54;
+
+  --color-pos: #00a11e;
+  --color-med: #eeb600;
+  --color-neg: #ed2f2f;
+  --color-success: var(--color-pos);
+  --color-error: var(--color-neg);
+  --color-placeholder: var(--color-grey-700);
+
+  --color-reprovado: #ffa2a2;
+  --color-pendente: #ffb86a;
+  --color-aprovado: #7bf1a8;
+
+  /* Backgrounds  */
+
+  --background-image-primary: url("/images/base/bg-primary.webp");
+  --background-image-secondary: url("/images/base/bg-secondary.webp");
+  /* --background-image-accent: url("/images/base/bg-accent.webp"); */
+
+  --radius-5xl: 64px;
+  --max-width-8xl: 96rem;
+}

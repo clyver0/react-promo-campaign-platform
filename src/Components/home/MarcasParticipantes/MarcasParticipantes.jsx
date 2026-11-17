@@ -1,0 +1,49 @@
+// import Swal from "sweetalert2";
+import { Button } from "../../Button";
+import { Title } from "../../Title";
+import { MarcasSwiper } from "./MarcasSwiper";
+import { Detalhe } from "../Detalhe";
+import { useTrackSection } from "../../../data/useTrackSection";
+import { MarcasList } from "./MarcasList";
+import { useIsMobile } from "../../../data/useIsMobile";
+export const MarcasParticipantes = () => {
+  const { isMobile } = useIsMobile(768);
+
+  const { ref } = useTrackSection();
+  return (
+    <section
+      ref={ref}
+      id="marcas-participantes"
+      className="section-home section-home-primary marcas-section"
+    >
+      <Detalhe
+        type="4-pri"
+        className="-left-[5%] md:left-[2%] top-[15%] md:top-[15%]"
+      />
+      <Detalhe
+        type="1-pri"
+        className=" -right-[5%] md:right-[2%] bottom-[5%] md:bottom-[5%]"
+      />
+      <div className="wrapper-home wrapper-marcas">
+        <Title
+          nivel={2}
+          alt="Marcas Participantes"
+          color="secondary"
+          titleImg="images/titles/marcas-participantes.webp"
+          className="marcas-title"
+        />
+        <div className="marcas-content">
+          <h3 className="text-marcas ">
+            <ul className="text-highlight-marcas">
+              Com as marcas participantes
+            </ul>
+            <ul> você tem mais chance de ganhar!</ul>
+          </h3>
+
+          <MarcasSwiper />
+          {/* {isMobile ? <MarcasSwiper /> : <MarcasList />} */}
+        </div>
+      </div>
+    </section>
+  );
+};
