@@ -1,24 +1,55 @@
+
 @font-face {
-  font-family: "Lato";
-  src: url("/fonts/Lato-Regular.ttf");
-  font-weight: 500;
+  font-family: "Montserrat";
+  src: url("/fonts/Montserrat-Regular.ttf") format("truetype");
+  font-weight: 400;
   font-display: swap;
   font-style: normal;
 }
 
 @font-face {
-  font-family: "Lato";
-  src: url("/fonts/Lato-Bold.ttf");
+  font-family: "Montserrat";
+  src: url("/fonts/Montserrat-SemiBold.ttf") format("truetype");
   font-weight: 600;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("/fonts/Montserrat-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("/fonts/Montserrat-ExtraBold.ttf") format("truetype");
+  font-weight: 800;
   font-display: swap;
   font-style: normal;
 }
 
 @theme static {
   /* Fontes */
+  --font-paragraph: "Montserrat", sans-serif;
+  --font-title: "Montserrat", sans-serif;
+  --font-subtitle: "Montserrat", sans-serif;
 
-  --font-paragraph: "Lato", sans-serif;
-  --font-title: "Lato", sans-serif;
+  /* Pesos */
+  --font-weight-paragraph: 800;
+  --font-weight-title: 400;
+  --font-weight-subtitle: 600;
+
+  /* Letter spacing */
+  --tracking-paragraph: normal;
+  --tracking-title: normal;
+  --tracking-subtitle: 0.08em;
+
+
+
+
   /* Colors */
 
   --color-pri-100: #5d1b6f;
