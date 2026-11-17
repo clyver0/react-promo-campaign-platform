@@ -1,75 +1,83 @@
-import { useEffect } from "react";
-import Swal from "sweetalert2";
-import { BottomBar } from "../../Components/home/BottomBar";
-import { AssistaAoVideo } from "./sections/assista-ao-video/AssistaAoVideo";
-import { ChancesEmDobro } from "./sections/chances-em-dobro/ChancesEmDobro";
+import { Video } from "../../Components/home/Video";
 import { ComoParticipar } from "./sections/como-participar/ComoParticipar";
-import { Premios } from "./sections/premios/Premios";
-import { useVideo } from "./hooks/useVideo";
-import api from "../../services/api";
 import { Hero } from "./sections/hero/Hero";
+import { Premios } from "./sections/premios/Premios";
+import Swal from "sweetalert2";
+import { useState, useEffect } from "react";
+import api from "../../services/api";
+import { UiKit } from "../../Components/home/UiKit";
+import { BottomBar } from "../../Components/home/BottomBar";
+import { useIsMobile } from "../../data/useIsMobile";
+import { useSiteInfo } from "../../data/siteInfo";
 
 export const Homepage = () => {
-  const { embed, campanha, pronto } = useVideo();
+  const [data, setData] = useState([]);
+  const { video: siteVideo } = useSiteInfo();
+  const { isMobile } = useIsMobile(768);
+  const hostname = window.location.hostname;
+  const isLocal = hostname.includes("localhost");
+  const isHml = hostname.includes("rcmkt");
+  const isPrd = !isLocal && !isHml;
+  // const isPrd = true;
 
   useEffect(() => {
-    if (!pronto || !campanha) return;
+    api
+      .get("/campaign")
+      .then((data) => {
+        setData(data);
+        const agora = new Date();
+        const dtFimCampanha = data.data_fim_campanha
+          ? new Date(
+              data.data_fim_campanha.replaceAll("-", "/") +
+                " 23:59:59",
+            )
+          : null;
+        api.get("/winner").then((winners) => {
+          const temPremioFinal = winners?.some(
+            (premioFinal) => premioFinal.nome_premio === "Moto",
+          );
 
-    let vivo = true;
-    const agora = new Date();
-    const dtFimCampanha = campanha.data_fim_campanha
-      ? new Date(campanha.data_fim_campanha.replaceAll("-", "/") + " 23:59:59")
-      : null;
+          let modalImg = null;
 
-    api.get("/winner").then((winners) => {
-      if (!vivo) return;
+          // if (temPremioFinal && agora > dtFimCampanha) {
+          //   modalImg = "/images/modals/campanha-encerrada-ganhadores.webp";
+          // } else
+          if (isPrd && dtFimCampanha && agora > dtFimCampanha) {
+            modalImg = "/images/modals/campanha-encerrada.webp";
+          }
 
-      const temPremioFinal = winners?.some(
-        (premioFinal) => premioFinal.nome_premio === "Moto",
-      );
-
-      let modalImg = null;
-
-      if (temPremioFinal && agora > dtFimCampanha) {
-        modalImg = "/images/modals/campanha-encerrada-ganhadores.webp";
-      } else if (dtFimCampanha && agora > dtFimCampanha) {
-        modalImg = "/images/modals/campanha-encerrada.webp";
-      }
-
-      if (modalImg) {
-        Swal.fire({
-          showConfirmButton: false,
-          background: "transparent",
-          title: "",
-          showCloseButton: true,
-          html: `
+          if (modalImg) {
+            Swal.fire({
+              showConfirmButton: false,
+              background: "transparent",
+              title: "",
+              showCloseButton: true,
+              html: `
               <img class="cursor-pointer mx-auto w-full"
-                   src="${modalImg}"
+                   src="${modalImg}" 
                    alt="Aviso"
-                   onclick="document.querySelector('.swal2-close').click()">
+                   onclick="window.location.href='/ganhadores/'">
             `,
+            });
+          }
         });
-      }
-    });
-
-    return () => {
-      vivo = false;
-    };
-  }, [pronto, campanha]);
+      })
+      .catch((err) => {
+        console.error("ops! ocorreu um erro" + err);
+      });
+  }, []);
 
   return (
-    <div className="mx-auto w-full max-w-[1920px] lg:[container-type:inline-size]">
-      <main
-        id="homepage"
-        className="flex w-full flex-col bg-pri-900 max-[1023px]:pb-24 lg:[font-size:calc(100cqi/136.6)]"
-      >
-        <Hero />
-        <ComoParticipar />
-        <Premios />
-        <ChancesEmDobro />
-        {embed ? <AssistaAoVideo embed={embed} /> : null}
-        <BottomBar />
-      </main>
-    </div>
+    <main id="homepage" className="flex flex-col-reverse -space-y-16">
+      <Video linkVideo={"https://www.youtube.com/embed/kQWkOsxds2w"}/>
+      {/* {siteVideo && <Video linkVideo={siteVideo} />} */}
+
+      <Premios shadow={false} />
+      <ComoParticipar />
+      {/* <UiKit/> */}
+      <Hero />
+
+      {!isMobile && <div />}
+    </main>
   );
 };

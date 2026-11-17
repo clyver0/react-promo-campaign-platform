@@ -29,7 +29,7 @@
   }
 
   .section-home {
-    @apply bg-cover bg-center bg-no-repeat bg-fixed overflow-hidden gap-12 md:gap-16 md:p-16 px-4 py-12 h-auto flex flex-col justify-center items-center relative rounded-bl-xl rounded-br-4xl  pt-32 md:pt-32;
+    @apply bg-cover bg-center bg-no-repeat bg-fixed overflow-hidden gap-12 md:gap-16 md:p-16 px-4 py-12 h-auto flex flex-col justify-center items-center relative rounded-b-4xl  pt-32 md:pt-32;
   }
 
   .wrapper-home {
@@ -42,11 +42,11 @@
   }
 
   .section-home-primary {
-    @apply bg-primary bg-cover bg-center bg-no-repeat bg-fixed shadow-neon-md;
+    @apply bg-primary bg-cover bg-center bg-no-repeat bg-fixed shadow-cont-mix-pri;
   }
 
   .section-home-secondary {
-    @apply bg-secondary bg-cover bg-center bg-no-repeat bg-fixed shadow-lg;
+    @apply bg-secondary bg-cover bg-center bg-no-repeat bg-fixed shadow-cont-mix-sec;
   }
 
   .section-internas {
@@ -82,10 +82,10 @@
     @apply w-full text-center rounded-xl justify-center backdrop-blur-lg items-center flex flex-col gap-8 max-w-4xl px-4 py-8 md:p-8 bg-none bg-fixed bg-cover bg-no-repeat;
   }
   .container-primary {
-    @apply text-pri-text bg-cont-bg-pri [box-shadow:var(--shadow-cont-sec),var(--shadow-cont-pri-blur)];
+    @apply text-pri-text bg-cont-bg-pri shadow-cont-mix-sec;
   }
   .container-secondary {
-    @apply text-sec-text bg-cont-bg-sec [box-shadow:var(--shadow-cont-sec),var(--shadow-cont-sec-blur)];
+    @apply text-pri-text bg-cont-bg-pri shadow-cont-mix-pri;
   }
   .container-reverse {
     @apply rounded-t-5xl rounded-b-xl md:rounded-t-5xl md:rounded-b-2xl;
