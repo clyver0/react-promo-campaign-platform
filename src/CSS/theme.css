@@ -21,31 +21,36 @@
   --font-title: "Lato", sans-serif;
   /* Colors */
 
-  --color-pri-100: #A8D9B4;
-  --color-pri-300: #45A968;
-  --color-pri-500: #0D793B;
-  --color-pri-700: #075C40;
-  --color-pri-900: #063D36;
+  --color-pri-100: #5d1b6f;
+  --color-pri-300: #47196c;
+  --color-pri-500: #321768;
+  --color-pri-700: #1c1565;
+  --color-pri-900: #0d004c;
 
-  --color-sec-100: #FFE3A0;
-  --color-sec-300: #FFD064;
-  --color-sec-500: #FFC038;
-  --color-sec-700: #E88A1C;
-  --color-sec-900: #A94B0B;
+  --color-sec-100: #f05b70;
+  --color-sec-300: #ef3655;
+  --color-sec-500: #ed1a3b;
+  --color-sec-700: #b8123b;
+  --color-sec-900: #750d36;
 
-  --color-acc-100: #a22045;
-  --color-acc-300: #760115;
-  --color-acc-500: #4e0b14;
+  --color-acc-100: #FFF8C5;
+  --color-acc-300: #FFEB8B;
+  --color-acc-500: #FFDE40;
+  --color-acc-700: #EFAE08;
+  --color-acc-900: #C97308;
 
-  --color-sec-main: var(--color-pri-700);
+  --color-alt-blue: #44c8f5;
+  --color-alt-pink: #ec008c;
+
+  --color-sec-main: var(--color-sec-500);
   --color-sec-text: white;
-  --color-sec-click: var(--color-sec-500);
-  --color-sec-highlight: var(--color-sec-100);
+  --color-sec-click: var(--color-acc-300);
+  --color-sec-highlight: var(--color-acc-500);
 
-  --color-pri-main: var(--color-pri-500);
+  --color-pri-main: var(--color-pri-900);
   --color-pri-text: white;
-  --color-pri-click: var(--color-sec-100); 
-  --color-pri-highlight: var(--color-sec-highlight);
+  --color-pri-click: var(--color-acc-300);
+  --color-pri-highlight: var(--color-acc-500);
 
   --color-acc-text: var(--color-acc-500);
   --color-acc-click: var(--color-acc-100);
@@ -60,71 +65,67 @@
 
   --color-cont-bg-pri: color-mix(
     in srgb,
-    var(--color-acc-100) 100%,
+    var(--color-pri-700) 70%,
     transparent
   );
   --color-cont-bg-sec: color-mix(
     in srgb,
-    var(--color-acc-100) 70%,
+    var(--color-alt-pink) 25%,
     transparent
   );
 
   /* cont / shadow */
 
-  --color-cont-shadow-pri: var(--color-sec-100);
+  --color-cont-shadow-pri: var(--color-sec-highlight);
   --color-cont-shadow-pri-blur: color-mix(
     in srgb,
-    var(--color-sec-click) 100%,
+    var(--color-pri-900) 100%,
     transparent
   );
-  --color-cont-shadow-sec: var(--color-sec-500);
+  --color-cont-shadow-sec: var(--color-sec-main);
   --color-cont-shadow-sec-blur: color-mix(
     in srgb,
-    var(--color-sec-click) 100%,
-    transparent);
-    
+    var(--color-pri-100) 100%,
+    transparent
+  );
+
+  /* effect */
 
   --color-effect-shadow: var(--color-pri-900);
-  --color-effect-neon: var(--color-sec-click);
-  --color-shadow: var(--color-effect-shadow);
-  --color-neon: var(--color-effect-neon);
+  --color-effect-neon: var(--color-pri-highlight);
 
+  --shadow-xs: 0px 4px 10px var(--color-effect-shadow);
+  --shadow-sm: 0px 4px 25px var(--color-effect-shadow);
+  --shadow-md: 0px 4px 50px var(--color-effect-shadow);
+  --shadow-lg: 0px 4px 100px var(--color-effect-shadow);
+  --shadow-xl: 0px 4px 200px var(--color-effect-shadow);
 
+  --shadow-neon-xs: 0px 2px 10px var(--color-effect-neon);
+  --shadow-neon-sm: 0px 2px 25px var(--color-effect-neon);
+  --shadow-neon-md: 0px 2px 50px var(--color-effect-neon);
+  --shadow-neon-lg: 0px 2px 100px var(--color-effect-neon);
+  --shadow-neon-xl: 0px 2px 200px var(--color-effect-neon);
 
-  --shadow-xs: 0px 4px 10px var(--color-shadow);
-  --shadow-sm: 0px 4px 25px var(--color-shadow);
-  --shadow-md: 0px 4px 50px var(--color-shadow);
-  --shadow-lg: 0px 4px 100px var(--color-shadow);
-  --shadow-xl: 0px 4px 200px var(--color-shadow);
+  --drop-shadow-xs: 0px 4px 10px var(--color-effect-shadow);
+  --drop-shadow-sm: 0px 4px 25px var(--color-effect-shadow);
+  --drop-shadow-md: 0px 4px 50px var(--color-effect-shadow);
+  --drop-shadow-lg: 0px 4px 100px var(--color-effect-shadow);
+  --drop-shadow-xl: 0px 4px 200px var(--color-effect-shadow);
 
-  --shadow-neon-xs: 0px 2px 10px var(--color-neon);
-  --shadow-neon-sm: 0px 2px 25px var(--color-neon);
-  --shadow-neon-md: 0px 2px 50px var(--color-neon);
-  --shadow-neon-lg: 0px 2px 100px var(--color-neon);
-  --shadow-neon-xl: 0px 2px 200px var(--color-neon);
-
-  --drop-shadow-xs: 0px 4px 10px var(--color-shadow);
-  --drop-shadow-sm: 0px 4px 25px var(--color-shadow);
-  --drop-shadow-md: 0px 4px 50px var(--color-shadow);
-  --drop-shadow-lg: 0px 4px 100px var(--color-shadow);
-  --drop-shadow-xl: 0px 4px 200px var(--color-shadow);
-
-  --drop-shadow-neon-xs: 0px 0px 10px var(--color-neon);
-  --drop-shadow-neon-sm: 0px 0px 25px var(--color-neon);
-  --drop-shadow-neon-md: 0px 0px 50px var(--color-neon);
-  --drop-shadow-neon-lg: 0px 0px 100px var(--color-neon);
-  --drop-shadow-neon-xl: 0px 0px 200px var(--color-neon);
+  --drop-shadow-neon-xs: 0px 0px 10px var(--color-effect-neon);
+  --drop-shadow-neon-sm: 0px 0px 25px var(--color-effect-neon);
+  --drop-shadow-neon-md: 0px 0px 50px var(--color-effect-neon);
+  --drop-shadow-neon-lg: 0px 0px 100px var(--color-effect-neon);
+  --drop-shadow-neon-xl: 0px 0px 200px var(--color-effect-neon);
 
   --shadow-cont-pri: 0px 4px 0px var(--color-cont-shadow-pri);
   --shadow-cont-pri-blur: 0px 8px 32px var(--color-cont-shadow-pri-blur);
   --shadow-cont-sec: 0px 4px 0px var(--color-cont-shadow-sec);
   --shadow-cont-sec-blur: 0px 8px 32px var(--color-cont-shadow-sec-blur);
 
---shadow-cont-mix-pri: var(--shadow-cont-pri), var(--shadow-cont-pri-blur);
---shadow-cont-mix-sec: var(--shadow-cont-sec), var(--shadow-cont-sec-blur);
+  --shadow-cont-mix-pri: var(--shadow-cont-pri), var(--shadow-cont-pri-blur);
+  --shadow-cont-mix-sec: var(--shadow-cont-sec), var(--shadow-cont-sec-blur);
 
-  --shadow-btn-pri: 0px 4px 0px 0px var(--color-sec-500);
-  --shadow-btn-sec: 0px 4px 0px 0px var(--color-sec-100);
 
   --color-whatsapp-green: #25d366;
   --color-whatsapp-cyan: #128c7e;
