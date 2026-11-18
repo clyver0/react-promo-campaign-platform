@@ -18,11 +18,11 @@ export const ProdutosParticipantes = () => {
   const [searchParams] = useSearchParams();
 
   const marcaParam = searchParams.get("marca") || "";
-  const impulsionadorParam = searchParams.get("impulsionadores") || "";
+  const impulsionadorParam = searchParams.get("aceleradores") || "";
 
   const [word, setWord] = useState("");
   const [marca, setMarca] = useState(marcaParam);
-  const [chancesDobro, setChancesDobro] = useState(impulsionadorParam === "I");
+  const [chancesDobro, setChancesDobro] = useState(impulsionadorParam === true);
 
   const marcasList = useMemo(() => {
     const unique = [...new Set(data.map((item) => item.marca))];

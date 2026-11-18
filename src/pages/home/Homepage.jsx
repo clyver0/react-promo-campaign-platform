@@ -72,9 +72,9 @@ export const Homepage = () => {
       <Video linkVideo={"https://www.youtube.com/embed/kQWkOsxds2w"}/>
       {/* {siteVideo && <Video linkVideo={siteVideo} />} */}
 
-      <Premios shadow={false} />
+      <Premios />
       <ComoParticipar />
-      <UiKit/>
+      {/* <UiKit/> */}
       <Hero />
 
       {!isMobile && <div />}

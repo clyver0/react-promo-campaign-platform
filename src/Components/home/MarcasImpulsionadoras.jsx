@@ -97,7 +97,7 @@ export const MarcasImpulsionadoras = () => {
           </Button>
 
           <Button
-            link="/produtos-participantes/?impulsionadores=I"
+            link="/produtos-participantes/?aceleradores=true"
             color="secondary"
             icon={true}
           >

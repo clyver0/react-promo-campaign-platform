@@ -176,10 +176,10 @@
 
   --background-image-hero: url("/images/base/bg-hero.webp");
 --background-image-pri:
-    linear-gradient(to bottom, #C3004A 0%, transparent 25%),
+    linear-gradient(to bottom, #C3004A 5%, transparent 50%),
     url("/images/base/bg-pri.webp");
   --background-image-sec:
-    linear-gradient(to bottom, var(--color-pri-900) 0%, transparent 25%),
+    linear-gradient(to bottom, var(--color-pri-900) 5%, transparent 50%),
     url("/images/base/bg-sec.webp");
   --background-image-acc: linear-gradient(
     to right,

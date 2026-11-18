@@ -5,6 +5,7 @@ import { Title } from "../../../../Components/Title";
 import { Animation } from "../../../../data/Animation";
 import { useTrackSection } from "../../../../data/useTrackSection";
 import { useIsMobile } from "../../../../data/useIsMobile";
+import { SectionFooter } from "../../../../Components/SectionFooter";
 import "./como-participar.css";
 
 export const ComoParticipar = () => {
@@ -14,17 +15,18 @@ export const ComoParticipar = () => {
 
   const token = localStorage.getItem("token");
   const cards = [
+    {},
     {
-
-    },
-    {
-      link: "https://linktr.ee/supermercadocopercana",
+      link: "/produtos-participantes/",
       hashLink: false,
     },
     {
-     
+      link: "/produtos-participantes/?aceleradores=true",
+      hashLink: false,
     },
-    
+    { link: token ? "/cadastrar-compra/" : "/login/", hashLink: false },
+    { link: token ? "/game/" : "/login/", hashLink: false },
+    {},
   ];
   return (
     <section
@@ -41,12 +43,11 @@ export const ComoParticipar = () => {
         {cards.map((item, index) => {
           const urlPadrao = "/images/home/como-participar/";
           const linkDesk = "/images/home/como-participar/desk/";
-          const nomeArquivo = `${index + 1}a.webp`;
+          const nomeArquivo = `${index + 1}.webp`;
 
           const link = item.linkToken && token ? item.linkToken : item.link;
 
           return (
-      
             <HashLink
               to={link || "#"}
               target={link ? (item.hashLink ? "_self" : "_blank") : undefined}
@@ -58,9 +59,9 @@ export const ComoParticipar = () => {
               }}
             >
               <motion.img
-                className={`w-full object-contain shadow-cont-mix-pri rounded-4xl ${
+                className={`w-full object-contain  ${
                   link
-                    ? "hover:cursor-pointer hover:brightness-105 hover:scale-105"
+                    ? "hover:cursor-pointer hover:!brightness-150 hover:scale-105 ease-initial"
                     : "cursor-auto"
                 } transition-all`}
                 src={
@@ -74,6 +75,7 @@ export const ComoParticipar = () => {
           );
         })}
       </div>
+      <SectionFooter color="sec"/>
     </section>
   );
 };

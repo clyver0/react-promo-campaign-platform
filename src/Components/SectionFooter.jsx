@@ -1,0 +1,14 @@
+export const SectionFooter = ({ color = "pri" }) => {
+  const bg =
+    color === "pri"
+      ? "bg-[url('/images/base/footer-section-pri.webp')]"
+      : color === "sec" && "bg-[url('/images/base/footer-section-sec.webp')]";
+
+  return (
+    <div
+      alt="Divisão de Seção"
+      aria-hidden="true"
+      className={`h-24 w-screen bg-no-repeat ${bg} bg-contain bg-bottom bg-`}
+    />
+  );
+};
