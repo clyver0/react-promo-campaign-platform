@@ -263,7 +263,7 @@
   /* Video  */
 
   .video-iframe {
-    @apply w-full aspect-video rounded-xl  max-w-3xl shadow-cont-mix-pri;
+    @apply w-full aspect-video rounded-lg  max-w-3xl shadow-cont-mix-pri;
   }
 
   /* .video-section{
@@ -275,7 +275,7 @@
     @apply relative leading-none px-4 md:px-8 flex w-full items-center gap-4
     py-4 font-title hover:cursor-pointer
     hover:brightness-125 hover:-translate-y-1 transition-all
-    text-xl max-w-md rounded-xl;
+    text-xl max-w-md rounded-lg;
   }
 
 
@@ -322,19 +322,19 @@
   }
 
   .header-main {
-    @apply relative z-10 text-center rounded-xl backdrop-blur-md justify-center items-center flex flex-col w-full transition-all p-4 md:px-8 py-4 md:py-5  gap-0 overflow-hidden  duration-300 ease-in-out bg-fixed bg-center bg-cover;
+    @apply relative z-10 text-center rounded-lg backdrop-blur-md justify-center items-center flex flex-col w-full transition-all p-4 md:px-8 py-4 md:py-5  gap-0 overflow-hidden  duration-300 ease-in-out bg-fixed bg-center bg-cover before:bg-stroke-before;
   }
 
   .header-top {
-    @apply w-full !z-50 w-full  flex flex-row gap-4 md:gap-1 lg:gap-2 xl:gap-4 items-center  justify-between;
+    @apply w-full !z-50 w-full  flex flex-row gap-4 md:gap-1 lg:gap-2 xl:gap-2 items-center  justify-between;
   }
 
   .header-top-btn-wrapper {
-    @apply flex md:flex-row-reverse  justify-evenly items-center w-full md:w-full gap-2 md:gap-4 lg:gap-6 xl:gap-8 md:justify-between;
+    @apply flex md:flex-row-reverse  justify-evenly items-center w-full md:w-full gap-2 md:gap-4 lg:gap-6 xl:gap-4 md:justify-between;
   }
 
   .header-top-btn {
-    @apply md:text-xs lg:text-base xl:text-lg 2xl:text-xl whitespace-pre-line md:text-nowrap  w-full md:w-fit !max-w-xs;
+    @apply md:text-xs lg:text-sm lg:text-base xl:text-lg 2xl:text-xl whitespace-pre-line md:text-nowrap  md:w-fit !max-w-xs md:px-4 xl:px-8;
   }
 
   .header-top-btn-logged {
@@ -342,7 +342,7 @@
   }
 
   .header-top-logo {
-    @apply flex hover:scale-110 hover:brightness-110 transition-all overflow-hidden w-full max-w-12 min-w-8 lg:max-w-36  object-contain hover:rotate-1;
+    @apply flex hover:scale-110 hover:brightness-110 transition-all overflow-hidden w-full max-w-12 min-w-8 lg:max-w-12   object-contain hover:rotate-1;
   }
   /* 
   .header-top-logo-primary {
@@ -350,23 +350,23 @@
   } */
 
   .header-navigation {
-    @apply flex  flex-col md:flex-row  items-center justify-center w-fit md:w-full  max-w-5xl md:max-w-none p-2 md:p-0 gap-2 md:gap-2 lg:gap-4 xl:gap-8 2xl:gap-12 mt-2 md:mt-0;
+    @apply flex  flex-col md:flex-row md:flex-wrap xl:flex-nowrap  lg:flex-row  items-center justify-center w-fit md:w-full  max-w-5xl md:max-w-none p-2 md:p-0 gap-2 md:gap-2 lg:gap-4 xl:gap-4 2xl:gap-8 mt-2 md:mt-0;
   }
 
   .header-navigation-logged {
-    @apply relative z-0 flex flex-col md:flex-row w-full justify-center items-center p-4 py-4 px-6 pb-8 md:p-3  gap-0 text-center rounded-xl overflow-hidden transition-all duration-300 backdrop-blur-md -mt-4 md:pt-9 pt-10;
+    @apply relative z-0 flex flex-col md:flex-row w-full justify-center items-center p-4 py-4 px-6 pb-8 md:p-3  gap-0 text-center rounded-lg overflow-hidden transition-all duration-300 backdrop-blur-md -mt-4 md:pt-9 pt-10;
   }
 
   .header-navigation-logged-wrapper {
-    @apply max-w-5xl flex flex-col md:flex-row items-center justify-between w-full gap-2 md:gap-4;
+    @apply max-w-7xl flex flex-col md:flex-row items-center justify-between w-full gap-2 md:gap-4;
   }
 
   .header-navigation-btn {
-    @apply md:text-xs lg:text-base xl:text-lg 2xl:text-xl whitespace-pre-line;
+    @apply  md:text-xs lg:text-base  xl:text-lg  whitespace-pre-line;
   }
 
   .header-navigation-btn-logged {
-    @apply md:text-xs lg:text-base xl:text-lg 2xl:text-xl;
+    @apply md:text-xs lg:text-sm xl:text-lg 2xl:text-xl;
   }
   .header-navigation-btn-sair {
     @apply md:text-xs lg:text-sm xl:text-base 2xl:text-lg md:w-fit text-right;
@@ -438,7 +438,7 @@
   }
 
   .ganhadores-accordion {
-    @apply bg-cont-bg-sec w-full  text-center rounded-xl  justify-center  items-center flex flex-col px-6 py-8 md:p-8;
+    @apply bg-cont-bg-sec w-full  text-center rounded-lg  justify-center  items-center flex flex-col px-6 py-8 md:p-8;
   }
 
   .ganhadores-header {
@@ -446,7 +446,7 @@
   }
 
   .ganhadores-table {
-    @apply font-black mt-4 rounded-xl overflow-x-auto h-fit max-h-[20rem];
+    @apply font-black mt-4 rounded-lg overflow-x-auto h-fit max-h-[20rem];
   }
 
   .ganhadores-message {
@@ -504,7 +504,7 @@
   .footer-suporte,
   .footer-faq {
     @apply flex flex-col w-full items-center justify-center gap-4 md:gap-8 text-center
-         p-4 border-4 border-white rounded-xl;
+         p-4 border-4 border-white rounded-lg;
   }
 
   .footer-suporte-title,
@@ -568,7 +568,7 @@
   }
 
   .duvidas-category {
-    @apply w-full font-title text-lg md:text-xl font-bold p-0 text-sec-click flex flex-row hover:brightness-115 transition-all !mb-4 max-w-none rounded-xl items-center justify-center;
+    @apply w-full font-title text-lg md:text-xl font-bold p-0 text-sec-click flex flex-row hover:brightness-115 transition-all !mb-4 max-w-none rounded-lg items-center justify-center;
   }
 
   .duvidas-category-html {
@@ -681,7 +681,7 @@
   }
 
   .meus-premios-accordion {
-    @apply rounded-t-xl rounded-b-xl backdrop-blur-lg   bg-none bg-fixed bg-cover bg-no-repeat   w-full cursor-pointer  text-start rounded-xl  justify-center  items-center flex flex-col overflow-hidden  px-6 py-8 md:p-8;
+    @apply rounded-t-xl rounded-b-xl backdrop-blur-lg   bg-none bg-fixed bg-cover bg-no-repeat   w-full cursor-pointer  text-start rounded-lg  justify-center  items-center flex flex-col overflow-hidden  px-6 py-8 md:p-8;
   }
 
   .meus-premios-accordion-primary {
@@ -699,7 +699,7 @@
   /*meus-cupons*/
 
   .meus-cupons-cupom {
-    @apply bg-cont-bg-sec [box-shadow:var(--shadow-cont-sec),var(--shadow-cont-pri-blur)]  rounded-xl backdrop-blur-lg w-full cursor-pointer text-sec-text text-start   justify-center  items-center flex flex-col overflow-hidden;
+    @apply bg-cont-bg-sec [box-shadow:var(--shadow-cont-sec),var(--shadow-cont-pri-blur)]  rounded-lg backdrop-blur-lg w-full cursor-pointer text-sec-text text-start   justify-center  items-center flex flex-col overflow-hidden;
   }
 
   .meus-cupons-text {
@@ -711,7 +711,7 @@
   }
 
   .meus-cupons-menu-value {
-    @apply text-sec-300 font-black  text-2xl rounded-xl overflow-hidden;
+    @apply text-sec-300 font-black  text-2xl rounded-lg overflow-hidden;
   }
 
   .meus-cupons-menu-label {
@@ -746,7 +746,7 @@
   /*minhas-metas Saldo*/
 
   .saldo {
-    @apply bg-pri-main/10 text-white  p-4 md:p-6 my-4 text-sm   w-full cursor-pointer  text-start rounded-xl rounded-br-xl md:rounded-br-xl justify-center backdrop-blur-xl items-center flex flex-col overflow-hidden;
+    @apply bg-pri-main/10 text-white  p-4 md:p-6 my-4 text-sm   w-full cursor-pointer  text-start rounded-lg rounded-br-xl md:rounded-br-xl justify-center backdrop-blur-xl items-center flex flex-col overflow-hidden;
   }
 
   .saldo-details-text {
@@ -763,7 +763,7 @@
   /*minhas-metas Saldo produtos participantes*/
 
   .saldo-produto {
-    @apply bg-pri-main/10 text-white  text-sm   w-full cursor-pointer  md:text-start rounded-xl rounded-br-xl md:rounded-br-xl justify-center backdrop-blur-xl items-center text-center flex flex-col md:flex-row overflow-hidden;
+    @apply bg-pri-main/10 text-white  text-sm   w-full cursor-pointer  md:text-start rounded-lg rounded-br-xl md:rounded-br-xl justify-center backdrop-blur-xl items-center text-center flex flex-col md:flex-row overflow-hidden;
   }
 
   .saldo-bg-sec {

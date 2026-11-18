@@ -38,7 +38,6 @@ export const routeLinks = [
     element: <PreCadastro />,
   },
 
-
   // {
   //   name: "Cadastrar Cupons",
   //   path: "/cadastrar-cupons/",
@@ -108,8 +107,6 @@ export const routeLinks = [
     menu: "public",
   },
 
-
-
   {
     name: "Produtos Participantes",
     path: "/produtos-participantes/:marca?",
@@ -118,22 +115,23 @@ export const routeLinks = [
   },
 
   {
-    name: "Lojas Participantes",
-    path: "/lojas-participantes/",
+    name: "Redes Participantes",
+    path: "/redes-participantes/",
     element: <LojasParticipantes />,
     menu: "public",
   },
-    {
+  {
+    name: "Dúvidas",
+    path: "/duvidas/",
+    element: <Duvidas />,
+    menu: "public",
+  },
+  {
     name: "Ganhadores",
     path: "/ganhadores/",
     menu: "public",
   },
-    {
-    name: "Dúvidas",
-    path: "/duvidas/",
-        element: <Duvidas />,
-    menu: "public",
-  },
+
   // {
   //   name: "Marcas Participantes",
   //   path: "/#marcas-participantes",

@@ -63,7 +63,7 @@ export const HeaderTop = ({
             fill="outline"
           >
             <span className="-mb-0.5">Entrar</span>
-            <FaUser />
+            <FaUser className="w-3"/>
           </Button>
         ) : null}
         {!isMobile ? (

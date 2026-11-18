@@ -3,7 +3,7 @@
   mask:
     linear-gradient(#fff 0 0) content-box,
     linear-gradient(#fff 0 0);
-  @apply absolute content-[""] inset-0 p-[3px] border-inherit rounded-xl mask-exclude pointer-events-none bg-stroke;
+  @apply absolute content-[""] inset-0 p-[3px] border-inherit rounded-lg mask-exclude pointer-events-none bg-stroke;
 }
 
 @utility font-title {
@@ -103,7 +103,7 @@
   }
 
   .container-main {
-    @apply w-full text-center rounded-xl justify-center backdrop-blur-lg items-center flex flex-col gap-8 max-w-4xl px-4 py-8 md:p-8 bg-none bg-cover bg-no-repeat;
+    @apply w-full text-center rounded-lg justify-center backdrop-blur-lg items-center flex flex-col gap-8 max-w-4xl px-4 py-8 md:p-8 bg-none bg-cover bg-no-repeat;
   }
   .container-primary {
     @apply text-pri-text bg-cont-bg-pri shadow-cont-mix-sec before:bg-stroke-before ;

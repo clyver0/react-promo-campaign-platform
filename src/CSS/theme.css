@@ -150,8 +150,12 @@
   --shadow-cont-sec: 0px 8px 0px var(--color-cont-shadow-sec);
   --shadow-cont-sec-blur: 0px 8px 32px var(--color-cont-shadow-sec-blur);
 
-  --shadow-cont-mix-pri: var(--shadow-cont-pri), var(--shadow-cont-pri-blur);
-  --shadow-cont-mix-sec: var(--shadow-cont-sec), var(--shadow-cont-sec-blur);
+  /* --shadow-cont-mix-pri: var(--shadow-cont-pri), var(--shadow-cont-pri-blur); */
+  /* --shadow-cont-mix-sec: var(--shadow-cont-sec), var(--shadow-cont-sec-blur); */
+
+  --shadow-cont-mix-pri: var(--shadow-cont-pri);
+  --shadow-cont-mix-sec: var(--shadow-cont-sec);
+
 
   --color-whatsapp-green: #25d366;
   --color-whatsapp-cyan: #128c7e;

@@ -1,4 +1,4 @@
-const nomeCampanha = 'Supermercados Barbosa';
+const nomeCampanha = 'Promoção Sua Compra Vale Ouro';
 export const titlePages = [
   {
     path: '/',

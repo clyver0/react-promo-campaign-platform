@@ -13,8 +13,8 @@ export const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
   const { isMobile } = useIsMobile(768);
   const { gameIniciado, gameFinalizado } = useGame();
-  const token = localStorage.getItem("token");
-  // const token = true;
+  // const token = localStorage.getItem("token");
+  const token = true;
 
   const { bgPrimaryTop, setBgPrimaryTop } = useContext(AppContext);
 

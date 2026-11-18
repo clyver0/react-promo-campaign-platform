@@ -27,8 +27,8 @@ export const NavigationLogged = ({ isOpen, onClick }) => {
   return (
     <div
       className={`header-navigation-logged ${bgPrimaryTop
-        ? "bg-cont-bg-sec  [box-shadow:var(--shadow-cont-sec),var(--shadow-cont-pri-blur)]"
-        : "bg-cont-bg-pri  [box-shadow:var(--shadow-cont-pri),var(--shadow-cont-sec-blur)]"
+        ? "bg-cont-bg-sec shadow-cont-pri"
+        : "bg-cont-bg-pri shadow-cont-sec"
         }  ${isOpen
           ? "max-h-64 opacity-100 translate-y-0 pointer-events-auto"
           : "max-h-0 opacity-0 -translate-y-4 pointer-events-none"

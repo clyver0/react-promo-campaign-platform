@@ -33,7 +33,7 @@ export const Button = ({
         {children}
       </span>
       {icon ? (
-        <FaArrowCircleRight className="scale-125" aria-hidden="true" />
+        <FaArrowCircleRight className=" w-3 xl:w-4 scale-125" aria-hidden="true" />
       ) : null}
     </>
   );
