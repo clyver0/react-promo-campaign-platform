@@ -278,15 +278,6 @@
     text-xl max-w-md rounded-xl;
   }
 
-  .button-primary-solid::before,
-  .button-primary-outline::before,
-  .button-secondary-solid::before,
-  .button-secondary-outline::before {
-    mask:
-      linear-gradient(#fff 0 0) content-box,
-      linear-gradient(#fff 0 0);
-    @apply absolute content-[""] inset-0 p-[3px] border-inherit rounded-xl mask-exclude pointer-events-none bg-stroke;
-  }
 
   /* PRIMARY */
   .button-primary-solid {

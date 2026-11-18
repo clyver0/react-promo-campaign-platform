@@ -19,15 +19,22 @@ export const Button = ({
   ariaLabel,
   linkClass = "",
 }) => {
+  const isSolidOrOutline = fill === "solid" || fill === "outline";
+
   const variantClass = `button-${color}-${fill}`;
   const variantSpan = `button-span-${color}-${fill}`;
-  const nome = typeof ariaLabel === "string" && ariaLabel ? ariaLabel : undefined;
-  const classes = `button font-title ${variantClass} ${className}`;
+  const nome =
+    typeof ariaLabel === "string" && ariaLabel ? ariaLabel : undefined;
+  const classes = `button  ${variantClass} ${className} ${isSolidOrOutline ? "before:bg-stroke-before" : ""}`;
 
   const conteudo = (
     <>
-      <span className={`w-full button-span ${variantSpan} ${childrenClass}`}>{children}</span>
-      {icon ? <FaArrowCircleRight className="scale-125" aria-hidden="true" /> : null}
+      <span className={`w-full button-span ${variantSpan} ${childrenClass}`}>
+        {children}
+      </span>
+      {icon ? (
+        <FaArrowCircleRight className="scale-125" aria-hidden="true" />
+      ) : null}
     </>
   );
 

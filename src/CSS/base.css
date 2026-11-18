@@ -1,3 +1,32 @@
+
+@utility bg-stroke-before {
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  @apply absolute content-[""] inset-0 p-[3px] border-inherit rounded-xl mask-exclude pointer-events-none bg-stroke;
+}
+
+@utility font-title {
+  font-family: var(--font-title);
+  font-weight: var(--font-weight-title);
+  letter-spacing: var(--tracking-title);
+  @apply uppercase;
+}
+
+@utility font-subtitle {
+  font-family: var(--font-subtitle);
+  font-weight: var(--font-weight-subtitle);
+  letter-spacing: var(--tracking-subtitle);
+  @apply uppercase;
+}
+
+@utility font-paragraph {
+  font-family: var(--font-paragraph);
+  font-weight: var(--font-weight-paragraph);
+  letter-spacing: var(--tracking-paragraph);
+}
+
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -19,13 +48,8 @@
     @apply bg-cover bg-center bg-no-repeat font-paragraph;
   }
 
-
   .font-paragraph {
-    @apply  font-normal;
-  }
-
-  .font-title {
-    @apply uppercase font-black;
+    @apply font-normal;
   }
 
   .section-home {
@@ -82,10 +106,10 @@
     @apply w-full text-center rounded-xl justify-center backdrop-blur-lg items-center flex flex-col gap-8 max-w-4xl px-4 py-8 md:p-8 bg-none bg-cover bg-no-repeat;
   }
   .container-primary {
-    @apply text-pri-text bg-cont-bg-pri shadow-cont-mix-sec;
+    @apply text-pri-text bg-cont-bg-pri shadow-cont-mix-sec before:bg-stroke-before ;
   }
   .container-secondary {
-    @apply text-pri-text bg-cont-bg-pri shadow-cont-mix-pri;
+    @apply text-pri-text bg-cont-bg-pri shadow-cont-mix-pri before:bg-stroke-before;
   }
   .container-reverse {
     @apply rounded-t-5xl rounded-b-xl md:rounded-t-5xl md:rounded-b-2xl;
