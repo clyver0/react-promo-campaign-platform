@@ -49,7 +49,7 @@ export const HeaderTop = ({
               ? !gameFinalizado
                 ? isMobile
                   ? "Jogar"
-                  : "Jogar Caixinha"
+                  : "Jogar Baú Premiado"
                 : "Ver Minhas Compras"
               : "Cadastrar"}
           </Button>

@@ -74,7 +74,7 @@ export const routeLinks = [
     menu: "logged",
   },
   {
-    name: "Caixinha Surpresa",
+    name: "Baú Premiado",
     path: "/game/",
     element: <Gameficacao />,
     menu: "logged",

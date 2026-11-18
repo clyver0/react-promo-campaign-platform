@@ -99,7 +99,7 @@ export const AccordionPremios = ({
               color="primary"
               link={"/game/"}
             >
-              {"Jogar Caixinha Surpresa"}
+              {"Jogar Baú Premiado"}
             </Button>
 
             <Button

@@ -116,12 +116,12 @@ export const Menu = ({ totalValor, chances, cupons, sorte, gameLiberado }) => {
 
     {
       value: chances,
-      title: "Chances na Caixinha Surpresa",
+      title: "Chances na Baú Premiado",
       // textValue: "text-pri-500",
       // classNameLabel: "text-pri-200",
       button: !gameFinalizado
         ? {
-            text: "Jogar Caixinha",
+            text: "Jogar Baú Premiado",
             color: "primary",
             icon: true,
 
