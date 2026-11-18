@@ -25,7 +25,7 @@
   }
 
   .font-title {
-    @apply  font-black;
+    @apply uppercase font-black;
   }
 
   .section-home {

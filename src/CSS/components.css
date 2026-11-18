@@ -141,28 +141,26 @@
   }
 
   .premios-img {
-    @apply h-full object-contain  w-full min-h-0 ;
+    @apply h-full object-contain  w-full min-h-0;
   }
 
   /* Prêmios - Desktop  */
 
   .premios-md-wrapper {
-    @apply flex w-full gap-8 flex-col justify-center items-center min-w-0  min-h-0  max-h-[60vh] 2xl:max-h-[40vh] h-screen max-w-7xl ;
+    @apply flex w-full gap-8 flex-col justify-center items-center min-w-0  min-h-0  max-h-[60vh] 2xl:max-h-[40vh] h-screen max-w-7xl;
   }
 
   .premios-md-div {
     @apply flex w-full h-full  min-w-0  min-h-0;
   }
 
-    .premios-md-img-wrapper {
+  .premios-md-img-wrapper {
     @apply flex w-full h-full  object-contain   min-w-0   min-h-0;
   }
-  
+
   .premios-md-img {
     @apply flex h-full  w-full object-contain    min-w-0 min-h-0;
   }
-
-
 
   /* Marcas Participantes */
 
@@ -274,59 +272,56 @@
 
   /* Button */
   .button {
-    @apply leading-none px-4 md:px-8 flex w-full items-center gap-4  py-4 font-title font-bold rounded-xl hover:cursor-pointer hover:brightness-125 hover:-translate-y-1  transition-all text-xl max-w-md bg-fixed bg-cover bg-center;
+    @apply relative leading-none px-4 md:px-8 flex w-full items-center gap-4
+    py-4 font-title hover:cursor-pointer
+    hover:brightness-125 hover:-translate-y-1 transition-all
+    text-xl max-w-md rounded-xl;
   }
+
+  .button-primary-solid::before,
+  .button-primary-outline::before,
+  .button-secondary-solid::before,
+  .button-secondary-outline::before {
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    @apply absolute content-[""] inset-0 p-[3px] border-inherit rounded-xl mask-exclude pointer-events-none bg-stroke;
+  }
+
+  /* PRIMARY */
+  .button-primary-solid {
+    @apply bg-button text-pri-main;
+  }
+
+  .button-primary-outline {
+    @apply bg-transparent text-pri-click;
+  }
+
+  /* SECONDARY */
+  .button-secondary-solid {
+    @apply bg-button text-pri-main;
+  }
+
+  .button-secondary-outline {
+    @apply bg-transparent text-sec-click;
+  }
+
+  /* TRANSPARENT */
+  .button-primary-transparent {
+    @apply bg-transparent text-pri-click p-0;
+  }
+
+  .button-secondary-transparent {
+    @apply bg-transparent text-sec-click p-0;
+  }
+
+  /* LINK E SPAN */
   .button-link-wrapper {
     @apply transition-all w-full flex items-center justify-center;
   }
 
   .button-span {
     @apply transition-all flex justify-center items-center gap-2 flex-row;
-  }
-
-  /* .button-primary-solid,
-  .button-secondary-solid {
-    @apply capitalize;
-  } */
-
-  .button-span-primary-outline,
-  .button-span-primary-transparent,
-  .button-span-secondary-outline,
-  .button-span-secondary-transparent {
-    @apply transition-all;
-  }
-
-  .button-span-primary-transparent {
-    /* @apply drop-shadow-neon-md; */
-  }
-
-  .button-span-secondary-transparent {
-    /* @apply drop-shadow-neon-sm; */
-  }
-
-  .button-primary-solid {
-    @apply bg-pri-click flex items-center justify-center  text-acc-click   shadow-[inset_0_0_0_3px_var(--color-sec-click),var(--shadow-cont-mix-sec)];
-  }
-
-  .button-primary-outline {
-    @apply bg-cont-bg-pri  text-pri-click shadow-[inset_0_0_0_3px_var(--color-pri-click),var(--shadow-cont-mix-sec)];
-  }
-  .button-primary-transparent {
-    @apply text-pri-click p-0 border-transparent;
-  }
-
-  .button-secondary-solid {
-    @apply bg-sec-click text-pri-main  flex items-center justify-center [box-shadow:var(--shadow-cont-sec),var(--shadow-cont-sec-blur)];
-  }
-  .button-secondary-outline {
-    @apply bg-cont-bg-sec [box-shadow:var(--shadow-cont-sec),var(--shadow-cont-sec-blur)] text-sec-click;
-  }
-  .button-secondary-transparent {
-    @apply bg-none text-sec-click p-0 border-transparent;
-  }
-
-  .button-whatsapp-solid {
-    @apply bg-whatsapp-green  text-white shadow-neon-xs/50 hover:shadow-neon-sm/50;
   }
 
   /* Header  */
