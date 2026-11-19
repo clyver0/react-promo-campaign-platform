@@ -35,18 +35,16 @@ export const MarcasParticipantes = () => {
           className="marcas-title"
         />
         <div className="marcas-content">
-          <h3 className="text-marcas ">
-            <ul className="text-highlight-marcas">
-              Com as marcas participantes
-            </ul>
-            <ul> você tem mais chance de ganhar!</ul>
+          <h3 className="text-marcas text-highlight-marcas ">
+            Ganhe 4 números da sorte e 4 chances a cada 2 produtos participantes
+            acumulados.*
           </h3>
 
           <MarcasSwiper />
           {/* {isMobile ? <MarcasSwiper /> : <MarcasList />} */}
         </div>
       </div>
-<SectionFooter />
+      <SectionFooter />
     </section>
   );
 };

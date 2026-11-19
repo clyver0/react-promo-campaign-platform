@@ -81,12 +81,12 @@ export const Hero = () => {
         ) : (
           <div className="div-hero-desk flex-row ">
             {/* Coluna 1  - Selo*/}
-            <div className=" div-hero-desk space-x-[-30%] flex-row flex-1 2xl:flex-3  ">
+            <div className=" div-hero-desk space-x-[-30%] flex-row flex-1 2xl:flex-3 -500 ">
               <div className="img-wrapper-desk xl:items-end flex-4 floating-horizontal animation-delay-1">
                 <motion.img
                   {...Animation()}
                   alt="Vic fazendo compras para participar na Promoção Sua Compra Vale Ouro"
-                  className="img-hero-desk h-fit"
+                  className="img-hero-desk object-bottom"
                   src="/images/home/hero/desktop/persona.webp"
                 />
               </div>
@@ -95,7 +95,7 @@ export const Hero = () => {
                 <motion.img
                   {...Animation(0.2)}
                   alt="Promoção Sua Compra Vale Ouro - Marcas Campeãs"
-                  className="img-hero-desk h-fit "
+                  className="img-hero-desk  "
                   src="/images/home/hero/desktop/selo.webp"
                 />
               </div>

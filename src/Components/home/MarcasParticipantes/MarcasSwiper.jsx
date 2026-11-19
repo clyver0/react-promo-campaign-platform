@@ -114,7 +114,7 @@ export const MarcasSwiper = () => {
                         })}
                       >
                         <div
-                          className={` marcas-swiper-slide-wrapper-item  ${
+                          className={` marcas-swiper-slide-wrapper-item   ${
                             !isActive && "opacity-25"
                           }`}
                         >
