@@ -474,7 +474,7 @@
   }
 
   .footer {
-    @apply bg-pri-900 text-white z-0 rounded-t-xl rounded-b-none pb-28 font-paragraph;
+    @apply bg-pri-900 text-white z-0  rounded-b-none pb-28 font-paragraph;
   }
 
   .footer-btn {

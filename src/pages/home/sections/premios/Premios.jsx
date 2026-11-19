@@ -6,6 +6,7 @@ import { useTrackSection } from "../../../../data/useTrackSection";
 import { Detalhe } from "../../../../Components/home/Detalhe";
 import { useIsMobile } from "../../../../data/useIsMobile";
 import { Button } from "../../../../Components/Button";
+import { SectionFooter } from "../../../../Components/SectionFooter";
 
 export const Premios = ({ shadow = true }) => {
   // const { ref } = useTrackSection();
@@ -27,10 +28,7 @@ export const Premios = ({ shadow = true }) => {
         {isMobile ? (
           <div className="premios-wrapper ">
             <div className="premios-div   ">
-              <motion.div
-                {...Animation()}
-                className="z-1 premios-img   "
-              >
+              <motion.div {...Animation()} className="z-1 premios-img   ">
                 <img
                   className="premios-img floating"
                   alt="03 Motos Elétricas"
@@ -45,11 +43,8 @@ export const Premios = ({ shadow = true }) => {
                 />
               </motion.div>
             </div>
-             <div className="premios-div  gap-0 space-y-[-3%] ">
-              <motion.div
-                {...Animation()}
-                className=" premios-img  w-1/2 "
-              >
+            <div className="premios-div  gap-0 space-y-[-3%] ">
+              <motion.div {...Animation()} className=" premios-img  w-1/2 ">
                 <img
                   className="premios-img floating "
                   alt="03 Motos Elétricas"
@@ -119,6 +114,7 @@ export const Premios = ({ shadow = true }) => {
           </div>
         )}
       </div>
+      <SectionFooter />
     </section>
   );
 };

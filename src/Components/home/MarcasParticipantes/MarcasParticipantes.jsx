@@ -6,6 +6,8 @@ import { Detalhe } from "../Detalhe";
 import { useTrackSection } from "../../../data/useTrackSection";
 import { MarcasList } from "./MarcasList";
 import { useIsMobile } from "../../../data/useIsMobile";
+import { SectionFooter } from "../../SectionFooter";
+
 export const MarcasParticipantes = () => {
   const { isMobile } = useIsMobile(768);
 
@@ -14,7 +16,7 @@ export const MarcasParticipantes = () => {
     <section
       ref={ref}
       id="marcas-participantes"
-      className="section-home section-home-primary marcas-section"
+      className="section-home section-home-secondary marcas-section"
     >
       <Detalhe
         type="4-pri"
@@ -44,6 +46,7 @@ export const MarcasParticipantes = () => {
           {/* {isMobile ? <MarcasSwiper /> : <MarcasList />} */}
         </div>
       </div>
+<SectionFooter />
     </section>
   );
 };

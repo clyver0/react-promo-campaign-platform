@@ -8,6 +8,7 @@ import { Animation } from "../../data/Animation";
 import { useIsMobile } from "../../data/useIsMobile";
 import { Link } from "react-router-dom";
 import { Detalhe } from "./Detalhe";
+import { SectionFooter } from "../SectionFooter";
 
 export const MarcasImpulsionadoras = () => {
   const [data, setData] = useState([]);
@@ -36,7 +37,7 @@ export const MarcasImpulsionadoras = () => {
   return (
     <section
       // ref={ref}
-      id="marcas-impulsionadoras"
+      id="produtos-aceleradores"
       className="section-home section-home-secondary"
     >
       <Detalhe
@@ -51,7 +52,7 @@ export const MarcasImpulsionadoras = () => {
       <div className="wrapper-home">
         <Title
           nivel={2}
-          alt="Marcas Impulsionadoras"
+          alt="Produtos Aceleradores"
           titleImg="images/titles/chances-em-dobro.webp"
           className="imp-title 2xl:w-125!"
         />
@@ -105,6 +106,7 @@ export const MarcasImpulsionadoras = () => {
           </Button>
         </div>
       </div>
+      <SectionFooter color="sec"/>
     </section>
   );
 };

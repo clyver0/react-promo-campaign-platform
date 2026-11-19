@@ -2,6 +2,7 @@ import { Title } from "../Title";
 import { Button } from "../Button";
 import { Detalhe } from "./Detalhe";
 import { useTrackSection } from "../../data/useTrackSection";
+import { SectionFooter } from "../SectionFooter";
 
 export const Video = ({ linkVideo }) => {
   const token = localStorage.getItem("token");
@@ -38,6 +39,7 @@ export const Video = ({ linkVideo }) => {
           rel="preconnect"
         ></iframe>
       </div>
+      <SectionFooter/>
     </section>
   );
 };

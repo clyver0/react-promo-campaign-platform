@@ -9,6 +9,8 @@ import { UiKit } from "../../Components/home/UiKit";
 import { BottomBar } from "../../Components/home/BottomBar";
 import { useIsMobile } from "../../data/useIsMobile";
 import { useSiteInfo } from "../../data/siteInfo";
+import { MarcasParticipantes } from "../../Components/home/MarcasParticipantes/MarcasParticipantes";
+import { ProdutosAceleradores } from "../../Components/home/ProdutosAceleradores";
 
 export const Homepage = () => {
   const [data, setData] = useState([]);
@@ -27,10 +29,7 @@ export const Homepage = () => {
         setData(data);
         const agora = new Date();
         const dtFimCampanha = data.data_fim_campanha
-          ? new Date(
-              data.data_fim_campanha.replaceAll("-", "/") +
-                " 23:59:59",
-            )
+          ? new Date(data.data_fim_campanha.replaceAll("-", "/") + " 23:59:59")
           : null;
         api.get("/winner").then((winners) => {
           const temPremioFinal = winners?.some(
@@ -69,9 +68,10 @@ export const Homepage = () => {
 
   return (
     <main id="homepage" className="flex flex-col-reverse ">
-      <Video linkVideo={"https://www.youtube.com/embed/kQWkOsxds2w"}/>
+      <Video linkVideo={"https://www.youtube.com/embed/kQWkOsxds2w"} />
       {/* {siteVideo && <Video linkVideo={siteVideo} />} */}
-
+      <ProdutosAceleradores />
+      <MarcasParticipantes />
       <Premios />
       <ComoParticipar />
       {/* <UiKit/> */}

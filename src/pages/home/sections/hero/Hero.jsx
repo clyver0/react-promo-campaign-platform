@@ -10,6 +10,7 @@ export const Hero = () => {
   const { ref } = useTrackSection();
   const token = localStorage.getItem("token");
   const { isMobile } = useIsMobile(768);
+  
 
   return (
     <section
@@ -145,7 +146,7 @@ export const Hero = () => {
           </div>
         )}
       </div>
-        <SectionFooter className="z-3 absolute bottom-0" />
+        <SectionFooter className="z-3 absolute -bottom-1" />
     </section>
   );
 };
