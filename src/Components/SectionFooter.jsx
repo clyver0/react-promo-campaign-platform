@@ -1,4 +1,4 @@
-export const SectionFooter = ({ color = "pri" }) => {
+export const SectionFooter = ({ color = "pri", className="" }) => {
   const bg =
     color === "pri"
       ? "bg-[url('/images/base/footer-section-pri.webp')]"
@@ -8,7 +8,7 @@ export const SectionFooter = ({ color = "pri" }) => {
     <div
       alt="Divisão de Seção"
       aria-hidden="true"
-      className={`h-24 w-screen bg-no-repeat ${bg} bg-contain bg-bottom bg-`}
+      className={`h-24 w-screen bg-no-repeat ${bg} bg-contain bg-bottom ${className}`}
     />
   );
 };

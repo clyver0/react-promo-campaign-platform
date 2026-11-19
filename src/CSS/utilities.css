@@ -11,6 +11,14 @@
   animation-timing-function: ease-in-out;
 }
 
+.floating-horizontal {
+  animation-name: floating-horizontal;
+  animation-duration: 3s;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+}
+
+
 .wiggle {
   animation-name: wiggle;
   animation-duration: 1s;
@@ -266,6 +274,21 @@
     transform: translate(0, -0px);
   }
 }
+
+@keyframes floating-horizontal {
+  0% {
+    transform: translate(0, 0px);
+  }
+
+  50% {
+    transform: translate(15px, 0);
+  }
+
+  100% {
+    transform: translate(-0px, 0);
+  }
+}
+
 
 @keyframes wiggle {
   0% {

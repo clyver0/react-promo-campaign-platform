@@ -89,16 +89,16 @@
   }
   /* Title  */
   .title {
-    @apply w-full max-w-64 xl:max-w-80 h-auto mx-auto object-contain;
+    @apply w-full max-w-96  h-auto mx-auto object-contain;
   }
-
+/* 
   .title-primary {
     @apply drop-shadow-neon-xs;
   }
 
   .title-secondary {
     @apply drop-shadow-neon-xs;
-  }
+  } */
 
   .modal-title {
     @apply font-bold text-sec-click text-2xl;
@@ -398,7 +398,7 @@
   /* Hero  */
 
   .section-hero {
-    @apply min-h-screen h-auto md:h-screen overflow-hidden overflow-x-hidden pt-24 flex flex-col md:flex-row md:pb-6 md:px-8 md:pt-28 2xl:pt-32  rounded-t-none items-center justify-center;
+    @apply min-h-screen h-auto md:h-screen overflow-hidden overflow-x-hidden pt-28 flex flex-col  pb-0 md:pb-0 md:px-8 md:pt-28 xl:pt-36 rounded-t-none items-center justify-center;
   }
 
   /* Hero Mobile  */
@@ -424,11 +424,11 @@
   }
 
   .img-hero-desk {
-    @apply w-full h-full flex object-contain self-stretch;
+    @apply w-full h-full flex min-h-0 object-contain ;
   }
 
   .img-wrapper-desk {
-    @apply w-full h-full flex object-contain self-stretch min-h-0;
+    @apply w-full h-full flex object-contain min-h-0;
   }
 
   /*ganhadores*/
