@@ -32,7 +32,7 @@ export const MarcasSwiper = () => {
   //   fetchData();
   // }, []);
 
-  const marcasPorSlide = isMobile ? 14 : 27;
+  const marcasPorSlide = isMobile ? 14 : 14;
   // const grupos = chunkArray(data, marcasPorSlide);
   const grupos = chunkArray(marcasArray, marcasPorSlide);
 
@@ -44,7 +44,7 @@ export const MarcasSwiper = () => {
       {/* <Loading /> */}
       {/* ) : ( */}
       <motion.div className="swiper-div marcas-swiper-div" {...Animation()}>
-        <button className="arrow-swiper custom-prev rotate-y-180 marcas-arrow-swiper " />
+        <button className="arrow-swiper custom-prev rotate-y-180  " />
         <Swiper
           className="marcas-swiper"
           modules={[Navigation, Autoplay]}

@@ -10,7 +10,7 @@ import { Link } from "react-router-dom";
 import { Detalhe } from "./Detalhe";
 import { SectionFooter } from "../SectionFooter";
 
-export const MarcasImpulsionadoras = () => {
+export const ProdutosAceleradores = () => {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState();
 

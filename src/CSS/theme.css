@@ -46,6 +46,12 @@
   --tracking-title: normal;
   --tracking-subtitle: 0.08em;
 
+  
+  /* Line height */
+  --leading-paragraph: normal;
+  --leading-title: 100%;
+  --leading-subtitle: 100%;
+
   /* Colors */
 
   --color-pri-100: #5d1b6f;
