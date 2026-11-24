@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Navigation } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -6,16 +7,26 @@ import { motion } from "motion/react";
 import { Animation, MarcasAnimation } from "../../../data/Animation";
 import { chunkArray } from "../../../data/chunkArray";
 import { Loading } from "../../Loading";
+import { Link } from "react-router-dom";
 
-export const MarcasSwiper = () => {
+export const MarcasSwiper = ({
+  params = {},
+  className = "swiper-div marcas-swiper-div",
+  slideClassName = "marcas-swiper-slide",
+  slideWrapperClassName = "",
+  itemClassName = "marcas-swiper-slide-wrapper-item floating",
+  imageClassName = "marcas-swiper-slide-wrapper-item-img",
+  getMarcaLink,
+}) => {
+  const swiperId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const {
     data: marcas = [],
     isLoading,
     isError,
   } = useQuery({
-    queryKey: ["marcas"],
+    queryKey: ["marcas", params],
     queryFn: async () => {
-      const response = await api.get("/marcas");
+      const response = await api.get("/marcas", { params });
       return response.filter((marca) => marca.img);
     },
   });
@@ -32,8 +43,10 @@ export const MarcasSwiper = () => {
   const grupos = chunkArray(marcas, 14);
 
   return (
-    <motion.div className="swiper-div marcas-swiper-div" {...Animation()}>
-      <button className="arrow-swiper custom-prev rotate-y-180  " />
+    <motion.div className={className} {...Animation()}>
+      <button
+        className={`arrow-swiper custom-prev custom-prev-${swiperId} rotate-y-180`}
+      />
       <Swiper
         className="marcas-swiper"
         modules={[Navigation]}
@@ -41,14 +54,16 @@ export const MarcasSwiper = () => {
         slidesPerView={1}
         rewind={true}
         navigation={{
-          prevEl: ".custom-prev",
-          nextEl: ".custom-next",
+          prevEl: `.custom-prev-${swiperId}`,
+          nextEl: `.custom-next-${swiperId}`,
         }}
       >
         {grupos.map((grupo, slideIndex) => (
-          <SwiperSlide key={slideIndex} className="marcas-swiper-slide ">
+          <SwiperSlide key={slideIndex} className={slideClassName}>
             {({ isActive }) => (
-              <div className="marcas-swiper-slide-wrapper ">
+              <div
+                className={`marcas-swiper-slide-wrapper ${slideWrapperClassName}`}
+              >
                 {grupo.map((marca, index) => {
                   const animIndex = index % 4;
 
@@ -62,15 +77,29 @@ export const MarcasSwiper = () => {
                       })}
                     >
                       <div
-                        className={`marcas-swiper-slide-wrapper-item floating animation-delay-${animIndex} ${
-                          !isActive && "opacity-25"
-                        }`}
+                        className={[
+                          itemClassName,
+                          `animation-delay-${animIndex}`,
+                          !isActive && "opacity-25",
+                        ]
+                          .filter(Boolean)
+                          .join(" ")}
                       >
-                        <img
-                          src={marca.img}
-                          alt={marca.marca}
-                          className="marcas-swiper-slide-wrapper-item-img"
-                        />
+                        {getMarcaLink ? (
+                          <Link to={getMarcaLink(marca)}>
+                            <img
+                              src={marca.img}
+                              alt={marca.marca}
+                              className={`${imageClassName} animation-delay-${animIndex}`}
+                            />
+                          </Link>
+                        ) : (
+                          <img
+                            src={marca.img}
+                            alt={marca.marca}
+                            className={`${imageClassName} animation-delay-${animIndex}`}
+                          />
+                        )}
                       </div>
                     </motion.div>
                   );
@@ -80,7 +109,9 @@ export const MarcasSwiper = () => {
           </SwiperSlide>
         ))}
       </Swiper>
-      <button className="arrow-swiper custom-next marcas-arrow-swiper" />
+      <button
+        className={`arrow-swiper custom-next custom-next-${swiperId} marcas-arrow-swiper`}
+      />
     </motion.div>
   );
 };
