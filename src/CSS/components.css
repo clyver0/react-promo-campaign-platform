@@ -474,6 +474,26 @@
     @apply bg-pri-900 text-white z-0  rounded-b-none pb-28 font-paragraph;
   }
 
+  /* Botão flutuante "voltar ao topo" (VoltarAoTopo.jsx): mesmo gradiente/borda/sombra dourada dos botões do tema */
+  .voltar-ao-topo {
+    @apply fixed right-4 bottom-4 md:right-8 md:bottom-8 z-40 flex size-12 md:size-14 items-center justify-center
+      rounded-full bg-button text-pri-700 text-lg md:text-xl shadow-cont-pri cursor-pointer
+      before:bg-stroke-before before:rounded-full
+      opacity-0 translate-y-4 pointer-events-none transition-all duration-300
+      hover:brightness-110 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-acc-300
+      motion-reduce:transition-none;
+  }
+
+  .voltar-ao-topo-visivel {
+    @apply opacity-100 translate-y-0 pointer-events-auto;
+  }
+
+  /* Páginas internas: o .wrapper-internas (App.jsx, -space-y-20) entra 80px sobre o rodapé, então
+     o topo do rodapé ganha +80px (48+80 mobile, 64+80 desktop) para o "Ficou com dúvidas?" não ficar por baixo. */
+  .footer:has(~ main .wrapper-internas) {
+    @apply pt-32 md:pt-36;
+  }
+
   .footer-btn {
     @apply bg-transparent border-pri-click! text-pri-click hover:text-pri-click outline-4 shadow-none uppercase;
   }

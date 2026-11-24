@@ -1,226 +1,396 @@
-import { useEffect, useState } from "react";
-import { FaChevronLeft, FaMapMarkerAlt } from "react-icons/fa";
-import { FaCaretUp } from "react-icons/fa6";
-import { Search } from "../Components/Search";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { FaArrowLeftLong, FaChevronDown } from "react-icons/fa6";
+import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { Title } from "../Components/Title";
-import { Accordion } from "../Components/Accordion";
-import api from "../services/api";
+import { Button } from "../Components/Button";
 import { Loading } from "../Components/Loading";
+import { VoltarAoTopo } from "../Components/VoltarAoTopo";
+import api from "../services/api";
 
-const normalize = (v) => String(v ?? "").toLowerCase();
-const getUnitId = (unit) =>
-  `${unit.cnpj ?? "no-cnpj"}-${unit.cep ?? "no-cep"}-${unit.numero ?? "s-n"}`;
+// Lista longa (centenas de redes): os cards são montados em lotes conforme a rolagem. O próximo lote entra
+// bem antes do fim da tela (MARGEM_PRE_CARGA), para o usuário não perceber. A busca continua valendo para TODAS
+// as redes (os dados vêm inteiros do GET /branches; só a renderização é em lotes).
+const LOTE = 24; // 4 fileiras de 6 no desktop, 12 fileiras de 2 no celular
+const MARGEM_PRE_CARGA = "1200px 0px";
 
-export const RedesParticipantes = () => {
-  const [selectedBranch, setSelectedBranch] = useState(null);
+// Animações curtas (MotionConfig reducedMotion="user" desliga movimento para quem pede "reduzir movimento").
+const SUAVE = [0.22, 1, 0.36, 1];
+const animCard = (i) => ({
+  initial: { opacity: 0, y: 16 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: "0px 0px -40px 0px" },
+  exit: { opacity: 0, scale: 0.94, transition: { duration: 0.12 } },
+  // cascata por coluna (até 6), para a fileira entrar da esquerda para a direita
+  transition: { duration: 0.3, ease: SUAVE, delay: (i % 6) * 0.04 },
+});
 
-  return (
-    <section className="main-internas">
-      <div className="container mx-auto space-y-12">
-        {selectedBranch == null ? (
-          <RedesGrid setSelectedBranch={setSelectedBranch} />
-        ) : (
-          <RedeUnits
-            setSelectedBranch={setSelectedBranch}
-            selectedBranch={selectedBranch}
-          />
-        )}
-      </div>
-    </section>
-  );
+// Posição no documento ignorando transform (as entradas animam com translateY)
+const topoNoDocumento = (el) => {
+  let y = 0;
+  for (let n = el; n; n = n.offsetParent) y += n.offsetTop;
+  return y;
 };
 
-const RedesGrid = ({ setSelectedBranch }) => {
-  const [loading, setLoading] = useState(true);
-  const [word, setWord] = useState("");
-  const [filteredData, setFilteredData] = useState([]);
-  const [branches, setBranches] = useState([]);
+// Layout: Figma "mc-27" → Desk/Mob - Home e páginas públicas → produtos-participantes
+// (lista 30123:6327 / 30123:6746, detalhe 30123:6428 / 30123:6817). Extração em 2026/figma/redes-participantes.
+
+const normalizar = (v) =>
+  String(v ?? "")
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase()
+    .trim();
+
+// Campos da unidade em que a busca procura (Figma: "cidade, UF, bairro, rua ou nome da unidade").
+// Não há "nome da unidade" no back: a unidade é exibida como "Unidade <bairro>".
+const textoUnidade = (u) =>
+  normalizar([u.cidade, u.uf, u.bairro, u.endereco, u.complemento, u.cep].join(" "));
+
+const unidadeCombina = (u, termo) => textoUnidade(u).includes(termo);
+
+const idUnidade = (u) =>
+  u.idfilial ?? `${u.cnpj ?? "sem-cnpj"}-${u.cep ?? "sem-cep"}-${u.numero ?? "s-n"}`;
+
+const imagemRede = (nome) => `/images/redes/${nome}.jpg`;
+
+const aoFalharImagem = (e) => {
+  e.currentTarget.onerror = null;
+  e.currentTarget.src = "/images/indisponivel.jpg";
+};
+
+const useRedes = () => {
+  const [redes, setRedes] = useState([]);
+  const [carregando, setCarregando] = useState(true);
+  const [exemplo, setExemplo] = useState(false);
 
   useEffect(() => {
+    let ativo = true;
     api
       .get("/branches")
-      .then((response) => {
-        setBranches(response.branches || []);
-        setLoading(false);
+      .then((resp) => ativo && setRedes(resp?.branches || []))
+      .catch(async (erro) => {
+        console.error("Erro ao buscar redes:", erro);
+        // Só em desenvolvimento: sem API local, mostra dados de exemplo para ver o layout.
+        if (import.meta.env.DEV && ativo) {
+          const { redesMock } = await import("../data/redesMock.js");
+          setRedes(redesMock.branches);
+          setExemplo(true);
+        }
       })
-      .catch((error) => {
-        console.error("Erro ao buscar dados:", error);
-        setLoading(false);
-      });
+      .finally(() => ativo && setCarregando(false));
+    return () => {
+      ativo = false;
+    };
   }, []);
 
-  useEffect(() => {
-    const orderedGrid = [...branches].sort((a, b) =>
-      a.branch.localeCompare(b.branch, "pt-BR", { sensitivity: "base" }),
-    );
-    if (word) {
-      const filtered = orderedGrid.filter((e) =>
-        normalize(e.branch).includes(word),
-      );
-      setFilteredData(filtered);
-    } else {
-      setFilteredData(orderedGrid);
-    }
-  }, [branches, word]);
+  const ordenadas = useMemo(
+    () =>
+      [...redes].sort((a, b) =>
+        a.branch.localeCompare(b.branch, "pt-BR", { sensitivity: "base" }),
+      ),
+    [redes],
+  );
+
+  return { redes: ordenadas, carregando, exemplo };
+};
+
+export const RedesParticipantes = () => {
+  const { redes, carregando, exemplo } = useRedes();
+  const [busca, setBusca] = useState("");
+  const [selecionada, setSelecionada] = useState(null);
+  // Ficam no pai para sobreviver à ida ao detalhe: ao voltar, a lista reaparece do mesmo tamanho e no mesmo ponto.
+  const [qtdVisivel, setQtdVisivel] = useState(LOTE);
+  // Ao abrir uma rede, guarda qual card foi clicado e onde ele estava na tela; ao voltar, a lista é
+  // reposicionada para o card ficar no mesmo lugar e ele recebe o foco (teclado/leitor de tela não se perdem).
+  const ancora = useRef(null);
+
+  const mudarBusca = (valor) => {
+    setBusca(valor);
+    setQtdVisivel(LOTE);
+  };
+
+  const abrirRede = (rede, evento) => {
+    ancora.current = { nome: rede.branch, topo: evento.currentTarget.getBoundingClientRect().top };
+    setSelecionada(rede);
+    // "instant": o site tem scroll-behavior: smooth global, que faria a página rolar pela lista inteira
+    window.scrollTo({ top: 0, behavior: "instant" });
+  };
+
+  const voltarParaLista = () => setSelecionada(null);
+
+  useLayoutEffect(() => {
+    if (selecionada != null || !ancora.current) return;
+    const { nome, topo } = ancora.current;
+    ancora.current = null;
+    const card = [...document.querySelectorAll(".rede-card")].find((c) => c.dataset.rede === nome);
+    if (!card) return;
+    window.scrollTo({ top: topoNoDocumento(card) - topo, behavior: "instant" });
+    card.focus({ preventScroll: true });
+  }, [selecionada]);
 
   return (
-    <main className="main-internas ">
-      <Title
-        titleImg={"/images/titles/redes-participantes.webp"}
-        alt={"Redes-Participantes"}
-        className={"!w-72"}
-      />
-
-      <Search
-        onChange={(e) => setWord(e.target.value.toLowerCase())}
-        word={word}
-        placeholder="Busque pelo nome da rede"
-        isVisible={true}
-      />
-
-      {loading ? (
-        <Loading />
-      ) : filteredData.length === 0 ? (
-        <p className="text-center  mx-auto text-white  py-3 font-bold uppercase">
-          Nenhum resultado encontrado.
-        </p>
-      ) : (
-        <section className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 gap-2 md:gap-6 ">
-          {filteredData.map((branch) => (
-            <article
-              key={branch.id ?? branch.branch}
-              onClick={() => setSelectedBranch(structuredClone(branch))}
-              className="bg-white/10 redes-participantes-card p-2 flex flex-col items-center justify-center gap-2 cursor-pointer py-6"
-            >
-              <header className="text-lg font-black font-title uppercase text-pri-500  text-center leading-none min-h-12 line-clamp-2">
-                {branch.branch}
-              </header>
-              <div className="w-4/5 mx-auto aspect-square bg-white rounded-md overflow-hidden">
-                <img
-                  className="w-full"
-                  src={`/images/redes/${branch.branch}.jpg`}
-                  alt={branch.branch}
-                  onError={(e) => {
-                    e.currentTarget.onerror = null;
-                    e.currentTarget.src = "/images/indisponivel.jpg";
-                  }}
-                />
-              </div>
-              <footer className="text-lg font-black font-title uppercase text-sec-700">
-                Ver Lojas
-              </footer>
-            </article>
-          ))}
-        </section>
+    <MotionConfig reducedMotion="user">
+    <section id="redes-participantes" className="main-internas redes relative">
+      {exemplo && (
+        <p className="redes-aviso-exemplo">Dados de exemplo (API indisponível em dev)</p>
       )}
-    </main>
+      <Title
+        titleImg="/images/titles/redes-participantes.webp"
+        alt="Redes Participantes"
+        className="redes-title"
+      />
+
+      {selecionada == null ? (
+        <RedesLista
+          redes={redes}
+          carregando={carregando}
+          busca={busca}
+          setBusca={mudarBusca}
+          abrirRede={abrirRede}
+          qtdVisivel={qtdVisivel}
+          setQtdVisivel={setQtdVisivel}
+        />
+      ) : (
+        <RedeDetalhe rede={selecionada} busca={busca} voltar={voltarParaLista} />
+      )}
+
+      <VoltarAoTopo focarSeletor={selecionada == null ? "#redes-busca-campo" : undefined} />
+    </section>
+    </MotionConfig>
   );
 };
 
-const RedeUnits = ({ selectedBranch, setSelectedBranch }) => {
-  const [open, setOpen] = useState(null);
-  const [word, setWord] = useState("");
-  const [filteredData, setFilteredData] = useState([]);
+const RedesLista = ({ redes, carregando, busca, setBusca, abrirRede, qtdVisivel, setQtdVisivel }) => {
+  const termo = normalizar(busca);
 
-  useEffect(() => {
-    if (!selectedBranch || !Array.isArray(selectedBranch.units)) {
-      setFilteredData([]);
-      return;
-    }
-
-    const orderedUnits = [...selectedBranch.units].sort((a, b) =>
-      (a.bairro ?? "").localeCompare(b.bairro ?? "", "pt-BR", {
-        sensitivity: "base",
-      }),
+  const filtradas = useMemo(() => {
+    if (!termo) return redes;
+    return redes.filter(
+      (r) =>
+        normalizar(r.branch).includes(termo) ||
+        (r.units || []).some((u) => unidadeCombina(u, termo)),
     );
+  }, [redes, termo]);
 
-    if (word) {
-      const filtered = orderedUnits.filter(
-        (e) =>
-          normalize(e.endereco).includes(word) ||
-          normalize(e.bairro).includes(word) ||
-          normalize(e.cidade).includes(word) ||
-          normalize(e.cep).includes(word) ||
-          normalize(e.cnpj).includes(word),
-      );
+  const visiveis = filtradas.slice(0, qtdVisivel);
+  const temMais = visiveis.length < filtradas.length;
 
-      setFilteredData(filtered);
-    } else {
-      setFilteredData(orderedUnits);
-    }
-  }, [selectedBranch, word]);
+  // Sentinela no fim da grade: quando chega a MARGEM_PRE_CARGA da tela, monta o próximo lote.
+  const sentinela = useRef(null);
+  useEffect(() => {
+    if (!temMais || !sentinela.current) return;
+    const obs = new IntersectionObserver(
+      ([e]) => e.isIntersecting && setQtdVisivel((q) => q + LOTE),
+      { rootMargin: MARGEM_PRE_CARGA },
+    );
+    obs.observe(sentinela.current);
+    return () => obs.disconnect();
+  }, [temMais, visiveis.length, setQtdVisivel]);
 
   return (
-    <div className="w-full   gap-8  ">
-      <header className=" relative flex items-center flex-col gap-8 justify-center w-full">
-        <div
-          onClick={() => setSelectedBranch(null)}
-          className="absolute left-0 top-4 text-lg text-pri-700 font-black font-title uppercase flex gap-2 items-center justify-center cursor-pointer"
-        >
-          <FaChevronLeft /> Voltar{" "}
+    <motion.div
+      className="redes-conteudo"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.25 }}
+    >
+      <p className="redes-intro">
+        <span className="redes-intro-destaque">
+          Apenas as compras feitas nas lojas listadas aqui
+        </span>{" "}
+        serão válidas para a promoção.
+      </p>
+
+      <div className="redes-lista">
+        <div className="redes-busca">
+          <label htmlFor="redes-busca-campo" className="redes-busca-label">
+            Pesquise por cidade, UF, bairro, rua ou nome da unidade
+          </label>
+          <div className="redes-busca-campo">
+            <input
+              id="redes-busca-campo"
+              type="search"
+              value={busca}
+              onChange={(e) => setBusca(e.target.value)}
+              placeholder="Digite sua cidade, UF, bairro ou rua, ou o nome da unidade que deseja achar"
+              autoComplete="off"
+            />
+            <FaChevronDown className="redes-busca-icone" aria-hidden="true" />
+          </div>
         </div>
-        <h3 className="text-3xl text-center w-full text-sec-700 font-extrabold font-title uppercase pt-12">
-          {selectedBranch.branch}{" "}
-        </h3>
-        <div className="!w-48 mx-auto aspect-square bg-white rounded-md overflow-hidden redes-participantes-card ">
+
+        {carregando ? (
+          <Loading />
+        ) : filtradas.length === 0 ? (
+          <p className="redes-vazio">Nenhum resultado encontrado.</p>
+        ) : (
+          <>
+          <ul className="redes-grade">
+            {/* popLayout: ao filtrar, quem sai encolhe e some; quem fica desliza para a nova posição */}
+            <AnimatePresence mode="popLayout" initial={false}>
+            {visiveis.map((rede, i) => (
+              <motion.li key={rede.branch} layout="position" {...animCard(i)}>
+                <button
+                  type="button"
+                  className="rede-card"
+                  data-rede={rede.branch}
+                  onClick={(e) => abrirRede(rede, e)}
+                  aria-label={`Ver lojas da rede ${rede.branch}`}
+                >
+                  <span className="rede-card-nome">{rede.branch}</span>
+                  <img
+                    className="rede-card-img"
+                    src={imagemRede(rede.branch)}
+                    alt=""
+                    width={144}
+                    height={144}
+                    loading="lazy"
+                    decoding="async"
+                    onError={aoFalharImagem}
+                  />
+                  <span className="rede-card-acao">Ver lojas</span>
+                </button>
+              </motion.li>
+            ))}
+            </AnimatePresence>
+          </ul>
+          {temMais && <div ref={sentinela} className="redes-sentinela" aria-hidden="true" />}
+          </>
+        )}
+      </div>
+
+      <Button
+        link="/produtos-participantes/"
+        color="secondary"
+        fill="solid"
+        icon
+        className="redes-botao-produtos"
+        childrenClass="!w-[262px]"
+      >
+        {"Produtos\nparticipantes"}
+      </Button>
+    </motion.div>
+  );
+};
+
+const RedeDetalhe = ({ rede, busca, voltar }) => {
+  const termo = normalizar(busca);
+  const todas = useMemo(
+    () =>
+      [...(rede.units || [])].sort((a, b) =>
+        (a.bairro ?? "").localeCompare(b.bairro ?? "", "pt-BR", { sensitivity: "base" }),
+      ),
+    [rede],
+  );
+
+  // Se a busca achou a rede por endereço (e não pelo nome), mostra primeiro só as unidades que combinam.
+  const filtrarPelaBusca =
+    termo && !normalizar(rede.branch).includes(termo) && todas.some((u) => unidadeCombina(u, termo));
+  const [verTodas, setVerTodas] = useState(false);
+  const unidades = filtrarPelaBusca && !verTodas ? todas.filter((u) => unidadeCombina(u, termo)) : todas;
+
+  const [aberta, setAberta] = useState(() => (unidades[0] ? idUnidade(unidades[0]) : null));
+
+  return (
+    <motion.div
+      className="rede-detalhe"
+      initial={{ opacity: 0, x: 32 }}
+      animate={{ opacity: 1, x: 0 }}
+      transition={{ duration: 0.35, ease: SUAVE }}
+    >
+      <button type="button" className="rede-voltar" onClick={voltar}>
+        <FaArrowLeftLong aria-hidden="true" /> Voltar
+      </button>
+
+      <div className="rede-detalhe-colunas">
+        <div className="rede-detalhe-rede">
+          <h2 className="rede-detalhe-nome">{rede.branch}</h2>
           <img
-            className="w-full"
-            src={`/images/redes/${selectedBranch.branch}.jpg`}
-            alt={selectedBranch.branch}
-            onError={(e) => (e.target.src = "/images/indisponivel.jpg")}
+            className="rede-detalhe-img"
+            src={imagemRede(rede.branch)}
+            alt={rede.branch}
+            onError={aoFalharImagem}
           />
         </div>
-      </header>
 
-      <div className="w-full max-w-6xl mx-auto  flex flex-col gap-8 items-center justify-start pt-10">
-        <Search
-          onChange={(e) => setWord(e.target.value.toLowerCase())}
-          word={word}
-          placeholder="Busque pelo CNPJ, endereço, bairro ou CEP da loja"
-          isVisible={true}
-        />
-        <h2 className="text-3xl text-sec-700 font-extrabold font-title uppercase">
-          Unidades
-        </h2>
-        <div className="flex flex-col gap-6 w-full min-h-auto   ">
-          {filteredData.length === 0 ? (
-            <p className="text-center  mx-auto text-pri-500  py-3 font-bold ">
-              Nenhum resultado encontrado.
+        <div className="rede-detalhe-unidades">
+          <h3 className="rede-detalhe-titulo">Unidades</h3>
+
+          {filtrarPelaBusca && (
+            <p className="rede-detalhe-filtro">
+              {verTodas
+                ? `Mostrando todas as ${todas.length} unidades.`
+                : `Mostrando ${unidades.length} de ${todas.length} unidades para “${busca.trim()}”.`}{" "}
+              <button type="button" onClick={() => setVerTodas(!verTodas)}>
+                {verTodas ? "Só as da busca" : "Ver todas"}
+              </button>
             </p>
-          ) : (
-            filteredData.map((unit) => {
-              const unitId = getUnitId(unit);
+          )}
 
-              return (
-                <Accordion
-                  key={unitId}
-                  titleButton={`unidade ${unit.bairro}`}
-                  open={open === unitId} // ✅ Agora abre só o clicado
-                  onClick={() => setOpen(open === unitId ? null : unitId)}
-                  headerClass="redes-participantes-premios-header !text-pri-500 "
-                  className="meus-premios-accordion"
-                >
-                  <div
-                    className={`bg-white rounded-b-md flex-col justify-center itens-start gap-2 text-left text-pri-500 text-lg p-4  `}
+          {unidades.length === 0 ? (
+            <p className="redes-vazio">Nenhuma unidade cadastrada.</p>
+          ) : (
+            <ul className="rede-unidades">
+              {unidades.map((u, i) => {
+                const id = idUnidade(u);
+                const aberto = aberta === id;
+                const endereco = [u.endereco, u.numero].filter(Boolean).join(", ");
+                const mapa = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                  `${endereco} ${u.bairro ?? ""} ${u.cidade ?? ""} ${u.uf ?? ""}`,
+                )}`;
+                return (
+                  <motion.li
+                    key={id}
+                    className="rede-unidade"
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.3, ease: SUAVE, delay: 0.1 + Math.min(i, 8) * 0.05 }}
                   >
-                    <span>
-                      {`${unit.endereco}, ${unit.numero} - CEP ${unit.cep}`}{" "}
-                    </span>
-                    <span className="uppercase font-extrabold">{` -  ${unit.cidade} / ${unit.uf}`}</span>
-                    <a
-                      className="text-sec-700 font-extrabold uppercase flex items-center gap-2 w-fit py-2 "
-                      href={`https://www.google.com/maps/search/?api=1&query=${unit.endereco} ${unit.numero} ${unit.cidade}`}
-                      target="_blank"
+                    <button
+                      type="button"
+                      className="rede-unidade-cabecalho"
+                      aria-expanded={aberto}
+                      aria-controls={`unidade-${id}`}
+                      onClick={() => setAberta(aberto ? null : id)}
                     >
-                      Ver Localização
-                    </a>
-                  </div>
-                </Accordion>
-              );
-            })
+                      <span>Unidade {u.bairro}</span>
+                      <FaChevronDown
+                        className={`rede-unidade-seta ${aberto ? "rotate-180" : ""}`}
+                        aria-hidden="true"
+                      />
+                    </button>
+                    <AnimatePresence initial={false}>
+                    {aberto && (
+                      <motion.div
+                        id={`unidade-${id}`}
+                        className="rede-unidade-corpo-anim"
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.28, ease: SUAVE }}
+                      >
+                      <div className="rede-unidade-corpo">
+                        <p>
+                          {endereco}
+                          {u.complemento ? ` - ${u.complemento}` : ""}
+                          {u.cep ? ` - CEP ${u.cep}` : ""}
+                          <br />
+                          {[u.cidade, u.uf].filter(Boolean).join(" / ")}
+                        </p>
+                        <a href={mapa} target="_blank" rel="noopener noreferrer">
+                          Ver localização
+                        </a>
+                      </div>
+                      </motion.div>
+                    )}
+                    </AnimatePresence>
+                  </motion.li>
+                );
+              })}
+            </ul>
           )}
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 };
