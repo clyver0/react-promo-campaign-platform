@@ -21,7 +21,7 @@ export const HeaderTop = ({
   const { gameFinalizado } = useGame();
   return (
     <div className="bgPrimaryTop header-top ">
-      <HashLink to="/#index">
+      <HashLink to="/#index" className="header-top-logo-hash">
         <img
           className={`${bgPrimaryTop ? "" : "header-top-logo-primary"} header-top-logo`}
           src={

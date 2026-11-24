@@ -8,6 +8,9 @@ export const Navigation = ({ onToggle, onClick }) => {
   return (
     <div className={`header-navigation `}>
       {publicLinks.map((item) => {
+        const words = item.name.trim().split(/\s+/);
+        const label = words.length === 2 ? words.join("\n") : item.name;
+
         return (
           // <a key={item.name} href={item.link}>
           <div key={item.name}>
@@ -18,7 +21,7 @@ export const Navigation = ({ onToggle, onClick }) => {
               color={bgPrimaryTop ? "primary" : "secondary"}
               className="header-navigation-btn"
             >
-              {item.name}
+              {label}
             </Button>
           </div>
           //  </a>
