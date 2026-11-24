@@ -305,7 +305,7 @@
   }
 
   .button-span {
-    @apply transition-all flex justify-center items-center gap-2 flex-row;
+    @apply text-center transition-all flex justify-center items-center gap-2 flex-row;
   }
 
   /* Header  */
