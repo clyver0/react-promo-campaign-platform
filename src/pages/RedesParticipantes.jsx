@@ -45,7 +45,8 @@ const unidadeCombina = (u, termo) => textoUnidade(u).includes(termo);
 const idUnidade = (u) =>
   u.idfilial ?? `${u.cnpj ?? "sem-cnpj"}-${u.cep ?? "sem-cep"}-${u.numero ?? "s-n"}`;
 
-const imagemRede = (nome) => `/images/redes/${nome}.jpg`;
+// WebP 400x400 (2x do maior uso, 202 px no detalhe): 264 imagens, de 17,7 MB em JPG 500x500 para 2,6 MB
+const imagemRede = (nome) => `/images/redes/${nome}.webp`;
 
 const aoFalharImagem = (e) => {
   e.currentTarget.onerror = null;
