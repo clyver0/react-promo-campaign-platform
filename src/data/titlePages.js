@@ -44,4 +44,12 @@ export const titlePages = [
     path: '/cadastrar-cupons/',
     title: `${nomeCampanha} - Cadastrar Cupons`,
   },
+  {
+    path: '/produtos-participantes/',
+    title: `${nomeCampanha} - Produtos Participantes`,
+  },
+  {
+    path: '/redes-participantes/',
+    title: `${nomeCampanha} - Redes Participantes`,
+  },
 ];
