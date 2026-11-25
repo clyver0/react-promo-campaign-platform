@@ -210,9 +210,24 @@
     @apply flex w-full flex-col items-center gap-8;
   }
 
+  /* Aviso do rodapé: SÓ no mobile (Figma 30123:6744). Runs: ExtraBold 18 #ffde40 | Regular 16 branco | link ExtraBold 18 #ffeb8b sublinhado;
+     o print do Figma mostra os trechos em negrito em caixa alta. 78 px em 3 linhas = 26 px por linha. */
+  .pp-aviso {
+    @apply w-full text-center font-paragraph text-base text-white md:hidden;
+    line-height: 26px !important;
+  }
+
+  .pp-aviso-destaque {
+    @apply font-title text-lg uppercase text-acc-500;
+  }
+
+  .pp-aviso-link {
+    @apply font-title text-lg uppercase text-neon underline underline-offset-4 hover:text-acc-500;
+  }
+
   .pp-botao {
     /* desktop: 356 fixos como no Figma */
-    /* Figma: 356x72, texto em 2 linhas (262x36); no mobile o Figma estoura (356 em 343) → padding lateral menor */
-    @apply w-fit max-w-full px-4 py-[18px] text-lg leading-none whitespace-pre-line md:w-[356px] md:px-8;
+    /* Figma: 356x72, texto em 2 linhas (262x36); no mobile o Figma estoura (356 em 343) → ocupa a largura toda (343) */
+    @apply w-full px-4 py-[18px] text-lg leading-none whitespace-pre-line md:w-[356px] md:px-8;
   }
 }

@@ -167,17 +167,17 @@ export const ProdutosParticipantes = () => {
           )}
 
           <motion.div className="pp-rodape" {...Animation()}>
-            <p className="pp-intro">
-              <span className="pp-intro-destaque">Não são todas as lojas que participam da promoção.</span>{" "}
-              Apenas compras feitas nas{" "}
-              {/* Link (navegação do router) em vez de <a href>: não recarrega o app inteiro */}
-              <Link to="/lojas-participantes/" className="text-sec-click font-title">
+            {/* Texto só no mobile (o Figma desktop só tem o botão). "Lojas participantes" = página Redes Participantes
+                (não existe rota /lojas-participantes/ neste site). Link do router, não <a href>: não recarrega o app. */}
+            <p className="pp-aviso">
+              <span className="pp-aviso-destaque">Não são todas as lojas que participam da promoção</span>. Apenas as
+              lojas listadas nas{" "}
+              <Link to="/redes-participantes/" className="pp-aviso-link">
                 lojas participantes
-              </Link>{" "}
-              são válidas para a promoção.
+              </Link>
             </p>
-            <Button link="/lojas-participantes/" color="secondary" fill="solid" icon className="pp-botao" childrenClass="!w-[262px]">
-              {"Ver lojas\nparticipantes"}
+            <Button link="/redes-participantes/" color="secondary" fill="solid" icon className="pp-botao" childrenClass="md:!w-[262px]">
+              {"Ver redes\nparticipantes"}
             </Button>
           </motion.div>
         </div>
