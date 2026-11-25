@@ -1,5 +1,5 @@
-import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
-import { AnimatePresence, MotionConfig, motion } from "motion/react";
+import { useDeferredValue, useEffect, useMemo, useState } from "react";
+import { MotionConfig, motion } from "motion/react";
 import { FaChevronDown, FaMagnifyingGlass, FaCheck } from "react-icons/fa6";
 import { Link, useSearchParams } from "react-router-dom";
 import { useProducts } from "../Components/Produtos-Participantes/useProducts";
@@ -10,15 +10,16 @@ import { Button } from "../Components/Button";
 import { Loading } from "../Components/Loading";
 import { VoltarAoTopo } from "../Components/VoltarAoTopo";
 import { Animation } from "../data/Animation";
+import { semAcento } from "../services/produtos";
 
 // Layout: Figma "mc-27" → produtos-participantes (desktop 30123:6244, mobile 30123:6670).
-// Lista longa (centenas de produtos): os cards são montados em lotes conforme a rolagem; a busca continua valendo
-// para TODOS os produtos (os dados vêm inteiros do GET /products; só a renderização é em lotes).
+// Lista longa (milhares de produtos): os cards são montados em lotes, a cada clique em "Ver mais" (a rolagem infinita
+// acumulava milhares de nós no DOM e a página travava). A busca continua valendo para TODOS os produtos (os dados vêm
+// inteiros do GET /products; só a renderização é em lotes).
 const LOTE = 24; // 4 fileiras de 6 no desktop, 12 fileiras de 2 no celular
-const MARGEM_PRE_CARGA = "1200px 0px";
 
 export const ProdutosParticipantes = () => {
-  const { data, loading, exemplo } = useProducts();
+  const { data, loading, erro, recarregar, exemplo } = useProducts();
   const [searchParams] = useSearchParams();
 
   const marcaParam = searchParams.get("marca") || "";
@@ -43,6 +44,9 @@ export const ProdutosParticipantes = () => {
     [data],
   );
 
+  // ?marca=nestle (sem acento/caixa) deve marcar a opção "Nestlé" do select
+  const marcaValor = useMemo(() => marcasList.find((m) => semAcento(m) === semAcento(marca)) ?? "", [marcasList, marca]);
+
   // useDeferredValue: o campo de busca responde na hora; a filtragem da lista inteira roda em segundo plano
   const palavra = useDeferredValue(word);
   const filteredData = useMemo(
@@ -53,17 +57,7 @@ export const ProdutosParticipantes = () => {
   const visiveis = filteredData.slice(0, qtdVisivel);
   const temMais = visiveis.length < filteredData.length;
 
-  // Sentinela no fim da grade: quando chega a MARGEM_PRE_CARGA da tela, monta o próximo lote.
-  const sentinela = useRef(null);
-  useEffect(() => {
-    if (!temMais || !sentinela.current) return;
-    const obs = new IntersectionObserver(
-      ([e]) => e.isIntersecting && setQtdVisivel((q) => q + LOTE),
-      { rootMargin: MARGEM_PRE_CARGA },
-    );
-    obs.observe(sentinela.current);
-    return () => obs.disconnect();
-  }, [temMais, visiveis.length]);
+  const verMais = () => setQtdVisivel((q) => q + LOTE);
 
   // Qualquer mudança de filtro volta ao primeiro lote
   const mudar = (setter) => (valor) => {
@@ -97,7 +91,7 @@ export const ProdutosParticipantes = () => {
                 <select
                   id="pp-marca"
                   name="marca"
-                  value={marca}
+                  value={marcaValor}
                   onChange={(e) => mudar(setMarca)(e.target.value)}
                 >
                   <option value="">Todas as marcas</option>
@@ -146,29 +140,44 @@ export const ProdutosParticipantes = () => {
 
           {loading ? (
             <Loading />
+          ) : erro ? (
+            <p className="pp-vazio" role="alert">
+              Não foi possível carregar os produtos agora.{" "}
+              <button type="button" className="underline" onClick={() => recarregar()}>
+                Tentar de novo
+              </button>
+            </p>
+          ) : data.length === 0 ? (
+            <p className="pp-vazio">Nenhum produto disponível no momento.</p>
           ) : filteredData.length === 0 ? (
             <p className="pp-vazio">Nenhum resultado encontrado.</p>
           ) : (
             <>
               <ul className="pp-grade">
-                <AnimatePresence mode="popLayout">
-                  {visiveis.map((item, i) => (
-                    <CardProduto
-                      key={item.ean ? `${item.ean}-${item.id_produto ?? i}` : i}
-                      produto={item}
-                      indice={i}
-                      atrasoBase={atrasoInicial}
-                    />
-                  ))}
-                </AnimatePresence>
+                {visiveis.map((item, i) => (
+                  <CardProduto
+                    key={item.ean ? `${item.ean}-${item.id_produto ?? i}` : i}
+                    produto={item}
+                    indice={i}
+                    atrasoBase={atrasoInicial}
+                  />
+                ))}
               </ul>
-              {temMais && <div ref={sentinela} className="pp-sentinela" aria-hidden="true" />}
+              <p className="sr-only" role="status">
+                Mostrando {visiveis.length} de {filteredData.length} produtos.
+              </p>
             </>
           )}
 
           <motion.div className="pp-rodape" {...Animation()}>
             {/* Texto só no mobile (o Figma desktop só tem o botão). "Lojas participantes" = página Redes Participantes
                 (não existe rota /lojas-participantes/ neste site). Link do router, não <a href>: não recarrega o app. */}
+            {/* "Ver mais": mobile = antes do texto; desktop = ao lado do botão de redes (filhos diretos do rodapé) */}
+            {temMais && (
+              <Button color="primary" fill="solid" className="pp-botao" onClick={verMais}>
+                Ver mais
+              </Button>
+            )}
             <p className="pp-aviso">
               <span className="pp-aviso-destaque">Não são todas as lojas que participam da promoção</span>. Apenas as
               lojas listadas nas{" "}

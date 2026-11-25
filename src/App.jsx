@@ -21,6 +21,8 @@ function App() {
   );
   const hostname = window.location.hostname;
   const location = useLocation();
+  // Páginas com listas enormes: o fundo "cover" esticaria a imagem pela página inteira (fica pixelado); ver .bg-pagina-longa
+  const paginaLonga = /^\/(produtos|redes)-participantes/.test(location.pathname);
   const token = localStorage.getItem("token");
   // const token = true;
   const pwdToken = "4102705";
@@ -144,7 +146,7 @@ function App() {
                   <div
                     className={`wrapper-internas ${
                       !isPrimaryPage ? " bg-sec shadow-none" : "bg-pri"
-                    }`}
+                    } ${paginaLonga ? "bg-pagina-longa" : ""}`}
                   >
                     <section
                       className={` section-internas  ${token ? "md:pt-48" : ""}`}

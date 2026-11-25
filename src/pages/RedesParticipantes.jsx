@@ -10,22 +10,13 @@ import { VoltarAoTopo } from "../Components/VoltarAoTopo";
 import { Animation } from "../data/Animation";
 import { buscarRedes } from "../services/redes";
 
-// Lista longa (centenas de redes): os cards são montados em lotes conforme a rolagem. O próximo lote entra
-// bem antes do fim da tela (MARGEM_PRE_CARGA), para o usuário não perceber. A busca continua valendo para TODAS
-// as redes (os dados vêm inteiros do GET /branches; só a renderização é em lotes).
+// Lista longa (milhares de redes/unidades): os cards são montados em lotes, a cada clique em "Ver mais" (a rolagem
+// infinita acumulava nós no DOM e a página travava). A busca continua valendo para TODAS as redes (os dados vêm
+// inteiros do GET /branches; só a renderização é em lotes).
 const LOTE = 24; // 4 fileiras de 6 no desktop, 12 fileiras de 2 no celular
-const MARGEM_PRE_CARGA = "1200px 0px";
 
 // Animações curtas (MotionConfig reducedMotion="user" desliga movimento para quem pede "reduzir movimento").
 const SUAVE = [0.22, 1, 0.36, 1];
-const animCard = (i, base = 0) => ({
-  initial: { opacity: 0, y: 16 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: "0px 0px -40px 0px" },
-  exit: { opacity: 0, scale: 0.94, transition: { duration: 0.12 } },
-  // cascata por coluna (até 6), para a fileira entrar da esquerda para a direita
-  transition: { duration: 0.3, ease: SUAVE, delay: base + (i % 6) * 0.04 },
-});
 
 // Posição no documento ignorando transform (as entradas animam com translateY)
 const topoNoDocumento = (el) => {
@@ -160,7 +151,8 @@ export const RedesParticipantes = () => {
 // memo: ao digitar na busca ou carregar o próximo lote, só os cards novos renderizam (a lista tem centenas de redes)
 const RedeCard = memo(function RedeCard({ rede, indice, atraso, abrirRede }) {
   return (
-    <motion.li layout="position" {...animCard(indice, atraso)}>
+    // Entrada por CSS (keyframe rede-entra): sem layout/whileInView/exit do motion em cada card
+    <li className="rede-item" style={{ animationDelay: `${atraso + (indice % 6) * 0.04}s` }}>
       <button
         type="button"
         className="rede-card"
@@ -181,7 +173,7 @@ const RedeCard = memo(function RedeCard({ rede, indice, atraso, abrirRede }) {
         />
         <span className="rede-card-acao">Ver lojas</span>
       </button>
-    </motion.li>
+    </li>
   );
 });
 
@@ -217,17 +209,7 @@ const RedesLista = ({ redes, carregando, erro, recarregar, busca, setBusca, abri
   const visiveis = filtradas.slice(0, qtdVisivel);
   const temMais = visiveis.length < filtradas.length;
 
-  // Sentinela no fim da grade: quando chega a MARGEM_PRE_CARGA da tela, monta o próximo lote.
-  const sentinela = useRef(null);
-  useEffect(() => {
-    if (!temMais || !sentinela.current) return;
-    const obs = new IntersectionObserver(
-      ([e]) => e.isIntersecting && setQtdVisivel((q) => q + LOTE),
-      { rootMargin: MARGEM_PRE_CARGA },
-    );
-    obs.observe(sentinela.current);
-    return () => obs.disconnect();
-  }, [temMais, visiveis.length, setQtdVisivel]);
+  const verMais = () => setQtdVisivel((q) => q + LOTE);
 
   return (
     <motion.div
@@ -278,20 +260,25 @@ const RedesLista = ({ redes, carregando, erro, recarregar, busca, setBusca, abri
         ) : (
           <>
           <ul className="redes-grade">
-            {/* popLayout: ao filtrar, quem sai encolhe e some; quem fica desliza para a nova posição */}
-            <AnimatePresence mode="popLayout">
             {visiveis.map((rede, i) => (
               <RedeCard key={rede.branch} rede={rede} indice={i} atraso={atrasoInicial} abrirRede={abrirRede} />
             ))}
-            </AnimatePresence>
           </ul>
-          {temMais && <div ref={sentinela} className="redes-sentinela" aria-hidden="true" />}
+          <p className="sr-only" role="status">
+            Mostrando {visiveis.length} de {filtradas.length} redes.
+          </p>
           </>
         )}
       </div>
 
       <motion.div className="redes-rodape" {...Animation()}>
         {/* Texto só no mobile (Figma 30123:6815); o desktop só tem o botão */}
+        {/* "Ver mais": mobile = antes do texto; desktop = ao lado do botão de produtos (filhos diretos do rodapé) */}
+        {!carregando && !erro && temMais && (
+          <Button color="primary" fill="solid" className="redes-botao-produtos" onClick={verMais}>
+            Ver mais
+          </Button>
+        )}
         <p className="redes-aviso">
           <span className="redes-aviso-destaque">Não são todas os produtos que participam da promoção</span>. Apenas os
           produtos nos{" "}

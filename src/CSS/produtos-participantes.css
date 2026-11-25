@@ -120,7 +120,16 @@
   }
 
   .pp-card {
-    @apply relative flex w-full flex-col items-center justify-center gap-4 rounded-2xl bg-cont-bg-sec p-4 shadow-cont-sec backdrop-blur-lg before:rounded-2xl before:bg-stroke-before md:w-[184px] overflow-hidden transition-[translate] duration-200 hover:-translate-y-1 motion-reduce:transition-none;
+    @apply relative flex w-full flex-col items-center justify-center gap-4 rounded-2xl bg-cont-bg-sec p-4 shadow-cont-sec before:rounded-2xl before:bg-stroke-before md:w-[184px] overflow-hidden transition-[translate] duration-200 hover:-translate-y-1 motion-reduce:transition-none motion-reduce:animate-none;
+    /* Sem backdrop-blur aqui: centenas de backdrop-filter = centenas de camadas na GPU (lentidão e fundo pixelado) */
+    animation: pp-entra 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes pp-entra {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
   }
 
   /* Brilho no hover: faixa dourada diagonal atravessa o card uma vez (::before já é a borda dourada).
@@ -201,16 +210,17 @@
     @apply font-bold;
   }
 
-  .pp-sentinela {
-    @apply -mt-12 h-px w-full;
-  }
-
   .pp-vazio {
     @apply py-3 text-center font-title text-white;
   }
 
   .pp-rodape {
-    @apply flex w-full flex-col items-center gap-8;
+    @apply flex w-full flex-col items-center gap-8 md:flex-row md:flex-wrap md:justify-center md:gap-6;
+  }
+
+  /* Desktop: "Ver mais" e "Ver redes" lado a lado, mesmo tamanho (o wrapper do link é w-full: encolhe ao botão) */
+  .pp-rodape > * {
+    @apply md:w-auto md:shrink-0;
   }
 
   /* Aviso do rodapé: SÓ no mobile (Figma 30123:6744). Runs: ExtraBold 18 #ffde40 | Regular 16 branco | link ExtraBold 18 #ffeb8b sublinhado;
@@ -231,6 +241,7 @@
   .pp-botao {
     /* desktop: 356 fixos como no Figma */
     /* Figma: 356x72, texto em 2 linhas (262x36); no mobile o Figma estoura (356 em 343) → ocupa a largura toda (343) */
-    @apply w-full px-4 py-[18px] text-lg leading-none whitespace-pre-line md:w-[356px] md:px-8;
+    /* min-h 72: "Ver mais" (1 linha) tem a mesma altura do botão de 2 linhas */
+    @apply min-h-[72px] w-full px-4 py-[18px] text-lg leading-none whitespace-pre-line md:w-[356px] md:px-8;
   }
 }

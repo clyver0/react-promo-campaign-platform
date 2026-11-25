@@ -59,7 +59,7 @@
   }
 
   .rede-card {
-    @apply relative bg-cont-bg-sec backdrop-blur-lg shadow-cont-sec before:bg-stroke-before flex h-64 w-full cursor-pointer flex-col items-center justify-center gap-4 rounded-2xl p-4 transition-transform duration-200 before:rounded-2xl hover:-translate-y-1 focus-visible:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-acc-500 md:w-44;
+    @apply relative bg-cont-bg-sec shadow-cont-sec before:bg-stroke-before flex h-64 w-full cursor-pointer flex-col items-center justify-center gap-4 rounded-2xl p-4 transition-transform duration-200 before:rounded-2xl hover:-translate-y-1 focus-visible:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-acc-500 md:w-44;
   }
 
   /* Brilho no hover/foco: faixa dourada diagonal atravessa o card uma vez (::before já é a borda dourada) */
@@ -95,9 +95,27 @@
     @apply font-title text-lg leading-[13px] text-acc-300;
   }
 
-  /* Marcador invisível do fim da grade (carregamento em lotes); -mt-12 anula o gap do .redes-lista */
-  .redes-sentinela {
-    @apply -mt-12 h-px w-full;
+  /* Entrada do card por CSS (sem motion por card) */
+  .rede-item {
+    animation: rede-entra 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes rede-entra {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rede-item {
+      animation: none;
+    }
+  }
+
+  /* Desktop: "Ver mais" e "Produtos participantes" lado a lado, mesmo tamanho (o wrapper do link é w-full: encolhe ao botão) */
+  .redes-rodape > * {
+    @apply md:w-auto md:shrink-0;
   }
 
   .redes-vazio {
@@ -105,7 +123,7 @@
   }
 
   .redes-rodape {
-    @apply flex w-full flex-col items-center gap-8;
+    @apply flex w-full flex-col items-center gap-8 md:flex-row md:flex-wrap md:justify-center md:gap-6;
   }
 
   /* Aviso do rodapé: SÓ no mobile (Figma 30123:6815). Runs: ExtraBold 18 #ffde40 | Regular 16 branco | link ExtraBold 18 #ffeb8b
@@ -126,7 +144,8 @@
   .redes-botao-produtos {
     /* Figma: 356x72, texto em 2 linhas (262x36) */
     /* No mobile o Figma estoura (356 em 343): ocupa a largura toda (343) */
-    @apply w-full px-4 py-[18px] text-lg leading-none whitespace-pre-line md:w-fit md:px-8;
+    /* min-h 72 e md:w-[356px]: "Ver mais" (1 linha) tem o mesmo tamanho do botão de 2 linhas */
+    @apply min-h-[72px] w-full px-4 py-[18px] text-lg leading-none whitespace-pre-line md:w-[356px] md:px-8;
   }
 
   /* Detalhe da rede */

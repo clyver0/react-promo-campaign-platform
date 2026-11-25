@@ -1,9 +1,7 @@
 import { memo, useId, useState } from "react";
-import { motion } from "motion/react";
 
 // Card de produto — Figma mc-27: desktop 30123:6252 (acelerador) / 30123:6261 (normal), mobile 30123:6677 / 30123:6684.
 // Acelerador ("I" em produto_participante) = fundo rosa sólido + selo "ACELERADOR"; normal = fundo translúcido.
-const SUAVE = [0.22, 1, 0.36, 1];
 
 const aoFalharImagem = (e) => {
   e.currentTarget.onerror = null;
@@ -44,22 +42,18 @@ const EstrelaSelo = () => {
 
 // memo: ao digitar na busca ou carregar o próximo lote, só os cards novos/alterados renderizam (a lista pode ter centenas).
 export const CardProduto = memo(function CardProduto({ produto, indice = 0, atrasoBase = 0 }) {
-  const acelerador = String(produto.produto_participante ?? "").trim().toUpperCase() === "I";
+  const { acelerador } = produto; // já calculado pelo adaptador (src/services/produtos.js)
   // O brilho do selo só toca depois que o card terminou de entrar (senão, na 1ª fileira, passava com o card ainda invisível)
   const [entrou, setEntrou] = useState(false);
 
   return (
-    <motion.li
-      layout="position"
+    // Entrada por CSS (keyframe pp-entra), não por motion: com milhares de cards, layout/whileInView/exit por card
+    // (um observer e uma medição de layout cada) eram o que travava a página.
+    <li
       className={`pp-card ${acelerador ? "pp-card-acelerador" : ""}`}
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -40px 0px" }}
-      // ao filtrar, quem sai encolhe e some; quem fica desliza para a nova posição (AnimatePresence popLayout na página)
-      exit={{ opacity: 0, scale: 0.94, transition: { duration: 0.12 } }}
       // cascata por coluna (até 6), para a fileira entrar da esquerda para a direita
-      transition={{ duration: 0.3, ease: SUAVE, delay: atrasoBase + (indice % 6) * 0.04 }}
-      onAnimationComplete={() => !entrou && setEntrou(true)}
+      style={{ animationDelay: `${atrasoBase + (indice % 6) * 0.04}s` }}
+      onAnimationEnd={(e) => e.target === e.currentTarget && !entrou && setEntrou(true)}
     >
       <div className="pp-card-texto">
         {acelerador && (
@@ -86,6 +80,6 @@ export const CardProduto = memo(function CardProduto({ produto, indice = 0, atra
       <p className="pp-card-ean">
         <strong>EAN:</strong> {produto.ean}
       </p>
-    </motion.li>
+    </li>
   );
 });

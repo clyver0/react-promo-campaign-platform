@@ -50,6 +50,15 @@
     @apply bg-cover bg-center bg-no-repeat font-paragraph;
   }
 
+  /* Página muito alta: "cover" na altura toda ampliava a imagem (pixelada e pesada para a GPU). Aqui a imagem fica
+     fixa na janela (tamanho de uma tela) e só o degradê do topo acompanha a rolagem. */
+  .wrapper-internas.bg-pagina-longa {
+    background-attachment: scroll, fixed;
+    background-size: 100% 800px, cover;
+    background-position: top, center;
+    background-repeat: no-repeat;
+  }
+
   .font-paragraph {
     @apply font-normal;
   }
