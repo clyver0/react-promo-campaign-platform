@@ -8,7 +8,7 @@ import { Button } from "../Components/Button";
 import { Loading } from "../Components/Loading";
 import { VoltarAoTopo } from "../Components/VoltarAoTopo";
 import { Animation } from "../data/Animation";
-import api from "../services/api";
+import { buscarRedes } from "../services/redes";
 
 // Lista longa (centenas de redes): os cards são montados em lotes conforme a rolagem. O próximo lote entra
 // bem antes do fim da tela (MARGEM_PRE_CARGA), para o usuário não perceber. A busca continua valendo para TODAS
@@ -67,24 +67,12 @@ const SEM_REDES = [];
 // react-query: a lista de redes quase não muda → 30 min em cache (voltar para a página não busca de novo) e sem refetch ao
 // voltar para a aba. Ordenação feita uma vez, dentro do useMemo.
 const useRedes = () => {
-  const { data: resposta, isLoading } = useQuery({
+  const { data: resposta, isLoading, isError, refetch } = useQuery({
     queryKey: ["branches"],
     staleTime: 1000 * 60 * 30,
     refetchOnWindowFocus: false,
-    queryFn: async () => {
-      try {
-        const resp = await api.get("/branches");
-        return { redes: resp?.branches || [], exemplo: false };
-      } catch (erro) {
-        console.error("Erro ao buscar redes:", erro);
-        // Só em desenvolvimento: sem API local, mostra dados de exemplo para ver o layout.
-        if (import.meta.env.DEV) {
-          const { redesMock } = await import("../data/redesMock.js");
-          return { redes: redesMock.branches, exemplo: true };
-        }
-        return { redes: [], exemplo: false };
-      }
-    },
+    retry: 1,
+    queryFn: buscarRedes, // src/services/redes.js: GET /branches + adaptador (único ponto que conhece o formato da API)
   });
 
   const ordenadas = useMemo(
@@ -97,11 +85,11 @@ const useRedes = () => {
     [resposta],
   );
 
-  return { redes: ordenadas, carregando: isLoading, exemplo: !!resposta?.exemplo };
+  return { redes: ordenadas, carregando: isLoading, erro: isError, recarregar: refetch, exemplo: !!resposta?.exemplo };
 };
 
 export const RedesParticipantes = () => {
-  const { redes, carregando, exemplo } = useRedes();
+  const { redes, carregando, erro, recarregar, exemplo } = useRedes();
   const [busca, setBusca] = useState("");
   const [selecionada, setSelecionada] = useState(null);
   // Ficam no pai para sobreviver à ida ao detalhe: ao voltar, a lista reaparece do mesmo tamanho e no mesmo ponto.
@@ -151,6 +139,8 @@ export const RedesParticipantes = () => {
         <RedesLista
           redes={redes}
           carregando={carregando}
+          erro={erro}
+          recarregar={recarregar}
           busca={busca}
           setBusca={mudarBusca}
           abrirRede={abrirRede}
@@ -195,7 +185,7 @@ const RedeCard = memo(function RedeCard({ rede, indice, atraso, abrirRede }) {
   );
 });
 
-const RedesLista = ({ redes, carregando, busca, setBusca, abrirRede, qtdVisivel, setQtdVisivel }) => {
+const RedesLista = ({ redes, carregando, erro, recarregar, busca, setBusca, abrirRede, qtdVisivel, setQtdVisivel }) => {
   // useDeferredValue: o campo responde na hora; a filtragem de centenas de redes roda em segundo plano
   const termo = normalizar(useDeferredValue(busca));
 
@@ -274,6 +264,15 @@ const RedesLista = ({ redes, carregando, busca, setBusca, abrirRede, qtdVisivel,
 
         {carregando ? (
           <Loading />
+        ) : erro ? (
+          <p className="redes-vazio" role="alert">
+            Não foi possível carregar as redes agora.{" "}
+            <button type="button" className="underline" onClick={() => recarregar()}>
+              Tentar de novo
+            </button>
+          </p>
+        ) : redes.length === 0 ? (
+          <p className="redes-vazio">Nenhuma rede disponível no momento.</p>
         ) : filtradas.length === 0 ? (
           <p className="redes-vazio">Nenhum resultado encontrado.</p>
         ) : (
@@ -351,6 +350,8 @@ const RedeDetalhe = ({ rede, busca, voltar }) => {
             className="rede-detalhe-img"
             src={imagemRede(rede.branch)}
             alt={rede.branch}
+            width={202}
+            height={202}
             onError={aoFalharImagem}
           />
         </div>
@@ -395,7 +396,8 @@ const RedeDetalhe = ({ rede, busca, voltar }) => {
                       aria-controls={`unidade-${id}`}
                       onClick={() => setAberta(aberto ? null : id)}
                     >
-                      <span>Unidade {u.bairro}</span>
+                      {/* dados reais têm unidade sem bairro: cai para a cidade, nunca "Unidade" sozinho */}
+                      <span>Unidade {u.bairro || u.cidade || "sem bairro"}</span>
                       <FaChevronDown
                         className={`rede-unidade-seta ${aberto ? "rotate-180" : ""}`}
                         aria-hidden="true"
