@@ -1,5 +1,6 @@
 import { memo, useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { Link } from "react-router-dom";
 import { FaArrowLeftLong, FaChevronDown } from "react-icons/fa6";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { Title } from "../Components/Title";
@@ -290,14 +291,22 @@ const RedesLista = ({ redes, carregando, busca, setBusca, abrirRede, qtdVisivel,
         )}
       </div>
 
-      <motion.div {...Animation()}>
+      <motion.div className="redes-rodape" {...Animation()}>
+        {/* Texto só no mobile (Figma 30123:6815); o desktop só tem o botão */}
+        <p className="redes-aviso">
+          <span className="redes-aviso-destaque">Não são todas os produtos que participam da promoção</span>. Apenas os
+          produtos nos{" "}
+          <Link to="/produtos-participantes/" className="redes-aviso-link">
+            produtos participantes
+          </Link>
+        </p>
         <Button
           link="/produtos-participantes/"
           color="secondary"
           fill="solid"
           icon
           className="redes-botao-produtos"
-          childrenClass="!w-[262px]"
+          childrenClass="md:!w-[262px]"
         >
           {"Produtos\nparticipantes"}
         </Button>

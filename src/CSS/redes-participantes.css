@@ -104,10 +104,29 @@
     @apply py-3 text-center font-title text-white;
   }
 
+  .redes-rodape {
+    @apply flex w-full flex-col items-center gap-8;
+  }
+
+  /* Aviso do rodapé: SÓ no mobile (Figma 30123:6815). Runs: ExtraBold 18 #ffde40 | Regular 16 branco | link ExtraBold 18 #ffeb8b
+     sublinhado; o print do Figma mostra os trechos em negrito em caixa alta. 78 px em 3 linhas = 26 px por linha. */
+  .redes-aviso {
+    @apply w-full text-center font-paragraph text-base text-white md:hidden;
+    line-height: 26px !important;
+  }
+
+  .redes-aviso-destaque {
+    @apply font-title text-lg uppercase text-acc-500;
+  }
+
+  .redes-aviso-link {
+    @apply font-title text-lg uppercase text-neon underline underline-offset-4 hover:text-acc-500;
+  }
+
   .redes-botao-produtos {
     /* Figma: 356x72, texto em 2 linhas (262x36) */
-    /* No mobile o Figma estoura (356 em 343): padding lateral menor para caber */
-    @apply w-fit max-w-full px-4 md:px-8 py-[18px] text-lg leading-none whitespace-pre-line;
+    /* No mobile o Figma estoura (356 em 343): ocupa a largura toda (343) */
+    @apply w-full px-4 py-[18px] text-lg leading-none whitespace-pre-line md:w-fit md:px-8;
   }
 
   /* Detalhe da rede */
