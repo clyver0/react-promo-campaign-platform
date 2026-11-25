@@ -1,10 +1,12 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { memo, useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { FaArrowLeftLong, FaChevronDown } from "react-icons/fa6";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { Title } from "../Components/Title";
 import { Button } from "../Components/Button";
 import { Loading } from "../Components/Loading";
 import { VoltarAoTopo } from "../Components/VoltarAoTopo";
+import { Animation } from "../data/Animation";
 import api from "../services/api";
 
 // Lista longa (centenas de redes): os cards são montados em lotes conforme a rolagem. O próximo lote entra
@@ -15,13 +17,13 @@ const MARGEM_PRE_CARGA = "1200px 0px";
 
 // Animações curtas (MotionConfig reducedMotion="user" desliga movimento para quem pede "reduzir movimento").
 const SUAVE = [0.22, 1, 0.36, 1];
-const animCard = (i) => ({
+const animCard = (i, base = 0) => ({
   initial: { opacity: 0, y: 16 },
   whileInView: { opacity: 1, y: 0 },
   viewport: { once: true, margin: "0px 0px -40px 0px" },
   exit: { opacity: 0, scale: 0.94, transition: { duration: 0.12 } },
   // cascata por coluna (até 6), para a fileira entrar da esquerda para a direita
-  transition: { duration: 0.3, ease: SUAVE, delay: (i % 6) * 0.04 },
+  transition: { duration: 0.3, ease: SUAVE, delay: base + (i % 6) * 0.04 },
 });
 
 // Posição no documento ignorando transform (as entradas animam com translateY)
@@ -58,40 +60,43 @@ const aoFalharImagem = (e) => {
   e.currentTarget.src = "/images/indisponivel.jpg";
 };
 
-const useRedes = () => {
-  const [redes, setRedes] = useState([]);
-  const [carregando, setCarregando] = useState(true);
-  const [exemplo, setExemplo] = useState(false);
+// Referência estável enquanto carrega (um [] novo a cada render invalidaria os useMemo de quem usa o hook)
+const SEM_REDES = [];
 
-  useEffect(() => {
-    let ativo = true;
-    api
-      .get("/branches")
-      .then((resp) => ativo && setRedes(resp?.branches || []))
-      .catch(async (erro) => {
+// react-query: a lista de redes quase não muda → 30 min em cache (voltar para a página não busca de novo) e sem refetch ao
+// voltar para a aba. Ordenação feita uma vez, dentro do useMemo.
+const useRedes = () => {
+  const { data: resposta, isLoading } = useQuery({
+    queryKey: ["branches"],
+    staleTime: 1000 * 60 * 30,
+    refetchOnWindowFocus: false,
+    queryFn: async () => {
+      try {
+        const resp = await api.get("/branches");
+        return { redes: resp?.branches || [], exemplo: false };
+      } catch (erro) {
         console.error("Erro ao buscar redes:", erro);
         // Só em desenvolvimento: sem API local, mostra dados de exemplo para ver o layout.
-        if (import.meta.env.DEV && ativo) {
+        if (import.meta.env.DEV) {
           const { redesMock } = await import("../data/redesMock.js");
-          setRedes(redesMock.branches);
-          setExemplo(true);
+          return { redes: redesMock.branches, exemplo: true };
         }
-      })
-      .finally(() => ativo && setCarregando(false));
-    return () => {
-      ativo = false;
-    };
-  }, []);
+        return { redes: [], exemplo: false };
+      }
+    },
+  });
 
   const ordenadas = useMemo(
     () =>
-      [...redes].sort((a, b) =>
-        a.branch.localeCompare(b.branch, "pt-BR", { sensitivity: "base" }),
-      ),
-    [redes],
+      resposta?.redes
+        ? [...resposta.redes].sort((a, b) =>
+            a.branch.localeCompare(b.branch, "pt-BR", { sensitivity: "base" }),
+          )
+        : SEM_REDES,
+    [resposta],
   );
 
-  return { redes: ordenadas, carregando, exemplo };
+  return { redes: ordenadas, carregando: isLoading, exemplo: !!resposta?.exemplo };
 };
 
 export const RedesParticipantes = () => {
@@ -109,12 +114,13 @@ export const RedesParticipantes = () => {
     setQtdVisivel(LOTE);
   };
 
-  const abrirRede = (rede, evento) => {
+  // useCallback: referência estável, para o card (memo) não renderizar de novo a cada digitação na busca
+  const abrirRede = useCallback((rede, evento) => {
     ancora.current = { nome: rede.branch, topo: evento.currentTarget.getBoundingClientRect().top };
     setSelecionada(rede);
     // "instant": o site tem scroll-behavior: smooth global, que faria a página rolar pela lista inteira
     window.scrollTo({ top: 0, behavior: "instant" });
-  };
+  }, []);
 
   const voltarParaLista = () => setSelecionada(null);
 
@@ -160,17 +166,62 @@ export const RedesParticipantes = () => {
   );
 };
 
+// memo: ao digitar na busca ou carregar o próximo lote, só os cards novos renderizam (a lista tem centenas de redes)
+const RedeCard = memo(function RedeCard({ rede, indice, atraso, abrirRede }) {
+  return (
+    <motion.li layout="position" {...animCard(indice, atraso)}>
+      <button
+        type="button"
+        className="rede-card"
+        data-rede={rede.branch}
+        onClick={(e) => abrirRede(rede, e)}
+        aria-label={`Ver lojas da rede ${rede.branch}`}
+      >
+        <span className="rede-card-nome">{rede.branch}</span>
+        <img
+          className="rede-card-img"
+          src={imagemRede(rede.branch)}
+          alt=""
+          width={144}
+          height={144}
+          loading="lazy"
+          decoding="async"
+          onError={aoFalharImagem}
+        />
+        <span className="rede-card-acao">Ver lojas</span>
+      </button>
+    </motion.li>
+  );
+});
+
 const RedesLista = ({ redes, carregando, busca, setBusca, abrirRede, qtdVisivel, setQtdVisivel }) => {
-  const termo = normalizar(busca);
+  // useDeferredValue: o campo responde na hora; a filtragem de centenas de redes roda em segundo plano
+  const termo = normalizar(useDeferredValue(busca));
+
+  // Índice de busca: o texto normalizado de cada rede/unidade é calculado UMA vez (não a cada tecla)
+  const indice = useMemo(
+    () =>
+      redes.map((rede) => ({
+        rede,
+        nome: normalizar(rede.branch),
+        unidades: (rede.units || []).map(textoUnidade),
+      })),
+    [redes],
+  );
 
   const filtradas = useMemo(() => {
     if (!termo) return redes;
-    return redes.filter(
-      (r) =>
-        normalizar(r.branch).includes(termo) ||
-        (r.units || []).some((u) => unidadeCombina(u, termo)),
-    );
-  }, [redes, termo]);
+    return indice
+      .filter((i) => i.nome.includes(termo) || i.unidades.some((t) => t.includes(termo)))
+      .map((i) => i.rede);
+  }, [redes, indice, termo]);
+
+  // Na entrada da página os cards esperam o título, o texto e a busca; depois disso (filtro, rolagem) entram sem atraso.
+  const [atrasoInicial, setAtrasoInicial] = useState(0.6);
+  useEffect(() => {
+    const t = setTimeout(() => setAtrasoInicial(0), 1500);
+    return () => clearTimeout(t);
+  }, []);
 
   const visiveis = filtradas.slice(0, qtdVisivel);
   const temMais = visiveis.length < filtradas.length;
@@ -194,15 +245,16 @@ const RedesLista = ({ redes, carregando, busca, setBusca, abrirRede, qtdVisivel,
       animate={{ opacity: 1 }}
       transition={{ duration: 0.25 }}
     >
-      <p className="redes-intro">
+      {/* Mesma animação do título (Animation), em cascata: título → texto → busca → cards → botão */}
+      <motion.p className="redes-intro" {...Animation(0.2)}>
         <span className="redes-intro-destaque">
           Apenas as compras feitas nas lojas listadas aqui
         </span>{" "}
         serão válidas para a promoção.
-      </p>
+      </motion.p>
 
       <div className="redes-lista">
-        <div className="redes-busca">
+        <motion.div className="redes-busca" {...Animation(0.4)}>
           <label htmlFor="redes-busca-campo" className="redes-busca-label">
             Pesquise por cidade, UF, bairro, rua ou nome da unidade
           </label>
@@ -217,7 +269,7 @@ const RedesLista = ({ redes, carregando, busca, setBusca, abrirRede, qtdVisivel,
             />
             <FaChevronDown className="redes-busca-icone" aria-hidden="true" />
           </div>
-        </div>
+        </motion.div>
 
         {carregando ? (
           <Loading />
@@ -227,30 +279,9 @@ const RedesLista = ({ redes, carregando, busca, setBusca, abrirRede, qtdVisivel,
           <>
           <ul className="redes-grade">
             {/* popLayout: ao filtrar, quem sai encolhe e some; quem fica desliza para a nova posição */}
-            <AnimatePresence mode="popLayout" initial={false}>
+            <AnimatePresence mode="popLayout">
             {visiveis.map((rede, i) => (
-              <motion.li key={rede.branch} layout="position" {...animCard(i)}>
-                <button
-                  type="button"
-                  className="rede-card"
-                  data-rede={rede.branch}
-                  onClick={(e) => abrirRede(rede, e)}
-                  aria-label={`Ver lojas da rede ${rede.branch}`}
-                >
-                  <span className="rede-card-nome">{rede.branch}</span>
-                  <img
-                    className="rede-card-img"
-                    src={imagemRede(rede.branch)}
-                    alt=""
-                    width={144}
-                    height={144}
-                    loading="lazy"
-                    decoding="async"
-                    onError={aoFalharImagem}
-                  />
-                  <span className="rede-card-acao">Ver lojas</span>
-                </button>
-              </motion.li>
+              <RedeCard key={rede.branch} rede={rede} indice={i} atraso={atrasoInicial} abrirRede={abrirRede} />
             ))}
             </AnimatePresence>
           </ul>
@@ -259,16 +290,18 @@ const RedesLista = ({ redes, carregando, busca, setBusca, abrirRede, qtdVisivel,
         )}
       </div>
 
-      <Button
-        link="/produtos-participantes/"
-        color="secondary"
-        fill="solid"
-        icon
-        className="redes-botao-produtos"
-        childrenClass="!w-[262px]"
-      >
-        {"Produtos\nparticipantes"}
-      </Button>
+      <motion.div {...Animation()}>
+        <Button
+          link="/produtos-participantes/"
+          color="secondary"
+          fill="solid"
+          icon
+          className="redes-botao-produtos"
+          childrenClass="!w-[262px]"
+        >
+          {"Produtos\nparticipantes"}
+        </Button>
+      </motion.div>
     </motion.div>
   );
 };
