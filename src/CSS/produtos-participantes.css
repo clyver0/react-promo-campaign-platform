@@ -175,10 +175,13 @@
     }
   }
 
-  /* Bolinha 12x12 com gradiente #fff67b → #fffece e ícone 8x8 */
+  /* Bolinha 12x12 + estrela 8x8: desenhadas juntas no SVG do CardProduto (EstrelaSelo) */
   .pp-card-selo-icone {
-    @apply flex size-3 items-center justify-center rounded-[999px] p-0.5;
-    background: linear-gradient(#fff67b 0%, #fffece 100%);
+    @apply block size-3 shrink-0;
+  }
+
+  .pp-card-selo-icone svg {
+    @apply block size-3;
   }
 
   /* Mobile: Montserrat ExtraBold caixa alta; desktop: regular em caixa normal (como no Figma) */
