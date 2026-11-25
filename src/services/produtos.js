@@ -54,17 +54,13 @@ export const adaptarProdutos = (resposta) => {
     });
 };
 
-// Busca os produtos. Em erro: em `npm run dev` cai no mock (marcado como exemplo); em produção PROPAGA o erro
-// (a página mostra a falha com "tentar de novo", em vez de uma lista vazia que parece "sem resultados").
+// Busca os produtos. Em erro PROPAGA o erro (a página mostra a falha com "tentar de novo", em vez de uma lista vazia
+// que parece "sem resultados").
 export const buscarProdutos = async () => {
   try {
-    return { produtos: adaptarProdutos(await api.get("/products")), exemplo: false };
+    return { produtos: adaptarProdutos(await api.get("/products")) };
   } catch (erro) {
     console.error("Erro ao buscar produtos:", erro);
-    if (import.meta.env.DEV) {
-      const { produtosMock } = await import("../data/produtosMock.js");
-      return { produtos: adaptarProdutos(produtosMock), exemplo: true };
-    }
     throw erro;
   }
 };

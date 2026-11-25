@@ -19,7 +19,7 @@ import { semAcento } from "../services/produtos";
 const LOTE = 24; // 4 fileiras de 6 no desktop, 12 fileiras de 2 no celular
 
 export const ProdutosParticipantes = () => {
-  const { data, loading, erro, recarregar, exemplo } = useProducts();
+  const { data, loading, erro, recarregar } = useProducts();
   const [searchParams] = useSearchParams();
 
   const marcaParam = searchParams.get("marca") || "";
@@ -68,7 +68,6 @@ export const ProdutosParticipantes = () => {
   return (
     <MotionConfig reducedMotion="user">
       <section id="produtos-participantes" className="main-internas pp relative">
-        {exemplo && <p className="pp-aviso-exemplo">Dados de exemplo (API indisponível em dev)</p>}
         <Title
           titleImg="/images/titles/produtos-participantes.webp"
           alt="Produtos Participantes"

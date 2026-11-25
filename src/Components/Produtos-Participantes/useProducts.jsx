@@ -21,7 +21,6 @@ export const useProducts = () => {
 
   return {
     data: resposta?.produtos ?? SEM_DADOS,
-    exemplo: !!resposta?.exemplo,
     loading: isLoading,
     erro: isError,
     recarregar: refetch,

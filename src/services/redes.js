@@ -36,17 +36,13 @@ export const adaptarRedes = (resposta) => {
   return [...porNome.values()].filter((r) => r.units.length > 0);
 };
 
-// Busca as redes. Em erro: em `npm run dev` cai no mock (marcado como exemplo); em produção PROPAGA o erro
-// (a página mostra a mensagem de falha, em vez de uma lista vazia que parece "sem redes").
+// Busca as redes. Em erro PROPAGA o erro (a página mostra a mensagem de falha, em vez de uma lista vazia que parece
+// "sem redes").
 export const buscarRedes = async () => {
   try {
-    return { redes: adaptarRedes(await api.get("/branches")), exemplo: false };
+    return { redes: adaptarRedes(await api.get("/branches")) };
   } catch (erro) {
     console.error("Erro ao buscar redes:", erro);
-    if (import.meta.env.DEV) {
-      const { redesMock } = await import("../data/redesMock.js");
-      return { redes: adaptarRedes(redesMock), exemplo: true };
-    }
     throw erro;
   }
 };

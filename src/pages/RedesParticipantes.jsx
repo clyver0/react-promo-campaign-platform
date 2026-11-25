@@ -76,11 +76,11 @@ const useRedes = () => {
     [resposta],
   );
 
-  return { redes: ordenadas, carregando: isLoading, erro: isError, recarregar: refetch, exemplo: !!resposta?.exemplo };
+  return { redes: ordenadas, carregando: isLoading, erro: isError, recarregar: refetch };
 };
 
 export const RedesParticipantes = () => {
-  const { redes, carregando, erro, recarregar, exemplo } = useRedes();
+  const { redes, carregando, erro, recarregar } = useRedes();
   const [busca, setBusca] = useState("");
   const [selecionada, setSelecionada] = useState(null);
   // Ficam no pai para sobreviver à ida ao detalhe: ao voltar, a lista reaparece do mesmo tamanho e no mesmo ponto.
@@ -117,9 +117,6 @@ export const RedesParticipantes = () => {
   return (
     <MotionConfig reducedMotion="user">
     <section id="redes-participantes" className="main-internas redes relative">
-      {exemplo && (
-        <p className="redes-aviso-exemplo">Dados de exemplo (API indisponível em dev)</p>
-      )}
       <Title
         titleImg="/images/titles/redes-participantes.webp"
         alt="Redes Participantes"

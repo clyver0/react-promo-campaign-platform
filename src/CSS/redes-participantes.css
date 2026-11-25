@@ -12,10 +12,6 @@
     @apply w-[294px] max-w-full;
   }
 
-  /* Só em dev; absoluto para não deslocar o layout */
-  .redes-aviso-exemplo {
-    @apply fixed bottom-2 left-2 z-50 bg-pri-900/90 text-[10px] uppercase tracking-wider text-acc-300 border border-acc-300/50 rounded px-2 py-1;
-  }
   .redes-conteudo {
     @apply flex w-full flex-col items-center gap-12;
   }
