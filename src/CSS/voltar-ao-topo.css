@@ -1,0 +1,16 @@
+/* Botão flutuante "voltar ao topo" (Components/VoltarAoTopo.jsx): mesmo gradiente/borda/sombra dourada dos botões do tema */
+
+@layer components {
+  .voltar-ao-topo {
+    @apply fixed right-4 bottom-4 md:right-8 md:bottom-8 z-40 flex size-12 md:size-14 items-center justify-center
+      rounded-full bg-button text-pri-700 text-lg md:text-xl shadow-cont-pri cursor-pointer
+      before:bg-stroke-before before:rounded-full
+      opacity-0 translate-y-4 pointer-events-none transition-all duration-300
+      hover:brightness-110 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-acc-300
+      motion-reduce:transition-none;
+  }
+
+  .voltar-ao-topo-visivel {
+    @apply opacity-100 translate-y-0 pointer-events-auto;
+  }
+}

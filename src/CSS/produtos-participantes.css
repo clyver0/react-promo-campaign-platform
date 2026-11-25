@@ -6,8 +6,25 @@
    Cores sem token (#999 do placeholder, #d1d5dc da borda do campo, #fff67b do selo) ficam literais aqui. */
 
 @layer components {
+  /* pt-8 só no mobile: o título fica em y=144 como no Figma (.section-internas dá 112 no mobile e 144 no desktop) */
   .pp {
-    @apply w-full max-w-[1238px] mx-auto gap-12 md:gap-16;
+    @apply w-full max-w-[1238px] mx-auto gap-12 md:gap-16 pt-8 md:pt-0;
+  }
+
+  /* Escopo desta página (sem mexer no CSS global das internas):
+     1) o .wrapper-internas (App.jsx, -space-y-20) entra 80 px sobre o rodapé → o topo do rodapé ganha +80 px
+        (48+80 mobile, 64+80 desktop) para o "Ficou com dúvidas?" não ficar por baixo;
+     2) fundo: "cover" na altura da página inteira (lista de milhares de cards) ampliava a imagem e a pixelava.
+        Aqui a imagem fica fixa na janela e só o degradê do topo acompanha a rolagem. */
+  .footer:has(~ main #produtos-participantes) {
+    @apply pt-32 md:pt-36;
+  }
+
+  .wrapper-internas:has(#produtos-participantes) {
+    background-attachment: scroll, fixed;
+    background-size: 100% 800px, cover;
+    background-position: top, center;
+    background-repeat: no-repeat;
   }
 
   .pp-title {

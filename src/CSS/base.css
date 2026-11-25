@@ -50,15 +50,6 @@
     @apply bg-cover bg-center bg-no-repeat font-paragraph;
   }
 
-  /* Página muito alta: "cover" na altura toda ampliava a imagem (pixelada e pesada para a GPU). Aqui a imagem fica
-     fixa na janela (tamanho de uma tela) e só o degradê do topo acompanha a rolagem. */
-  .wrapper-internas.bg-pagina-longa {
-    background-attachment: scroll, fixed;
-    background-size: 100% 800px, cover;
-    background-position: top, center;
-    background-repeat: no-repeat;
-  }
-
   .font-paragraph {
     @apply font-normal;
   }
@@ -84,9 +75,8 @@
     @apply bg-sec bg-cover bg-center bg-no-repeat;
   }
 
-  /* Figma mc-27: título das páginas internas em y=144 no desktop E no mobile (conferido em todas as telas mobile) */
   .section-internas {
-    @apply pt-36  md:pb-14 px-4 md:px-14 flex flex-col w-full h-full;
+    @apply pt-28 md:pt-36  md:pb-14 px-4 md:px-14 flex flex-col w-full h-full;
   }
 
   .wrapper-internas {

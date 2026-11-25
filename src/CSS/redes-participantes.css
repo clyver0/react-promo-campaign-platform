@@ -4,8 +4,23 @@
 
 /* Caixa dourada do layout (busca, card, unidade): bg-cont-bg-sec + backdrop-blur-lg + shadow-cont-sec + before:bg-stroke-before */
 @layer components {
+  /* pt-8 só no mobile: o título fica em y=144 como no Figma (.section-internas dá 112 no mobile e 144 no desktop) */
   .redes {
-    @apply w-full max-w-[1238px] mx-auto gap-12 md:gap-16;
+    @apply w-full max-w-[1238px] mx-auto gap-12 md:gap-16 pt-8 md:pt-0;
+  }
+
+  /* Escopo desta página (sem mexer no CSS global das internas): rodapé +80 px no topo e fundo fixo na janela.
+     Mesmos motivos de produtos-participantes.css (.wrapper-internas entra 80 px sobre o rodapé; "cover" na página
+     alta pixelava a imagem de fundo). */
+  .footer:has(~ main #redes-participantes) {
+    @apply pt-32 md:pt-36;
+  }
+
+  .wrapper-internas:has(#redes-participantes) {
+    background-attachment: scroll, fixed;
+    background-size: 100% 800px, cover;
+    background-position: top, center;
+    background-repeat: no-repeat;
   }
 
   .redes-title {
