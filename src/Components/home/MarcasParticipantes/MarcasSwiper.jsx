@@ -35,7 +35,7 @@ export const MarcasSwiper = ({
   if (isError) {
     return (
       <p className="text-pri-text">
-        Não foi possível carregar as marcas participantes.
+        Não foi possível carregar.
       </p>
     );
   }

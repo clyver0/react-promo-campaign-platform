@@ -20,7 +20,7 @@ export const Premios = ({ shadow = true }) => {
     >
       <div className="wrapper-home section-premios ">
         <Title
-          className=""
+          className="title-premios"
           color="secondary"
           alt="Prêmios"
           titleImg="images/titles/premios.webp"

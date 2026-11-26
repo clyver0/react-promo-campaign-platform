@@ -8,23 +8,23 @@ export const ProdutosAceleradores = () => {
   return (
     <section
       id="produtos-aceleradores"
-      className="section-home section-home-secondary"
+      className="section-home bg-pri"
     >
-      <Detalhe
+      {/* <Detalhe
         type="2-pri"
         className="left-[-5%] md:left-[2%] top-[15%] md:top-[15%]"
       />
       <Detalhe
         type="1-pri"
         className=" right-[-5%] md:right-[2%] bottom-[40%] md:bottom-[5%]"
-      />
+      /> */}
 
       <div className="wrapper-home">
         <Title
           nivel={2}
           alt="Produtos Aceleradores"
           titleImg="images/titles/produtos-aceleradores.webp"
-          className="title-imp"
+          className="title-produtos-aceleradores"
         />
 
         <h3 className="text-imp ">
@@ -38,7 +38,7 @@ export const ProdutosAceleradores = () => {
           params={{ impulsionador: true }}
           slideWrapperClassName="marcas-swiper-slide-wrapper swiper-swiper-div-marcas"
           itemClassName=""
-          // imageClassName="img-imp floating"
+          imageClassName="marcas-swiper-img img-imp floating"
           getMarcaLink={(marca) =>
             `/produtos-participantes/?marca=${marca.marca.toLowerCase()}`
           }
@@ -63,7 +63,7 @@ export const ProdutosAceleradores = () => {
           </Button>
         </div>
       </div>
-      <SectionFooter color="sec" />
+      <SectionFooter/>
     </section>
   );
 };
