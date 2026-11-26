@@ -68,8 +68,7 @@ export const Homepage = () => {
 
   return (
     <main id="homepage" className="flex flex-col-reverse ">
-      <Video linkVideo={"https://www.youtube.com/embed/kQWkOsxds2w"} />
-      {/* {siteVideo && <Video linkVideo={siteVideo} />} */}
+      {siteVideo && <Video linkVideo={siteVideo} />}
       <ProdutosAceleradores />
       <MarcasParticipantes />
       <Premios />
