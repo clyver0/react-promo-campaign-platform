@@ -1,0 +1,103 @@
+/*
+  Página Ganhadores (/ganhadores/) — tudo escopado em .ganhadores; CSS global intacto.
+  Medidas do Figma (desktop 1366 / mobile 375):
+  - coluna das caixas: 1000 px (desktop) / 343 px (mobile), gap 48 entre caixas; título → caixas: 64 (desktop) / 48 (mobile)
+  - caixa: padding 32 (mobile 24 16), raio 12, borda 3 gradiente, sombra 0 8 0 #ffde40
+  - cabeçalho: texto 30 (mobile 24) ExtraBold caixa alta #ffeb8b, seta 15×8; subtítulo 16 (mobile 14/110%)
+  - busca: h 38, raio 4, borda #e0e0e0, padding x 16, gap 10, ícone 18
+  - tabela desktop: cabeçalho h 50 (texto 18 ExtraBold #ffde40), linhas h 33, 4 linhas visíveis (132) e rola
+  - tabela mobile: cabeçalho 3 linhas (padding 8, gap 8), linhas h 65 (texto 14/110%), 3 visíveis (195) e rola
+*/
+.ganhadores {
+  gap: 48px;
+  padding-top: 32px; /* Figma mobile: título em y 144 (o layout dá 112) */
+}
+@media (min-width: 768px) {
+  .ganhadores {
+    gap: 64px;
+    padding-top: 0;
+  }
+}
+
+.ganhadores-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  width: 100%;
+  max-width: 1000px;
+}
+
+.ganhadores-caixa-titulo {
+  font-size: 24px;
+  line-height: 1;
+}
+@media (min-width: 768px) {
+  .ganhadores-caixa-titulo {
+    font-size: 30px;
+  }
+}
+
+.ganhadores-subtitulo {
+  font-size: 14px;
+  line-height: 1.1;
+}
+@media (min-width: 768px) {
+  .ganhadores-subtitulo {
+    font-size: 16px;
+    line-height: normal;
+  }
+}
+
+.ganhadores-busca {
+  background: #fff;
+  border: 1px solid #e0e0e0; /* sem token */
+  border-radius: 4px;
+}
+.ganhadores-busca input::placeholder {
+  color: #6a7282; /* sem token */
+}
+
+/* tabela: cabeçalho + corpo com rolagem */
+.ganhadores-tabela {
+  border-radius: 16px;
+  overflow: hidden;
+}
+.ganhadores-tabela-corpo {
+  max-height: 195px; /* mobile: 3 linhas de 65 */
+  overflow-y: auto;
+  background: #fff;
+  border: 1px solid #e0e0e0; /* sem token */
+  scrollbar-width: thin;
+}
+@media (min-width: 768px) {
+  .ganhadores-tabela-corpo {
+    max-height: 132px; /* desktop: 4 linhas de 33 */
+  }
+}
+.ganhadores-linha {
+  border-bottom: 1px solid #e0e0e0; /* sem token */
+}
+.ganhadores-celula {
+  border-right: 1px solid #e0e0e0; /* sem token */
+}
+.ganhadores-celula:last-child {
+  border-right: 0;
+}
+.ganhadores-seta {
+  transition: transform 0.3s ease, rotate 0.3s ease, scale 0.15s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ganhadores-seta {
+    transition: none;
+  }
+}
+
+/* Fundo da página: preso à janela, para não reescalar (flicar) quando as caixas abrem e fecham */
+.wrapper-internas:has(#ganhadores) {
+  background-attachment: fixed;
+}
+/* O layout (-space-y-20 do <main>) faz o conteúdo passar 80 px por cima do Footer: folga no topo dele
+   só nesta página, para o texto "Ficou com dúvidas?" não ficar coberto. Footer em si não é alterado. */
+.footer:has(~ main #ganhadores) {
+  padding-top: 9rem;
+}

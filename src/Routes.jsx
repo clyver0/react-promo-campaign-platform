@@ -11,7 +11,7 @@ import { MeusDados } from "./pages/MeusDados.jsx";
 import { MeusPremios } from "./pages/MeusPremios.jsx";
 import { RecuperarSenha } from "./pages/RecuperarSenha.jsx";
 import { PreCadastro } from "./pages/PreCadastro.jsx";
-import { Ganhadores } from "./Components/home/Ganhadores.jsx";
+import { Ganhadores } from "./pages/Ganhadores.jsx";
 import { ProdutosParticipantes } from "./pages/ProdutosParticipantes.jsx";
 import { LojasParticipantes } from "./pages/LojasParticipantes.jsx";
 
