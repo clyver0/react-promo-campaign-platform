@@ -83,7 +83,7 @@ export const Duvidas = () => {
             </h2>
             <Form
             containerSecondary={true}
-              containerClass="duvidas-contato-form-container"
+              containerClass="duvidas-contato-form-container bg-cont-bg-sec! shadow-cont-sec!"
               data={form}
               handleSubmit={handleSubmit}
               button={button}

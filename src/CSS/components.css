@@ -585,7 +585,7 @@
   /* duvidas */
 
   .duvidas-title {
-    @apply w-full md:w-44 2xl:w-64;
+    @apply w-52 md:w-64 xl:w-76;
   }
 
   .duvidas-category {

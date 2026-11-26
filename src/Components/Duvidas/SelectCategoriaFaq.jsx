@@ -10,7 +10,7 @@ export const SelectCategoriaFaq = ({
   optionDefault,
 }) => {
   return (
-    <div className="container-secondary duvidas-category">
+    <div className="relative bg-cont-bg-sec shadow-cont-sec before:bg-stroke-before duvidas-category">
       <select
         className="duvidas-category-html"
         name={name}
