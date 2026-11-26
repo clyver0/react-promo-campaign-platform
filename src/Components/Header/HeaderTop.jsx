@@ -7,7 +7,7 @@ import { useContext } from "react";
 import { AppContext } from "../../data/AppContext";
 import { FaUser } from "react-icons/fa";
 import { useGame } from "../../hooks/useGame";
-import { useSiteInfo } from "../../data/siteInfo";
+import { Logo } from "../Logo";
 
 export const HeaderTop = ({
   isMobile,
@@ -16,24 +16,14 @@ export const HeaderTop = ({
   onParticipar,
   token
 }) => {
-    const { campaignName } = useSiteInfo();
   const { bgPrimaryTop } = useContext(AppContext);
   const { gameFinalizado } = useGame();
   return (
     <div className="bgPrimaryTop header-top ">
       <HashLink to="/#index" className="header-top-logo-hash">
-        <img
-          className={`${bgPrimaryTop ? "" : "header-top-logo-primary"} header-top-logo`}
-          src={
-            isMobile
-              ? bgPrimaryTop
-                ? "/images/base/logos/pri.webp"
-                : "/images/base/logos/sec.webp"
-              : bgPrimaryTop
-                ? "/images/base/logos/pri-md.webp"
-                : "/images/base/logos/sec-md.webp"
-          }
-          alt={campaignName}
+        <Logo
+          isMobile={isMobile}
+          className={bgPrimaryTop ? "" : "header-top-logo-primary"}
         />
       </HashLink>
 
