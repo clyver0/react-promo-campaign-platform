@@ -8,7 +8,7 @@ export const ProdutosAceleradores = () => {
   return (
     <section
       id="produtos-aceleradores"
-      className="section-home section-home-secondary"
+      className="section-home section-home-primary"
     >
       <Detalhe
         type="2-pri"
