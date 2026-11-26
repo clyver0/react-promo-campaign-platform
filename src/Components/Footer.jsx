@@ -1,4 +1,5 @@
 import { Button } from "./Button";
+import { Logo } from "./Logo";
 import { FaWhatsapp } from "react-icons/fa6";
 import { ModalPDF } from "./ModalPDF";
 import { useState, useEffect } from "react";
@@ -38,7 +39,6 @@ export const Footer = () => {
                 color="primary"
                 link="/duvidas/"
                 target="_blank"
-                className="footer-btn"
                 icon={true}
               >
                 Tire suas dúvidas
@@ -58,14 +58,13 @@ export const Footer = () => {
 
               {sac.whatsapp && (
                 <Button
+                className="footer-button-whatsapp"
                   fill="outline"
                   color="primary"
                   link={sac.whatsappLink}
                   target="_blank"
-                  className="footer-button-whatsapp"
-                  childrenClass="footer-button-whatsapp-span"
                 >
-                  <span>{sac.whatsapp}</span>
+                  <span className="footer-button-whatsapp-span">{sac.whatsapp}</span>
                   <FaWhatsapp />
                 </Button>
               )}
@@ -127,11 +126,7 @@ export const Footer = () => {
                 target="_blank"
                 rel="noreferrer"
               >
-                <img
-                  className="max-w-24"
-                  src="/images/base/logos/pri-md.webp"
-                  alt="Logo"
-                />
+                <Logo primary alt="Logo" />
               </a>
             </div>
 

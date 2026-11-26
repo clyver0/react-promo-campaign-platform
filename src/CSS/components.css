@@ -359,11 +359,11 @@
   }
 
   .header-top-logo {
-    @apply object-contain;
+    @apply object-contain w-8 xl:w-12;
   }
 
   .header-top-logo-hash {
-    @apply flex hover:scale-110 hover:brightness-110 transition-all overflow-hidden w-8 xl:w-12 shrink-0 bg-red-500 object-contain hover:rotate-1
+    @apply flex hover:scale-110 hover:brightness-110 transition-all overflow-hidden w-8 xl:w-12 shrink-0 object-contain hover:rotate-1
   }
   /* 
   .header-top-logo-primary {
@@ -498,9 +498,9 @@
     @apply bg-pri-900 text-white z-0  rounded-b-none pb-28 font-paragraph;
   }
 
-  .footer-btn {
-    @apply bg-transparent border-pri-click! text-pri-click hover:text-pri-click outline-4 shadow-none uppercase;
-  }
+  /* .footer-btn {
+    @apply bg-transparent ;
+  } */
 
   .footer-duvidas,
   .footer-social,
@@ -519,18 +519,18 @@
   }
 
   .footer-duvidas-title {
-    @apply font-title font-semibold  text-xl;
+    @apply font-title! font-semibold  text-xl;
   }
 
   .footer-suporte,
   .footer-faq {
-    @apply flex flex-col w-full items-center justify-center gap-4 md:gap-8 text-center
-         p-4 border-4 border-white rounded-lg;
+    @apply relative flex flex-col w-full items-center justify-center gap-4 md:gap-8 text-center
+         p-4 rounded-lg before:bg-stroke-before;
   }
 
   .footer-suporte-title,
   .footer-faq-title {
-    @apply text-lg;
+    @apply text-lg font-title;
   }
 
   .footer-suporte {
@@ -538,7 +538,7 @@
   }
 
   .footer-highlight {
-    @apply text-pri-highlight;
+    @apply text-pri-highlight ;
   }
 
   .footer-bottom {
@@ -546,7 +546,7 @@
   }
 
   .footer-button-whatsapp {
-    @apply text-whatsapp-green shadow-[inset_0_0_0_3px_var(--color-whatsapp-green)] bg-transparent;
+    @apply text-whatsapp-green ;
   }
 
   .footer-button-span,
