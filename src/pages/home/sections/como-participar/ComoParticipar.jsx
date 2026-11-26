@@ -37,6 +37,7 @@ export const ComoParticipar = () => {
       <Title
         alt="Como Participar"
         titleImg="images/titles/como-participar.webp"
+        className="title-como-participar"
       />
 
       <div className="max-w-xs md:max-w-3xl xl:max-w-5xl 2xl:max-w-6xl w-full justify-center items-center gap-16 flex flex-col">

@@ -18,21 +18,21 @@ export const MarcasParticipantes = () => {
       id="marcas-participantes"
       className="section-home section-home-secondary marcas-section"
     >
-      <Detalhe
+      {/* <Detalhe
         type="4-pri"
         className="-left-[5%] md:left-[2%] top-[15%] md:top-[15%]"
       />
       <Detalhe
         type="1-pri"
         className=" -right-[5%] md:right-[2%] bottom-[5%] md:bottom-[5%]"
-      />
+      /> */}
       <div className="wrapper-home wrapper-marcas">
         <Title
           nivel={2}
           alt="Marcas Participantes"
           color="secondary"
           titleImg="images/titles/marcas-participantes.webp"
-          className="marcas-title"
+          className="title-marcas"
         />
         <div className="marcas-content">
           <h3 className="text-marcas text-highlight-marcas ">

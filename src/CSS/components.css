@@ -90,6 +90,26 @@
   .title {
     @apply w-full max-w-96  h-auto mx-auto object-contain;
   }
+
+  .title-como-participar {
+    @apply w-64 md:w-80 xl:w-96;
+  }
+
+  .title-premios {
+    @apply w-52 md:w-64 xl:w-76;
+  }
+
+  .title-marcas {
+    @apply w-48 md:w-60 xl:w-72;
+  }
+
+  .title-produtos-aceleradores {
+    @apply w-72 md:w-96 xl:w-[28rem] max-w-none;
+  }
+
+  .title-video {
+    @apply w-40 md:w-48 xl:w-56;
+  }
 /* 
   .title-primary {
     @apply drop-shadow-neon-xs;
@@ -212,6 +232,10 @@
     @apply object-contain w-64 aspect-square bg-white  overflow-hidden bg-cover object-cover bg-center ;
   }
 
+  .marcas-swiper-img {
+    @apply transition-all h-auto w-28 xl:w-32 2xl:w-36 aspect-square bg-cover bg-center hover:scale-105 hover:brightness-125 hover:cursor-pointer;
+  }
+
   .marcas-list-wrapper {
     @apply md:flex w-full max-w-7xl flex gap-3 flex-wrap justify-center;
   }
@@ -250,7 +274,7 @@
   }
 
   .img-imp {
-    @apply transition-all hover:scale-105 hover:brightness-125 hover:cursor-pointer  object-contain h-auto w-20 md:w-24 xl:w-30 2xl:w-36 rounded-full aspect-square bg-sec bg-cover bg-center;
+    @apply object-contain w-20 md:w-24 xl:w-30 2xl:w-36 rounded-full bg-sec;
   }
 
   /* Video  */
