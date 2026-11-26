@@ -44,7 +44,7 @@ export const MarcasParticipantes = () => {
           {/* {isMobile ? <MarcasSwiper /> : <MarcasList />} */}
         </div>
       </div>
-      <SectionFooter />
+      <SectionFooter color="sec"/>
     </section>
   );
 };
