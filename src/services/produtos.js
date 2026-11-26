@@ -16,7 +16,11 @@ export const semAcento = (v) =>
     .replace(/[̀-ͯ]/g, "")
     .toLowerCase();
 
-export const adaptarProdutos = (resposta) => {
+// Chave para comparar marca de URL com marca da API: sem acento, caixa, hífen, espaço ou apóstrofo
+// ("del-valle-kapo" = "Del Valle Kapo", "jack-daniels" = "Jack Daniel's").
+export const chaveMarca = (v) => semAcento(v).replace(/[^a-z0-9]/g, "");
+
+export const adaptarProdutos =(resposta) => {
   const lista = Array.isArray(resposta) ? resposta : [];
 
   // Nome de exibição de cada marca: a variante mais frequente (empate: a primeira vista)

@@ -109,7 +109,7 @@ export const routeLinks = [
 
   {
     name: "Produtos Participantes",
-    path: "/produtos-participantes/:marca?",
+    path: "/produtos-participantes/",
     element: <ProdutosParticipantes />,
     menu: "public",
   },

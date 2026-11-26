@@ -90,7 +90,7 @@ export const MinhasMetas = () => {
                   <SaldoProdutoImpulsionador
                     chancesSaldoImpulsionador={chancesResgatarProdutosImpulsionadores}
                   />
-                  <Button link="/produtos-participantes/?aceleradores=true" className="!text-white " icon={true} fill="outline">Produtos Impulsionadores</Button>
+                  <Button link="/produtos-participantes/?impulsionador=true" className="!text-white " icon={true} fill="outline">Produtos Impulsionadores</Button>
                 </div>
 
 

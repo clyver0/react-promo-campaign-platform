@@ -55,7 +55,7 @@ export const ProdutosAceleradores = () => {
           </Button>
 
           <Button
-            link="/produtos-participantes/?aceleradores=true"
+            link="/produtos-participantes/?impulsionador=true"
             color="secondary"
             icon={true}
           >

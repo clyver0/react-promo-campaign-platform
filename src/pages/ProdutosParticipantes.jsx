@@ -10,7 +10,7 @@ import { Button } from "../Components/Button";
 import { Loading } from "../Components/Loading";
 import { VoltarAoTopo } from "../Components/VoltarAoTopo";
 import { Animation } from "../data/Animation";
-import { semAcento } from "../services/produtos";
+import { chaveMarca } from "../services/produtos";
 
 // Layout: Figma "mc-27" → produtos-participantes (desktop 30123:6244, mobile 30123:6670).
 // Lista longa (milhares de produtos): os cards são montados em lotes, a cada clique em "Ver mais" (a rolagem infinita
@@ -23,12 +23,20 @@ export const ProdutosParticipantes = () => {
   const [searchParams] = useSearchParams();
 
   const marcaParam = searchParams.get("marca") || "";
-  const aceleradoresParam = searchParams.get("aceleradores") || "";
+  // ?impulsionador=true (padrão do site antigo) ou ?aceleradores=true (links já existentes): só produtos de chances em dobro
+  const dobroParam = ["true", "1"].includes(searchParams.get("impulsionador") || searchParams.get("aceleradores") || "");
 
   const [word, setWord] = useState("");
   const [marca, setMarca] = useState(marcaParam);
-  const [chancesDobro, setChancesDobro] = useState(["true", "1"].includes(aceleradoresParam));
+  const [chancesDobro, setChancesDobro] = useState(dobroParam);
   const [qtdVisivel, setQtdVisivel] = useState(LOTE);
+
+  // Mantém os filtros em sincronia com a URL (link novo com a página já aberta, botão voltar/avançar)
+  useEffect(() => {
+    setMarca(marcaParam);
+    setChancesDobro(dobroParam);
+    setQtdVisivel(LOTE);
+  }, [marcaParam, dobroParam]);
   // Na entrada da página os cards esperam o título, o texto e os filtros; depois (filtro, rolagem) entram sem atraso.
   const [atrasoInicial, setAtrasoInicial] = useState(0.6);
   useEffect(() => {
@@ -44,14 +52,15 @@ export const ProdutosParticipantes = () => {
     [data],
   );
 
-  // ?marca=nestle (sem acento/caixa) deve marcar a opção "Nestlé" do select
-  const marcaValor = useMemo(() => marcasList.find((m) => semAcento(m) === semAcento(marca)) ?? "", [marcasList, marca]);
+  // ?marca=nestle ou ?marca=del-valle-kapo (sem acento/caixa/hífen) marca a opção do select. Marca que não existe na
+  // lista é ignorada (mostra todas), em vez de filtrar para uma lista vazia.
+  const marcaValor = useMemo(() => marcasList.find((m) => chaveMarca(m) === chaveMarca(marca)) ?? "", [marcasList, marca]);
 
   // useDeferredValue: o campo de busca responde na hora; a filtragem da lista inteira roda em segundo plano
   const palavra = useDeferredValue(word);
   const filteredData = useMemo(
-    () => filterProducts({ data, word: palavra, marca, chancesDobro }),
-    [data, palavra, marca, chancesDobro],
+    () => filterProducts({ data, word: palavra, marca: marcaValor, chancesDobro }),
+    [data, palavra, marcaValor, chancesDobro],
   );
 
   const visiveis = filteredData.slice(0, qtdVisivel);
