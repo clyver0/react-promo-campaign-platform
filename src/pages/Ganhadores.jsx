@@ -5,6 +5,7 @@ import api from "../services/api.js";
 import { Animation } from "../data/Animation.jsx";
 import { Title } from "../Components/Title.jsx";
 import { Loading } from "../Components/Loading.jsx";
+import { adaptarInstantaneos, adaptarSorteio } from "../data/ganhadores.js";
 
 // Mock só em dev (arquivo local, fora do repositório): em produção o glob é vazio e nada entra no build.
 const mocks = import.meta.env.DEV
@@ -16,12 +17,6 @@ const normalizar = (texto = "") =>
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
     .toLowerCase();
-
-const formatarData = (data) => {
-  if (!data) return "";
-  const d = new Date(String(data).replaceAll("-", "/"));
-  return Number.isNaN(d.getTime()) ? String(data) : d.toLocaleDateString("pt-BR");
-};
 
 const SetaIcone = ({ aberta }) => (
   <svg
@@ -84,8 +79,7 @@ const Linha = memo(({ item, tipo, indice }) => {
         {celulas.map((c, i) => (
           <span
             key={i}
-            className="ganhadores-celula flex h-[33px] items-center justify-center px-2.5 truncate"
-            title={String(c ?? "")}
+            className="ganhadores-celula flex min-h-[33px] items-center justify-center break-words px-2.5 py-1.5 text-center leading-tight"
           >
             {c}
           </span>
@@ -152,7 +146,7 @@ const Tabela = ({ tipo, itens }) => {
   );
 };
 
-const Caixa = ({ delay = 0, id, titulo, subtitulo, aberta, onToggle, tipo, itens, carregando }) => {
+const Caixa = ({ erro = false, onTentarDeNovo, delay = 0, id, titulo, subtitulo, aberta, onToggle, tipo, itens, carregando }) => {
   const [busca, setBusca] = useState("");
   const [jaAbriu, setJaAbriu] = useState(aberta);
   const primeiraRender = useRef(true);
@@ -171,7 +165,7 @@ const Caixa = ({ delay = 0, id, titulo, subtitulo, aberta, onToggle, tipo, itens
     return q ? indice.filter((x) => x.k.includes(q)).map((x) => x.i) : itens;
   }, [indice, itens, buscaAdiada]);
 
-  const vazio = !carregando && itens.length === 0;
+  const vazio = !carregando && !erro && itens.length === 0;
   const mostrarSubtitulo = subtitulo && (tipo === "sorteio" || vazio);
 
   return (
@@ -216,7 +210,19 @@ const Caixa = ({ delay = 0, id, titulo, subtitulo, aberta, onToggle, tipo, itens
         aria-hidden={!aberta}
         inert={!aberta}
       >
-        {jaAbriu && !vazio && (
+        {jaAbriu && !vazio && erro && (
+          <div className="flex flex-col items-center gap-4 pt-6 md:pt-8" role="alert">
+            <p className="m-0 text-white">Não foi possível carregar os ganhadores agora.</p>
+            <button
+              type="button"
+              onClick={onTentarDeNovo}
+              className="cursor-pointer rounded-lg bg-white px-4 py-2 font-title text-pri-700"
+            >
+              Tentar novamente
+            </button>
+          </div>
+        )}
+        {jaAbriu && !vazio && !erro && (
           <div className="flex flex-col gap-6 pt-6 md:gap-8 md:pt-8">
             {(carregando || itens.length > 0) && (
               <label className="ganhadores-busca flex h-[38px] items-center gap-2.5 px-4">
@@ -247,10 +253,8 @@ const Caixa = ({ delay = 0, id, titulo, subtitulo, aberta, onToggle, tipo, itens
   );
 };
 
-// ---- dados: /winner-instant (caixa 1) e /winner (caixas 2 e 3) ----
-const PREMIO_FINAL = "20000"; // nome_premio da caixa de R$ 250 mil (regra herdada do front anterior)
-
-const usarGanhadores = (chave, rota, mapear) =>
+// ---- dados: /winner-instant (caixa 1) e /winner (caixas 2 e 3); formato da API só em ../data/ganhadores.js ----
+const usarGanhadores = (chave, rota, adaptar) =>
   useQuery({
     queryKey: ["ganhadores", rota],
     staleTime: 5 * 60 * 1000,
@@ -263,44 +267,17 @@ const usarGanhadores = (chave, rota, mapear) =>
         return (await mock())[chave] ?? [];
       }
     },
-    select: (lista) => mapear(Array.isArray(lista) ? lista : []),
+    select: (lista) => adaptar(Array.isArray(lista) ? lista : []),
   });
-
-const mapearInstantaneo = (lista) =>
-  lista.map((g, i) => ({
-    id: `i-${i}`,
-    data: formatarData(g.dt_saida_premio),
-    nome: g.nome,
-    cpf: g.numero_documento,
-    premio: g.desc_premio,
-    loja: g.nome_fantasia,
-  }));
-
-const mapearSorteio = (filtro) => (lista) =>
-  lista.filter(filtro).map((g, i) => ({
-    id: `s-${i}`,
-    data: formatarData(g.dt_premio),
-    nome: g.nome,
-    cpf: g.numero_documento,
-    sorte: g.numero_da_sorte,
-  }));
 
 export const Ganhadores = () => {
   // uma caixa aberta por vez; a primeira começa aberta
   const [aberta, setAberta] = useState("instantaneo");
   const alternar = (id) => setAberta((atual) => (atual === id ? null : id));
 
-  const instantaneos = usarGanhadores("instantaneo", "/winner-instant", mapearInstantaneo);
-  const mensal = usarGanhadores(
-    "sorteio",
-    "/winner",
-    mapearSorteio((g) => String(g.nome_premio) !== PREMIO_FINAL),
-  );
-  const final = usarGanhadores(
-    "sorteio",
-    "/winner",
-    mapearSorteio((g) => String(g.nome_premio) === PREMIO_FINAL),
-  );
+  const instantaneos = usarGanhadores("instantaneo", "/winner-instant", adaptarInstantaneos);
+  const mensal = usarGanhadores("sorteio", "/winner", (l) => adaptarSorteio(l, false));
+  const final = usarGanhadores("sorteio", "/winner", (l) => adaptarSorteio(l, true));
 
   return (
     <section id="ganhadores" className="main-internas ganhadores">
@@ -321,6 +298,8 @@ export const Ganhadores = () => {
           onToggle={() => alternar("instantaneo")}
           itens={instantaneos.data ?? []}
           carregando={instantaneos.isLoading}
+          erro={instantaneos.isError}
+          onTentarDeNovo={() => instantaneos.refetch()}
         />
         <Caixa
           id="gan-mensal"
@@ -340,6 +319,8 @@ export const Ganhadores = () => {
           onToggle={() => alternar("mensal")}
           itens={mensal.data ?? []}
           carregando={mensal.isLoading}
+          erro={mensal.isError}
+          onTentarDeNovo={() => mensal.refetch()}
         />
         <Caixa
           id="gan-final"
@@ -356,6 +337,8 @@ export const Ganhadores = () => {
           onToggle={() => alternar("final")}
           itens={final.data ?? []}
           carregando={final.isLoading}
+          erro={final.isError}
+          onTentarDeNovo={() => final.refetch()}
         />
       </div>
     </section>
