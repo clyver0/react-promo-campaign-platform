@@ -3,4 +3,7 @@
 @import "./base.css";
 @import "./utilities.css";
 @import "./components.css";
+@import "./voltar-ao-topo.css";
+@import "./redes-participantes.css";
+@import "./produtos-participantes.css";
 @import "./ganhadores.css";

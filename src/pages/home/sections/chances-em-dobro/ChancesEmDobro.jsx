@@ -98,7 +98,7 @@ export const ChancesEmDobro = () => {
           </div>
           <div className="order-2 w-full max-w-[356px] lg:order-1 lg:w-[35.6em] lg:max-w-none">
             <Button
-              link="/produtos-participantes/?aceleradores=true"
+              link="/produtos-participantes/?impulsionador=true"
               color="secondary"
               icon
               linkClass="!w-full"
