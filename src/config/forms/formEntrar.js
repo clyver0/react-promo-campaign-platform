@@ -2,7 +2,8 @@ export const form = [
   {
     name: 'documentoEntrar',
     type: 'text',
-    label: 'CPF',
+    label: 'Informe seu CPF',
+    placeholder: 'xxx.xxx.xxx-xx',
      disabled: true,
     columns: {
       xs: 12,
@@ -12,7 +13,8 @@ export const form = [
   {
     name: 'senhaLogin',
     type: 'password',
-    label: 'Senha',
+    label: 'Informe sua senha',
+    placeholder: '*******',
     columns: {
       xs: 12,
       md: 12,

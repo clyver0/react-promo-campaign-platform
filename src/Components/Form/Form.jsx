@@ -194,6 +194,7 @@ export const Form = ({ data, containerClass, containerSecondary=false, handleSub
                 label={input.label}
                 type={input.type}
                 name={input.name}
+                placeholder={input.placeholder}
                 disabled={input.disabled ? true : false}
                 value={formData[input.name]}
                 onInput={handleChange}
