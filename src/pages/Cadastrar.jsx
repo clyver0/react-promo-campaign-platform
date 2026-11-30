@@ -1,73 +1,55 @@
-import React, { useEffect, useState } from 'react'
-import api from '../../src/services/api'
-import { Form } from '../Components/Form/Form'
-import { Title } from '../Components/Title'
-import { form } from '../config/forms/formCadastro'
+import { motion } from "motion/react";
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { CadastroForm } from "../Components/Cadastro/CadastroForm";
+import { Title } from "../Components/Title";
+import { Animation } from "../data/Animation";
+
+// CPF guardado com 11 dígitos (ou 14 no pré-cadastro) → máscara xxx.xxx.xxx-xx
+function mascaraCpf(doc) {
+  const d = String(doc).replace(/\D/g, "");
+  const cpf = d.length > 11 ? d.slice(-11) : d;
+  return cpf
+    .replace(/(\d{3})(\d)/, "$1.$2")
+    .replace(/(\d{3})(\d)/, "$1.$2")
+    .replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+}
+
+const { whileInView, viewport, ...inicio } = Animation(0.2);
+const entradaFormulario = { ...inicio, animate: whileInView };
 
 export const Cadastrar = () => {
-  const [formData, setFormData] = useState({})
+  const navigate = useNavigate();
+  const [dados, setDados] = useState(null);
 
   useEffect(() => {
-    if (localStorage.getItem('user')) {
-      const user = JSON.parse(localStorage.getItem('user'))
-      for (const iterator of form) {
-        iterator.value =
-          typeof user[iterator.name] == 'string' ? user[iterator.name] : ''
-      }
-
-      // form[2].value = formatDate(user.dt_nascimento)
-      // form[3].value = user.sexo
-      // form[4].value = user.cependereco.padStart(8, '0')
-      // form[7].value = user.numero_endereco
-      form[13].value = user.email
-      form[18].value = user.receberMensagens == '1' ? true : false
+    // O CPF vem do login; sem ele, volta para o login
+    const documento = localStorage.getItem("documento");
+    let user = null;
+    try {
+      user = JSON.parse(localStorage.getItem("user"));
+    } catch {
+      user = null;
     }
-    form[0].value = localStorage.getItem('documento')
-    setFormData(form)
-  }, [])
+    const doc = documento || user?.numero_documento || "";
+    if (!doc) {
+      navigate("/login/", { replace: true });
+      return;
+    }
+    setDados({ documento: mascaraCpf(doc), user });
+  }, [navigate]);
 
-  async function handleSubmit(formData) {
-    delete formData.confirma_email
-    delete formData.confirmar_senha_acesso
-    // formData.complemento == '' && delete formData.complemento
-    // formData.telefone = formData.telefone.replace(/[^\d]/g, '')
-
-    // formData.dt_nascimento = `${formData.dt_nascimento.slice(
-    //   6,
-    //   10,
-    // )}-${formData.dt_nascimento.slice(3, 5)}-${formData.dt_nascimento.slice(
-    //   0,
-    //   2,
-    // )}`
-
-    await api
-      .post('/user', formData)
-      .then((data) => {
-        localStorage.setItem('token', data.token)
-        window.location.href = '/minhas-compras/'
-      })
-      .catch((error) => console.error('Erro:', error))
-  }
+  if (!dados) return null;
 
   return (
-    <>
-      <main
-
-        className={`main-internas`}
-      >
-        <Title titleImg={"/images/titles/cadastrar.webp"} alt={'Cadastrar'} />
-
-        <div className='items-center justify-center flex w-full '>
-          {Object.keys(formData).length > 0 && (
-            <Form
-              label={'Digite seus dados abaixo para participar da promoção.'}
-              data={formData}
-              handleSubmit={handleSubmit}
-              button={[{ title: 'Avançar', className: 'w-full', icon: true }]}
-            />
-          )}
-        </div>
-      </main>
-    </>
-  )
-}
+    <main className="main-internas cadastrar-page">
+      <Title titleImg="/images/titles/cadastrar.webp" alt="Cadastrar" />
+      {/* cascata de entrada: título (0) → formulário (0,2 s).
+          Bloco alto: com scale(0) o centro dele fica abaixo da tela e o whileInView nunca dispara
+          (formulário invisível). Por isso anima ao montar (animate), não ao entrar na tela. */}
+      <motion.div className="w-full flex justify-center" {...entradaFormulario}>
+        <CadastroForm documento={dados.documento} user={dados.user} />
+      </motion.div>
+    </main>
+  );
+};

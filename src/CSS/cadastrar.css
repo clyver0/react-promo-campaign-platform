@@ -1,0 +1,384 @@
+/*
+  Cadastrar (/cadastrar/) — tudo escopado em .cadastrar-page; CSS global intacto.
+  Medidas do Figma (desktop 1366 / mobile 375):
+  - título: 399 px (desktop) / 320 px (mobile); título → container: 64 / 48
+  - container: máx. 800, padding 32 (mobile 24 16), raio 12 (mobile 24), gap 32 entre o texto e o formulário
+  - campo: rótulo 16 regular + 8 + caixa de 48 (borda 1 #d1d5dc, raio 4); linhas separadas por 16
+  - colunas: 8 de espaço (nascimento/gênero, e-mail, senha), 14 (CEP, bairro/número/complemento, UF/cidade)
+  - aceites: caixa 18 (borda 2 #ffeb8b, raio 2) em área de 48; botão 356 centralizado
+*/
+
+.cadastrar-page {
+  gap: 48px;
+  padding-top: 32px;
+}
+@media (min-width: 768px) {
+  .cadastrar-page {
+    gap: 64px;
+    padding-top: 48px;
+  }
+}
+.cadastrar-page .title {
+  width: 320px;
+  max-width: 100%;
+}
+@media (min-width: 768px) {
+  .cadastrar-page .title {
+    width: 399px;
+  }
+}
+
+.cadastrar-page .cadastro-container {
+  max-width: 800px;
+  gap: 24px;
+  padding: 24px 16px;
+  border-radius: 24px;
+}
+@media (min-width: 768px) {
+  .cadastrar-page .cadastro-container {
+    gap: 32px;
+    padding: 32px;
+    border-radius: 12px;
+  }
+}
+
+.cadastro-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  font-family: inherit;
+}
+.cadastro-form .form-label {
+  margin-bottom: 16px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 400;
+  text-align: center;
+}
+
+/* ---- Linhas e colunas ---- */
+.cadastro-linha {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+.cadastro-col {
+  min-width: 0;
+  width: 100%;
+}
+@media (min-width: 768px) {
+  .cadastro-linha-2,
+  .cadastro-linha-cep,
+  .cadastro-linha-bairro,
+  .cadastro-linha-uf {
+    flex-direction: row;
+  }
+  .cadastro-linha-2 {
+    gap: 8px;
+  }
+  .cadastro-linha-2 > .cadastro-col {
+    flex: 1 1 0;
+  }
+  .cadastro-linha-cep,
+  .cadastro-linha-bairro,
+  .cadastro-linha-uf {
+    gap: 14px;
+  }
+  .cadastro-linha-cep > :first-child {
+    flex: 0 0 182px;
+  }
+  .cadastro-linha-cep > :last-child {
+    flex: 1 1 0;
+  }
+  .cadastro-bairro,
+  .cadastro-complemento {
+    flex: 1 1 0;
+  }
+  .cadastro-numero {
+    flex: 0 0 121px;
+  }
+  .cadastro-uf {
+    flex: 0 0 93px;
+  }
+  .cadastro-cidade {
+    flex: 1 1 0;
+  }
+}
+/* Mobile: Número + Complemento e UF + Cidade lado a lado */
+@media (max-width: 767px) {
+  .cadastro-linha-bairro {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 16px 8px;
+  }
+  .cadastro-bairro {
+    flex: 0 0 100%;
+  }
+  .cadastro-numero,
+  .cadastro-complemento {
+    flex: 1 1 0;
+  }
+  .cadastro-linha-uf {
+    flex-direction: row;
+    gap: 8px;
+  }
+  .cadastro-uf {
+    flex: 0 0 80px;
+  }
+  .cadastro-cidade {
+    flex: 1 1 0;
+  }
+}
+
+/* ---- Campo: rótulo fixo acima (Figma), no lugar do rótulo flutuante do site ---- */
+.cadastro-form .relative {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 8px;
+}
+.cadastro-form .form-input-placeholder {
+  position: static;
+  translate: none;
+  scale: none;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+  text-align: left;
+  cursor: default;
+}
+.cadastro-form .form-input {
+  height: 48px;
+  padding: 4px 16px;
+  font-size: 14px;
+  color: #333;
+  border: 1px solid #d1d5dc;
+  border-radius: 4px;
+  background-color: #fff;
+}
+.cadastro-form .form-input::placeholder {
+  color: #999;
+}
+.cadastro-form .relative > img {
+  top: auto;
+  bottom: 0;
+  translate: 0 0;
+  height: 48px;
+}
+.cadastro-form .relative > img:not([src]) {
+  display: none;
+}
+.cadastro-form .relative > button[type="button"] {
+  top: auto;
+  bottom: 12px;
+}
+.cadastro-form [id^="error-"]:not(:empty) {
+  margin-top: 8px;
+}
+
+/* Selects: seta dourada do Figma e texto de apoio cinza enquanto nada foi escolhido */
+.cadastro-form select.form-input {
+  appearance: none;
+  padding-right: 36px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23efae08' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+}
+.cadastro-form select.form-input:invalid,
+.cadastro-form select.form-input:has(option[value=""]:checked) {
+  color: #999;
+}
+
+/* O rótulo do site fixa line-height com !important (camada components): importante em camada anterior vence */
+@layer base {
+  .cadastro-form .form-input-placeholder {
+    line-height: 19px !important; /* mobile (Figma: rótulo de 19 px) */
+  }
+  @media (min-width: 768px) {
+    .cadastro-form .form-input-placeholder {
+      line-height: 20px !important; /* desktop (Figma: rótulo de 20 px) */
+    }
+  }
+}
+
+/* Campo desativado (CPF vindo do login): fundo branco como no Figma */
+@layer base {
+  .cadastro-form .form-input:disabled {
+    background-color: #fff !important;
+  }
+}
+
+/* ---- Data de nascimento: um rótulo para os três selects ---- */
+.cadastro-rotulo-data {
+  display: block;
+  margin-bottom: 8px;
+  color: #fff;
+  font-size: 16px;
+  line-height: 20px;
+  text-align: left;
+}
+.cadastro-data-selects {
+  display: flex;
+  gap: 8px;
+}
+.cadastro-data-selects > div {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.cadastro-data-selects > div:first-child {
+  flex: 0 0 63px;
+}
+.cadastro-data-selects > div:last-child {
+  flex: 0 0 78px;
+}
+@media (min-width: 768px) {
+  .cadastro-data-selects > div:last-child {
+    flex-basis: 131px;
+  }
+}
+/* rótulo individual dos selects só para leitor de tela; mensagem única abaixo do grupo */
+.cadastro-data-selects .form-input-placeholder {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.cadastro-data-selects [id^="error-"] {
+  display: none;
+}
+.cadastro-data-selects select.form-input {
+  padding-left: 8px;
+  padding-right: 24px;
+  background-position: right 8px center;
+}
+
+/* ---- Erros próprios (data e aceites) com o mesmo visual do site ---- */
+.cadastro-erro {
+  margin-top: 8px;
+  color: var(--color-error, #ef4444);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: left;
+}
+
+/* ---- Aceites ---- */
+.cadastro-aceites {
+  display: flex;
+  flex-direction: column;
+  gap: 16px; /* mobile (Figma); no desktop os aceites ficam colados */
+}
+@media (min-width: 768px) {
+  .cadastro-aceites {
+    gap: 0;
+  }
+}
+.cadastro-aceite-linha {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+}
+.cadastro-aceite-linha input[type="checkbox"] {
+  appearance: none;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 15px;
+  border: 2px solid #ffeb8b;
+  border-radius: 2px;
+  background-color: transparent;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 14px;
+  cursor: pointer;
+}
+.cadastro-aceite-linha input[type="checkbox"]:checked {
+  background-color: #ffeb8b;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M2.5 7.5l3 3 6-6.5' stroke='%231c1565' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.cadastro-aceite-linha input[type="checkbox"]:focus-visible {
+  outline: 2px solid #ffde40;
+  outline-offset: 2px;
+}
+.cadastro-aceite-linha input.cadastro-checkbox-erro {
+  border-color: var(--color-error, #ef4444);
+}
+.cadastro-aceite-texto {
+  margin: 0;
+  color: #fff;
+  font-size: 16px;
+  line-height: 20px;
+  text-align: left;
+}
+.cadastro-aceite-texto .cadastro-link {
+  color: #ffeb8b;
+  text-decoration: none;
+  cursor: pointer;
+}
+.cadastro-aceite-texto .cadastro-link:hover,
+.cadastro-aceite-texto .cadastro-link:focus-visible {
+  text-decoration: underline;
+}
+.cadastro-aceite-texto strong {
+  color: #ffde40;
+  font-weight: 700;
+}
+.cadastro-aceite .cadastro-erro {
+  margin-left: 48px;
+  margin-top: 0;
+}
+
+/* Textos diferentes no desktop e no mobile (Figma) */
+.cadastro-so-desktop {
+  display: none;
+}
+@media (min-width: 768px) {
+  .cadastro-so-desktop {
+    display: inline;
+  }
+  .cadastro-so-mobile {
+    display: none;
+  }
+}
+
+/* ---- Botão ---- */
+.cadastro-botao {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+.cadastro-botao button {
+  width: 100%;
+  max-width: 356px;
+}
+
+/* ---- Pop-up de sucesso (Figma: 356 px, fundo #1c1565, padding 32, gap 32) ---- */
+/* o SwalModal fixa !max-w-lg (camada utilities): importante em camada anterior vence */
+@layer base {
+  .container-main:has(.cadastro-modal-titulo) {
+    max-width: 356px !important;
+  }
+}
+.container-main:has(.cadastro-modal-titulo) {
+  width: 100%;
+  padding: 32px;
+  gap: 32px;
+}
+.cadastro-modal-titulo {
+  margin: 0;
+  color: #ffde40;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 100%;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* O layout (-space-y-20 do <main> em App.jsx) faz o conteúdo entrar 80 px sobre o Footer: folga no topo dele
+   só nesta página, para "Ficou com dúvidas?" não ficar coberto. Footer em si não é alterado. */
+.footer:has(~ main .cadastrar-page) {
+  padding-top: 9rem;
+}

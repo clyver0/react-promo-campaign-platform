@@ -18,6 +18,11 @@ export const validationMessages = {
     minLength: 'Telefone Inválido',
     maxLength: 'Telefone Inválido',
   },
+  whatsapp: {
+    required: 'Campo Obrigatório',
+    minLength: 'WhatsApp Inválido',
+    maxLength: 'WhatsApp Inválido',
+  },
   nascimento: {
     minLength: 'Data de Nascimento Inválida',
     maxLength: 'Data de Nascimento Inválida',
