@@ -12,6 +12,7 @@ import { useSiteInfo } from "../../data/siteInfo"
 
 export const Entrar = ({ documento = "" }) => {
   const [formData, setFormData] = useState({})
+  const [recovering, setRecovering] = useState(false)
   const navigate = useNavigate()
   const {campaignName, sac} = useSiteInfo()
 
@@ -48,11 +49,7 @@ export const Entrar = ({ documento = "" }) => {
 
       return
     }
-    const button = document.querySelectorAll("button[type=button]")[1]
-    const buttonText = button.innerHTML
-
-    button.disabled = true
-    button.innerHTML = `<img class="motion-safe:animate-spin h-4 w-4 mx-auto" src="/images/base/icon-loading.svg" alt="Carregando..." />`
+    setRecovering(true)
     api
       .post(`/recovery`, {
         numero_documento: document
@@ -102,8 +99,7 @@ export const Entrar = ({ documento = "" }) => {
       })
       .catch((error) => console.error("Erro:", error.message))
       .finally(() => {
-        button.innerHTML = buttonText
-        button.disabled = false
+        setRecovering(false)
       })
   }
 
@@ -118,6 +114,7 @@ export const Entrar = ({ documento = "" }) => {
       title: "Esqueci a senha",
 
       onClick: recovery,
+      loading: recovering,
       type: "button",
       fill: "transparent",
       color: "secondary"

@@ -3,7 +3,6 @@ import { useParams } from "react-router-dom";
 import { motion } from "motion/react";
 import { Animation } from "../data/Animation";
 import { titlePages } from "../data/titlePages";
-import { FaSpinner } from "react-icons/fa";
 import Container from "../Components/Container";
 import { Button } from "../Components/Button";
 import { Input } from "../Components/Form/Input";
@@ -104,8 +103,8 @@ export const RecuperarSenha = () => {
             <Input label="Confirme sua nova senha" type="password" name="confirmarSenha" value={values.confirmarSenha} placeholder="*************" onInput={handleInput} />
           </div>
           <motion.div className="senha-botao" {...Animation(0.4)}>
-            <Button type="submit" icon={!enviando} className="w-full" disabled={enviando || !preenchido}>
-              {enviando ? <FaSpinner className="motion-safe:animate-spin h-4 w-4 mx-auto" aria-label="Enviando..." /> : "Alterar Senha"}
+            <Button type="submit" icon loading={enviando} loadingLabel="Enviando..." className="w-full" disabled={!preenchido}>
+              Alterar Senha
             </Button>
           </motion.div>
         </form>

@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { motion } from "motion/react";
-import { FaSpinner } from "react-icons/fa";
 import { Animation } from "../data/Animation";
 import Container from "../Components/Container";
 import { Button } from "../Components/Button";
@@ -82,8 +81,8 @@ export const AlterarSenha = () => {
             <Input label="Confirme sua senha nova" type="password" name="confirmarSenha" value={values.confirmarSenha} placeholder="**********" onInput={handleInput} />
           </div>
           <motion.div className="senha-botao" {...Animation(0.4)}>
-            <Button type="submit" icon={!enviando} className="w-full" disabled={enviando || !preenchido}>
-              {enviando ? <FaSpinner className="motion-safe:animate-spin h-4 w-4 mx-auto" aria-label="Enviando..." /> : "Alterar senha"}
+            <Button type="submit" icon loading={enviando} loadingLabel="Enviando..." className="w-full" disabled={!preenchido}>
+              Alterar senha
             </Button>
           </motion.div>
         </form>

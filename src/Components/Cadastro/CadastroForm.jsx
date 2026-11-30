@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { FaSpinner } from "react-icons/fa";
 import Container from "../Container";
 import { Button } from "../Button";
 import { ModalPDF } from "../ModalPDF";
@@ -318,8 +317,8 @@ export const CadastroForm = ({ documento = "", user = null }) => {
         </div>
 
         <div className="cadastro-botao">
-          <Button type="submit" className="w-full" disabled={enviando || !aceitou}>
-            {enviando ? <FaSpinner className="motion-safe:animate-spin h-4 w-4 mx-auto" aria-label="Carregando..." /> : "Cadastrar"}
+          <Button type="submit" className="w-full" loading={enviando} disabled={!aceitou}>
+            Cadastrar
           </Button>
         </div>
       </form>

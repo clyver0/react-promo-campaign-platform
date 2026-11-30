@@ -1,5 +1,4 @@
 import { useMemo, useState } from "react";
-import { FaSpinner } from "react-icons/fa";
 import { AiFillWarning } from "react-icons/ai";
 import Container from "../Container";
 import { Button } from "../Button";
@@ -300,12 +299,14 @@ export const MeusDadosForm = ({ user, onAtualizado }) => {
         <div className="meus-dados-botoes">
           <Button
             type="submit"
-            icon={!enviando}
+            icon
+            loading={enviando}
+            loadingLabel="Enviando..."
             className="w-full"
-            disabled={enviando || !alterado}
-            ariaLabel={!alterado && !enviando ? "Alterar dados (altere algum campo para habilitar)" : undefined}
+            disabled={!alterado}
+            ariaLabel={!alterado ? "Alterar dados (altere algum campo para habilitar)" : undefined}
           >
-            {enviando ? <FaSpinner className="motion-safe:animate-spin h-4 w-4 mx-auto" aria-label="Enviando..." /> : "Alterar dados"}
+            Alterar dados
           </Button>
           <Button fill="transparent" color="secondary" onClick={confirmarExclusao} disabled={enviando}>
             Excluir dados
