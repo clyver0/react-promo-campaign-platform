@@ -79,7 +79,7 @@ export const CadastroForm = ({ documento = "", user = null }) => {
   const [enviando, setEnviando] = useState(false);
 
   useEffect(() => {
-    setValues((prev) => ({ ...prev, ...valoresDoPreCadastro(user), documento }));
+    setValues((prev) => ({ ...prev, ...valoresDoPreCadastro(user), ...(documento ? { documento } : {}) }));
   }, [user, documento]);
 
   function set(name, value) {
@@ -116,16 +116,21 @@ export const CadastroForm = ({ documento = "", user = null }) => {
     setErroAceites((prev) => ({ ...prev, [e.target.name]: null }));
   }
 
+  // O back só aceita o cadastro com regulamento e política aceitos (true); o botão fica indisponível até lá
+  const aceitou = values.regulamento && values.politica;
+
   async function handleSubmit(e) {
     e.preventDefault();
-    if (enviando) return;
+    if (enviando || !aceitou) return;
 
     let primeiroErro = null;
     const marcar = (id) => {
       if (!primeiroErro) primeiroErro = id;
     };
 
-    for (const campo of ordemValidacao) {
+    // CPF vindo do login fica travado; acesso direto à página deixa o CPF editável (e validado)
+    const ordem = documento ? ordemValidacao : ["documento", ...ordemValidacao];
+    for (const campo of ordem) {
       if (campo === "nascimento") {
         const { diaNascimento: d, mesNascimento: m, anoNascimento: a } = values;
         const res = d && m && a ? await validate("nascimento", `${d}/${m}/${a}`) : "Data de Nascimento Obrigatória";
@@ -174,7 +179,7 @@ export const CadastroForm = ({ documento = "", user = null }) => {
       senha_acesso: values.senha,
       politica_privacidade: true,
       leu_aceitou_regulamento: true,
-      receberMensagens: values.mailing ? 1 : 0,
+      receberMensagens: values.mailing, // o back exige booleano (validations.php)
     };
     if (values.complemento.trim()) payload.complemento = values.complemento.trim();
 
@@ -239,7 +244,7 @@ export const CadastroForm = ({ documento = "", user = null }) => {
         <h3 className="form-label">Cadastre-se com seus dados.</h3>
 
         <div className="cadastro-linha">
-          <div className="cadastro-col">{campo("CPF*", "documento", { placeholder: "xxx.xxx.xxx-xx", disabled: true })}</div>
+          <div className="cadastro-col">{campo("CPF*", "documento", { placeholder: "xxx.xxx.xxx-xx", disabled: !!documento })}</div>
         </div>
 
         <div className="cadastro-linha">
@@ -313,7 +318,7 @@ export const CadastroForm = ({ documento = "", user = null }) => {
         </div>
 
         <div className="cadastro-botao">
-          <Button type="submit" className="w-full" disabled={enviando}>
+          <Button type="submit" className="w-full" disabled={enviando || !aceitou}>
             {enviando ? <FaSpinner className="motion-safe:animate-spin h-4 w-4 mx-auto" aria-label="Carregando..." /> : "Cadastrar"}
           </Button>
         </div>

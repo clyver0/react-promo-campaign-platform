@@ -354,6 +354,12 @@
   width: 100%;
   max-width: 356px;
 }
+/* indisponível até aceitar regulamento e política */
+.cadastro-botao button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  filter: grayscale(0.4);
+}
 
 /* ---- Pop-up de sucesso (Figma: 356 px, fundo #1c1565, padding 32, gap 32) ---- */
 /* o SwalModal fixa !max-w-lg (camada utilities): importante em camada anterior vence */

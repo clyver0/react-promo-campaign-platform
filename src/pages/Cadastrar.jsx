@@ -1,6 +1,5 @@
 import { motion } from "motion/react";
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { CadastroForm } from "../Components/Cadastro/CadastroForm";
 import { Title } from "../Components/Title";
 import { Animation } from "../data/Animation";
@@ -19,11 +18,10 @@ const { whileInView, viewport, ...inicio } = Animation(0.2);
 const entradaFormulario = { ...inicio, animate: whileInView };
 
 export const Cadastrar = () => {
-  const navigate = useNavigate();
   const [dados, setDados] = useState(null);
 
   useEffect(() => {
-    // O CPF vem do login; sem ele, volta para o login
+    // O CPF vem do login; no acesso direto o campo fica editável
     const documento = localStorage.getItem("documento");
     let user = null;
     try {
@@ -32,12 +30,8 @@ export const Cadastrar = () => {
       user = null;
     }
     const doc = documento || user?.numero_documento || "";
-    if (!doc) {
-      navigate("/login/", { replace: true });
-      return;
-    }
-    setDados({ documento: mascaraCpf(doc), user });
-  }, [navigate]);
+    setDados({ documento: doc ? mascaraCpf(doc) : "", user });
+  }, []);
 
   if (!dados) return null;
 
