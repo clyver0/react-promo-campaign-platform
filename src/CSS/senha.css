@@ -1,0 +1,181 @@
+/*
+  Alterar Senha (/alterar-senha/) e Recuperar Senha (/recuperar-senha/:pin/) — escopado em .senha-page; CSS global intacto.
+  Medidas do Figma (desktop 1366 / mobile 375):
+  - título 224 px; título → container: 64 / 48
+  - container: máx. 800, padding 32 (mobile 24 16), raio 12, gap 32 / 24
+    (alterar: secundário/rosa; recuperar: primário/azul)
+  - campo: rótulo 16 + 8 + caixa 48 (borda 1 #d1d5dc, raio 4)
+  - alterar: linhas a 14 px; senha nova | confirmação lado a lado (8 px) no desktop; rótulos Regular
+  - recuperar: texto "Cadastre uma nova senha" 16 centralizado, 32 até os campos; linhas a 16 px; rótulos Bold
+  - campos → botão: 32; botão 356 (mobile 100%)
+*/
+
+.senha-page {
+  gap: 48px;
+  padding-top: 32px;
+}
+@media (min-width: 768px) {
+  .senha-page {
+    gap: 64px;
+    padding-top: 48px;
+  }
+  /* alterar senha é sempre logada: o layout já dá md:pt-48 à .section-internas (título a 192 px, como no Figma) */
+  .alterar-senha-page {
+    padding-top: 0;
+  }
+}
+.senha-page .title {
+  width: 224px;
+  max-width: 100%;
+}
+.senha-page .container-main {
+  max-width: 800px;
+  gap: 24px;
+  padding: 24px 16px;
+  border-radius: 12px;
+}
+@media (min-width: 768px) {
+  .senha-page .container-main {
+    gap: 32px;
+    padding: 32px;
+  }
+}
+
+.senha-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+}
+.recuperar-senha-page .senha-form {
+  gap: 16px;
+}
+.senha-texto {
+  align-self: center;
+  width: 296px; /* caixa do Figma, centralizada */
+  max-width: 100%;
+  margin: 0 0 16px; /* 16 + gap 16 = 32 até o primeiro campo */
+  color: #fff;
+  font-size: 16px;
+  line-height: 20px;
+  text-align: center;
+}
+.senha-linha {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.senha-linha > div {
+  min-width: 0;
+  width: 100%;
+}
+/* senha nova + confirmação: 8 px entre elas (Figma, mobile e desktop) */
+.senha-linha-2 {
+  gap: 8px;
+}
+@media (min-width: 768px) {
+  .senha-linha-2 {
+    flex-direction: row;
+    gap: 8px;
+  }
+  .senha-linha-2 > div {
+    flex: 1 1 0;
+  }
+}
+
+/* Rótulo fixo acima do campo (Figma), no lugar do rótulo flutuante do site */
+.senha-form .relative {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 8px;
+}
+.senha-form .form-input-placeholder {
+  position: static;
+  translate: none;
+  scale: none;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 400;
+  text-align: left;
+  cursor: default;
+}
+.recuperar-senha-page .senha-form .form-input-placeholder {
+  font-weight: 700;
+}
+.senha-form .form-input {
+  height: 48px;
+  padding: 4px 40px 4px 16px; /* espaço do olho de mostrar senha */
+  font-size: 14px;
+  color: #333;
+  border: 1px solid #d1d5dc;
+  border-radius: 4px;
+  background-color: #fff;
+}
+.senha-form .form-input::placeholder {
+  color: #999;
+}
+.senha-form .relative > img {
+  top: auto;
+  bottom: 0;
+  translate: 0 0;
+  height: 48px;
+}
+.senha-form .relative > img:not([src]) {
+  display: none;
+}
+.senha-form .relative > button[type="button"] {
+  top: auto;
+  bottom: 12px;
+}
+/* caixa de regras da senha: abaixo do campo, por cima do resto */
+.senha-form .relative > div.absolute {
+  top: 100%;
+}
+.senha-form [id^="error-"]:not(:empty) {
+  margin-top: 8px;
+}
+/* O rótulo do site fixa line-height com !important (camada components): importante em camada anterior vence */
+@layer base {
+  .senha-form .form-input-placeholder {
+    line-height: 20px !important;
+  }
+}
+
+.senha-botao {
+  display: flex;
+  justify-content: center;
+  margin-top: 18px; /* 18 + gap 14 = 32 (alterar) */
+}
+.recuperar-senha-page .senha-botao {
+  margin-top: 16px; /* 16 + gap 16 = 32 (recuperar) */
+}
+.senha-botao button {
+  width: 100%;
+  max-width: 356px;
+}
+/* Estados (o Figma não desenha botão desabilitado nem estados de campo): padrão do Cadastro —
+   botão indisponível com opacidade 0,5 e sem o "pulo" do hover; campo em foco com borda dourada */
+.senha-botao button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  translate: none;
+  filter: none;
+}
+.senha-botao button:focus-visible {
+  outline: 2px solid #ffde40;
+  outline-offset: 4px;
+}
+.senha-form .form-input:focus-visible {
+  border-color: #efae08;
+  box-shadow: 0 0 0 2px rgba(255, 222, 64, 0.6);
+}
+.senha-form .relative > button[type="button"]:focus-visible {
+  outline: 2px solid #efae08;
+  border-radius: 4px;
+}
+
+/* O layout (-space-y-20 do <main> em App.jsx) faz o conteúdo entrar 80 px sobre o Footer: folga no topo dele
+   só nestas páginas, para "Ficou com dúvidas?" não ficar coberto. Footer em si não é alterado. */
+.footer:has(~ main .senha-page) {
+  padding-top: 9rem;
+}

@@ -11,6 +11,7 @@ export const activeLinks = [
   "/login/",
   "/cadastrar/",
   "/precadastro/",
+  "/recuperar-senha/",
 ];
 
 export function AppProvider({ children }) {
