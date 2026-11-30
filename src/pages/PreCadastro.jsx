@@ -24,36 +24,30 @@ export const PreCadastro = () => {
   }
 
   return (
-    <main className="main-internas
-     ">
-      <Title titleImg={"/images/titles/entrar.webp"} alt={'Entrar'} />
-      <Container
-
-      >
-        <span className="text-center text-md md:text-xl   text-pri-500 max-w-2xl ">
+    <main className="main-internas login-page">
+      <Title titleImg="/images/titles/entrar.webp" alt="Entrar" />
+      <Container>
+        <span className="text-center text-md md:text-xl text-pri-500 max-w-2xl">
           Você participou da promoção
-          <span className=" font-extrabold whitespace-nowrap ">
+          <span className="font-extrabold whitespace-nowrap">
             {" "}
-            Marcas  Campeãs
-            2025
+            Marcas Campeãs 2026
           </span>
-          .  Quer utilizar os
-          mesmos {" "}
-          dados para
-          cadastro?
+          . Quer utilizar os mesmos dados para cadastro?
         </span>
-        <div className="w-full flex flex-col-reverse  items-center gap-2 mt-4">
+        <div className="w-full flex flex-col-reverse items-center gap-2">
+          {/* Figma 2026 não tem este botão (existia em 2025). Mantido comentado, a pedido.
           <Button
             className="w-full"
             fill="outline"
-
             onClick={() => handleClick(false)}
-          > Cadastrar todos os dados manualmente</Button>
-          <Button
-            className="w-full"
-
-            onClick={() => handleClick(true)}
-          >Reutilizar dados</Button>
+          >
+            Cadastrar todos os dados manualmente
+          </Button>
+          */}
+          <Button className="w-full" icon onClick={() => handleClick(true)}>
+            Reutilizar dados
+          </Button>
         </div>
       </Container>
     </main>

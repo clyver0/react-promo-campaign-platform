@@ -1,0 +1,125 @@
+/* Login (CPF, senha e reutilizar dados) — tudo escopado em .login-page; nada global é alterado. */
+
+/* Container: 800 px no desktop, 24/16 no mobile (Figma) */
+.login-page .container-main {
+  max-width: 800px;
+  gap: 24px;
+  padding: 24px 16px;
+}
+@media (min-width: 768px) {
+  .login-page .container-main {
+    gap: 32px;
+    padding: 32px;
+  }
+}
+
+.login-page form {
+  gap: 16px;
+}
+.login-page form .form-label {
+  margin-bottom: 16px;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+/* Rótulo fixo acima do campo (Figma), em vez do rótulo flutuante do site */
+.login-page form .relative {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 8px;
+}
+.login-page .form-input-placeholder {
+  position: static;
+  translate: none;
+  scale: none;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: left;
+  cursor: default;
+}
+.login-page .form-input {
+  height: 48px;
+  padding: 4px 16px;
+  font-size: 14px;
+  border: 1px solid #d1d5dc;
+  border-radius: 4px;
+}
+.login-page .form-input::placeholder {
+  color: #999;
+}
+.login-page form .relative > img {
+  top: auto;
+  bottom: 0;
+  translate: 0 0;
+  height: 48px;
+}
+.login-page form .relative > button[type="button"] {
+  top: auto;
+  bottom: 12px;
+}
+
+/* Botão principal: 356 px centralizado, como no Figma */
+.login-page form button[type="submit"] {
+  width: 100%;
+  max-width: 356px;
+}
+.login-page form > div:last-child {
+  margin-top: 16px;
+}
+
+/* Título 263 px e respiro do Figma (192 px do topo, 64 px até o container no desktop) */
+.login-page .title {
+  width: 263px;
+  max-width: 100%;
+}
+@media (min-width: 768px) {
+  .login-page {
+    gap: 64px;
+    padding-top: 48px;
+  }
+}
+
+/* Texto de "reutilizar dados": branco, 16 px, como no Figma */
+.login-page .container-main > span {
+  color: #fff;
+  font-size: 16px;
+}
+.login-page .container-main > span {
+  line-height: 20px;
+}
+.login-page .container-main button {
+  width: 100%;
+  max-width: 356px;
+}
+
+@media (max-width: 767px) {
+  .login-page {
+    gap: 48px;
+    padding-top: 32px;
+  }
+}
+
+/* Campo válido: o <img> do ícone fica sem src (imagem quebrada) — esconde só aqui */
+.login-page form .relative > img:not([src]) {
+  display: none;
+}
+
+/* Mensagem de erro com respiro entre o campo e o texto */
+.login-page form [id^="error-"]:not(:empty) {
+  margin-top: 8px;
+}
+
+/* CPF já preenchido na tela de senha: fundo branco como no Figma (o site usa cinza no campo desativado) */
+/* O Input aplica bg-gray-300! (importante, camada utilities); importante em camada anterior vence */
+@layer base {
+  .login-page .form-input:disabled {
+    background-color: #fff !important;
+  }
+}
+
+/* O layout (-space-y-20 do <main> em App.jsx) faz o conteúdo entrar 80 px sobre o Footer: folga no topo dele
+   só nesta página, para "Ficou com dúvidas?" não ficar coberto. Footer em si não é alterado. */
+.footer:has(~ main .login-page) {
+  padding-top: 9rem;
+}
