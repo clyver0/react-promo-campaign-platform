@@ -128,12 +128,12 @@ export const Entrar = ({ documento = "" }) => {
   ]
 
   return (
-    <main className='main-internas'>
-      <Title className={'h-20'} titleImg={"/images/titles/entrar.webp"} alt={'Entrar'} />
+    <main className='main-internas login-page'>
+      <Title titleImg={"/images/titles/entrar.webp"} alt={'Entrar'} />
 
 
       {Object.keys(formData).length > 0 && (
-        <Form label={'Digite sua senha cadastrada na promoção para entrar.'} data={formData} handleSubmit={handleSubmit} button={button} />
+        <Form label={'Digite sua senha para entrar'} data={formData} handleSubmit={handleSubmit} button={button} />
       )}
 
 

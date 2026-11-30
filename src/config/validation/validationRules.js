@@ -28,6 +28,16 @@ export const validationRules = {
     maxLength: 15,
     functionName: 'validaTelefone',
   },
+  // Cadastro (Figma 2026): data de nascimento em 3 selects e WhatsApp obrigatório
+  diaNascimento: { minLength: 1, maxLength: 2 },
+  mesNascimento: { minLength: 1, maxLength: 2 },
+  anoNascimento: { minLength: 4, maxLength: 4 },
+  whatsapp: {
+    required: true,
+    minLength: 14,
+    maxLength: 15,
+    functionName: 'validaTelefone',
+  },
   nascimento: {
     minLength: 10,
     maxLength: 10,
