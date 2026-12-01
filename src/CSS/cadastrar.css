@@ -157,6 +157,12 @@
 .cadastro-form select.form-input:has(option[value=""]:checked) {
   color: #999;
 }
+.cadastro-form select.form-input option {
+  color: var(--color-pri-700);
+}
+.cadastro-form select.form-input option[value=""] {
+  color: #999;
+}
 
 /* O rótulo do site fixa line-height com !important (camada components): importante em camada anterior vence */
 @layer base {

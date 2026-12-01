@@ -88,6 +88,14 @@
     @apply text-[#999];
   }
 
+  .pp-campo-caixa select option {
+    @apply text-pri-700;
+  }
+
+  .pp-campo-caixa select option[value=""] {
+    @apply text-[#999];
+  }
+
   .pp-campo-icone {
     @apply pointer-events-none shrink-0 text-[#999];
   }
