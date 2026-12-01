@@ -76,11 +76,11 @@
   }
 
   .section-internas {
-    @apply pt-28 md:pt-36  md:pb-14 px-4 md:px-14 flex flex-col w-full h-full;
+    @apply pt-36 px-4 md:px-16 pb-0 flex flex-col w-full h-full;
   }
 
   .wrapper-internas {
-    @apply flex gap-8 w-full overflow-hidden relative rounded-b-4xl md:rounded-b-5xl min-h-screen h-full items-center  justify-center;
+    @apply bg-cover bg-center bg-no-repeat overflow-hidden h-auto flex flex-col items-center relative w-full;
   }
 
   .content-internas {
@@ -88,7 +88,7 @@
   }
 
   .main-internas {
-    @apply flex gap-8 md:gap-10  flex-col justify-start items-center  relative pb-14 min-h-screen;
+    @apply flex gap-12 md:gap-16 flex-col justify-start items-center relative pb-12 md:pb-16 min-h-screen;
   }
 
   .rounded-secondary-md {

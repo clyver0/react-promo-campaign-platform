@@ -9,18 +9,6 @@
   - pop-up exclusão: 356 px, fundo #1c1565, padding 32, gap 32; ícone 48 #ff6467; texto 16 branco; destaque 18 #ffde40
 */
 
-.meus-dados-page {
-  gap: 48px;
-  padding-top: 32px;
-}
-/* desktop: a página é sempre logada e o layout já dá md:pt-48 à .section-internas (título a 192 px, como no Figma) */
-@media (min-width: 768px) {
-  .meus-dados-page {
-    gap: 64px;
-    padding-top: 0;
-  }
-}
-
 /* mobile (Figma): E-mail e Confirme a 8 px; aceite a 32 px do último campo */
 @media (max-width: 767px) {
   .meus-dados-page .cadastro-linha-2:has(#email) {

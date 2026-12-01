@@ -9,17 +9,6 @@
   - botões 356 (mobile 100%), 16 entre eles
 */
 
-.meus-premios-page {
-  gap: 48px;
-  padding-top: 32px;
-}
-/* desktop: a página é sempre logada e o layout já dá md:pt-48 à .section-internas (título a 192 px, como no Figma) */
-@media (min-width: 768px) {
-  .meus-premios-page {
-    gap: 64px;
-    padding-top: 0;
-  }
-}
 .meus-premios-page .title {
   width: 296px;
   max-width: 100%;

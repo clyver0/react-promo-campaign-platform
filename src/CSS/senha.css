@@ -10,18 +10,9 @@
   - campos → botão: 32; botão 356 (mobile 100%)
 */
 
-.senha-page {
-  gap: 48px;
-  padding-top: 32px;
-}
 @media (min-width: 768px) {
-  .senha-page {
-    gap: 64px;
+  .recuperar-senha-page {
     padding-top: 48px;
-  }
-  /* alterar senha é sempre logada: o layout já dá md:pt-48 à .section-internas (título a 192 px, como no Figma) */
-  .alterar-senha-page {
-    padding-top: 0;
   }
 }
 .senha-page .title {

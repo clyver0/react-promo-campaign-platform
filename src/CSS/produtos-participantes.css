@@ -6,9 +6,8 @@
    Cores sem token (#999 do placeholder, #d1d5dc da borda do campo, #fff67b do selo) ficam literais aqui. */
 
 @layer components {
-  /* pt-8 só no mobile: o título fica em y=144 como no Figma (.section-internas dá 112 no mobile e 144 no desktop) */
   .pp {
-    @apply w-full max-w-[1238px] mx-auto gap-12 md:gap-16 pt-8 md:pt-0;
+    @apply w-full max-w-[1238px] mx-auto;
   }
 
   /* Escopo desta página (sem mexer no CSS global das internas):

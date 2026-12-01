@@ -75,7 +75,6 @@
 }
 @media (min-width: 768px) {
   .login-page {
-    gap: 64px;
     padding-top: 48px;
   }
 }
@@ -91,13 +90,6 @@
 .login-page .container-main button {
   width: 100%;
   max-width: 356px;
-}
-
-@media (max-width: 767px) {
-  .login-page {
-    gap: 48px;
-    padding-top: 32px;
-  }
 }
 
 /* Campo válido: o <img> do ícone fica sem src (imagem quebrada) — esconde só aqui */

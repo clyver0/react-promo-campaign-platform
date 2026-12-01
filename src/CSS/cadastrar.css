@@ -8,13 +8,8 @@
   - aceites: caixa 18 (borda 2 #ffeb8b, raio 2) em área de 48; botão 356 centralizado
 */
 
-.cadastrar-page {
-  gap: 48px;
-  padding-top: 32px;
-}
 @media (min-width: 768px) {
   .cadastrar-page {
-    gap: 64px;
     padding-top: 48px;
   }
 }

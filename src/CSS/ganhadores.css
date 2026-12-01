@@ -8,17 +8,6 @@
   - tabela desktop: cabeçalho h 50 (texto 18 ExtraBold #ffde40), linhas h 33, 4 linhas visíveis (132) e rola
   - tabela mobile: cabeçalho 3 linhas (padding 8, gap 8), linhas h 65 (texto 14/110%), 3 visíveis (195) e rola
 */
-.ganhadores {
-  gap: 48px;
-  padding-top: 32px; /* Figma mobile: título em y 144 (o layout dá 112) */
-}
-@media (min-width: 768px) {
-  .ganhadores {
-    gap: 64px;
-    padding-top: 0;
-  }
-}
-
 .ganhadores-lista {
   display: flex;
   flex-direction: column;
