@@ -193,7 +193,7 @@ export const ProdutosParticipantes = () => {
                 lojas participantes
               </Link>
             </p>
-            <Button link="/redes-participantes/" color="secondary" fill="solid" icon className="pp-botao" childrenClass="md:!w-[262px]">
+            <Button link="/redes-participantes/" color="secondary" fill="outline" icon className="pp-botao" childrenClass="md:!w-[262px]">
               {"Ver redes\nparticipantes"}
             </Button>
           </motion.div>
