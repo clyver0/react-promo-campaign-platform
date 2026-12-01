@@ -61,11 +61,11 @@
   /*Inputs - Input , Select e Textarea */
 
   .form-input {
-    @apply block rounded-sm  px-3 pb-3 pt-5 w-full text-sm text-gray-700 bg-white outline-0 appearance-none focus:outline-0 focus:ring-0;
+    @apply block rounded-sm px-4 py-3 h-12 w-full text-sm text-gray-700 bg-white border border-gray-300 outline-0 appearance-none focus:outline-0 focus:ring-0 placeholder:text-[#999];
   }
 
   .form-input-placeholder {
-    @apply absolute text-sm font-paragraph text-pri-main cursor-text duration-300 transform -translate-y-3 scale-75 top-3 origin-[0] left-3 peer-focus:text-acc-300 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-3;
+    @apply static text-base font-paragraph text-white text-left leading-5 cursor-default;
   }
 
   /*Checkbox  */

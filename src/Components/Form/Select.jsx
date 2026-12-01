@@ -42,7 +42,12 @@ export const Select = ({
   }
 
   return (
-    <div>
+    <div className="flex flex-col gap-2">
+      {label && (
+        <label className="form-input-placeholder" htmlFor={name}>
+          {label}
+        </label>
+      )}
       <div className={`w-full relative`}>
         <select
           className={`form-input ${state.valid != null
@@ -67,12 +72,6 @@ export const Select = ({
             </option>
           ))}
         </select>
-        <label
-          className='form-input-placeholder'
-          htmlFor={name}
-        >
-          {label}
-        </label>
       </div>
       {!state.valid && (
         <p

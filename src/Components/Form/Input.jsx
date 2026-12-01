@@ -32,12 +32,17 @@ export const Input = ({
   };
 
   return (
-    <div>
+    <div className="flex flex-col gap-2">
+      {label && (
+        <label className="form-input-placeholder" htmlFor={name}>
+          {label}
+        </label>
+      )}
       <div className="w-full relative">
         {state.valid != null && (
           <img
             className={
-              `absolute top-[48%] -translate-y-[50%] ${type === "password" ? "right-10" : "right-2"}  w-8 animate-fade-right ` +
+              `absolute top-1/2 -translate-y-1/2 ${type === "password" ? "right-10" : "right-2"}  w-8 animate-fade-right ` +
               (!state.valid && "fill-error")
             }
             src={!state.valid ? "/images/base/icon-error.svg" : undefined}
@@ -60,7 +65,7 @@ export const Input = ({
         {type === "password" && (
           <button
             type="button"
-            className="absolute top-[55%]! items-center right-4 w-fit!"
+            className="absolute top-1/2 -translate-y-1/2 items-center right-4 w-fit!"
             onClick={() => setShowPassword((prev) => !prev)}
           >
             {showPassword ? (
@@ -70,9 +75,6 @@ export const Input = ({
             )}
           </button>
         )}
-        <label className="form-input-placeholder peer" htmlFor={name}>
-          {label}
-        </label>
         {type == "password" && name != "senhaAtual" && name != "senhaLogin" && (
           <div className="peer-focus:flex flex-col rounded-md bg-white border border-black w-fit p-3 mt-1 font-semibold text-xs absolute z-[100]  hidden  animate-fade-down ">
             <p className={value.length >= 8 ? "text-green-500" : "text-error"}>

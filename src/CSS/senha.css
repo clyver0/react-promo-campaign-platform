@@ -74,36 +74,11 @@
   }
 }
 
-/* Rótulo fixo acima do campo (Figma), no lugar do rótulo flutuante do site */
-.senha-form .relative {
-  display: flex;
-  flex-direction: column-reverse;
-  gap: 8px;
-}
-.senha-form .form-input-placeholder {
-  position: static;
-  translate: none;
-  scale: none;
-  color: #fff;
-  font-size: 16px;
-  font-weight: 400;
-  text-align: left;
-  cursor: default;
-}
 .recuperar-senha-page .senha-form .form-input-placeholder {
   font-weight: 700;
 }
 .senha-form .form-input {
-  height: 48px;
-  padding: 4px 40px 4px 16px; /* espaço do olho de mostrar senha */
-  font-size: 14px;
-  color: #333;
-  border: 1px solid #d1d5dc;
-  border-radius: 4px;
-  background-color: #fff;
-}
-.senha-form .form-input::placeholder {
-  color: #999;
+  padding-right: 40px; /* espaço do olho de mostrar senha */
 }
 .senha-form .relative > img {
   top: auto;
