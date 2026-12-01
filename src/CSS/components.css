@@ -295,6 +295,29 @@
     text-xl max-w-md rounded-lg;
   }
 
+  .button-primary-solid,
+  .button-primary-outline,
+  .button-secondary-solid,
+  .button-secondary-outline {
+    @apply overflow-clip;
+  }
+
+  .button-primary-solid::after,
+  .button-primary-outline::after,
+  .button-secondary-solid::after,
+  .button-secondary-outline::after {
+    content: "";
+    @apply pointer-events-none absolute inset-0 rounded-[inherit] -translate-x-[120%] transition-transform duration-700 ease-out motion-reduce:hidden;
+    background: linear-gradient(115deg, transparent 30%, rgb(255 248 197 / 0.35) 50%, transparent 70%);
+  }
+
+  .button-primary-solid:not(:disabled):hover::after,
+  .button-primary-outline:not(:disabled):hover::after,
+  .button-secondary-solid:not(:disabled):hover::after,
+  .button-secondary-outline:not(:disabled):hover::after {
+    @apply translate-x-[120%];
+  }
+
 
   /* PRIMARY */
   .button-primary-solid {
