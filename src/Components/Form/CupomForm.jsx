@@ -6,7 +6,7 @@ import { Button } from "../../Components/Button.jsx";
 import { Input } from "../../Components/Form/Input.jsx";
 import * as masks from "../../functions/form/masks";
 import { validate } from "../../functions/form/validation";
-import { triggerSwal } from "../../functions/swal.js";
+import { SwalModal } from "../SwalModal.jsx";
 import api from "../../services/api.js";
 import Container from "../Container.jsx";
 
@@ -19,13 +19,29 @@ export const CupomForm = () => {
     onSuccess: () => {
       setChaveAcesso("");
       queryClient.invalidateQueries({ queryKey: ["coupons"] });
-      triggerSwal(
-        "Cupom cadastrado com sucesso!",
-        "",
-        "success",
-        "",
-        "<a href='/minhas-compras/'>Ver Cupons</a>"
-      );
+      SwalModal({
+        icon: true,
+        secondary: false,
+        showCloseButton: false,
+        allowOutsideClick: false,
+        allowEscapeKey: false,
+        children: (
+          <h2 className="cadastro-modal-titulo">
+            Cupom cadastrado com sucesso!
+          </h2>
+        ),
+        button: (
+          <Button
+            fill="outline"
+            color="secondary"
+            icon
+            className="w-full"
+            onClick={() => window.location.assign("/minhas-compras/")}
+          >
+            Ver minhas compras
+          </Button>
+        ),
+      });
     },
     onError: (err) => {
       console.error("Erro ao enviar:", err);
