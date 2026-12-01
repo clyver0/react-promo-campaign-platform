@@ -13,7 +13,7 @@ import { RecuperarSenha } from "./pages/RecuperarSenha.jsx";
 import { PreCadastro } from "./pages/PreCadastro.jsx";
 import { Ganhadores } from "./pages/Ganhadores.jsx";
 import { ProdutosParticipantes } from "./pages/ProdutosParticipantes.jsx";
-import { LojasParticipantes } from "./pages/LojasParticipantes.jsx";
+import { RedesParticipantes } from "./pages/RedesParticipantes.jsx";
 
 export const routeLinks = [
   {
@@ -109,7 +109,7 @@ export const routeLinks = [
 
   {
     name: "Produtos Participantes",
-    path: "/produtos-participantes/:marca?",
+    path: "/produtos-participantes/",
     element: <ProdutosParticipantes />,
     menu: "public",
   },
@@ -117,7 +117,7 @@ export const routeLinks = [
   {
     name: "Redes Participantes",
     path: "/redes-participantes/",
-    element: <LojasParticipantes />,
+    element: <RedesParticipantes />,
     menu: "public",
   },
   {

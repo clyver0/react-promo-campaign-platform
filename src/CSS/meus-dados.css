@@ -1,0 +1,164 @@
+/*
+  Meus Dados (/meus-dados/) — escopado em .meus-dados-page; CSS global intacto.
+  Os campos usam as classes .cadastro-* de cadastrar.css (mesmo desenho do Cadastro, só leitura).
+  Medidas do Figma (desktop 1366 / mobile 375):
+  - título 236 px; título → container: 64 / 48
+  - container secundário: máx. 800, padding 32 (mobile 24 16), raio 12, gap 32 / 24
+  - formulário → botões: 32; botões: principal 356 (mobile 100%) + "Excluir dados" (texto 18) com 16 entre eles
+  - CPF desativado: fundo #e0e0e0
+  - pop-up exclusão: 356 px, fundo #1c1565, padding 32, gap 32; ícone 48 #ff6467; texto 16 branco; destaque 18 #ffde40
+*/
+
+.meus-dados-page {
+  gap: 48px;
+  padding-top: 32px;
+}
+/* desktop: a página é sempre logada e o layout já dá md:pt-48 à .section-internas (título a 192 px, como no Figma) */
+@media (min-width: 768px) {
+  .meus-dados-page {
+    gap: 64px;
+    padding-top: 0;
+  }
+}
+
+/* mobile (Figma): E-mail e Confirme a 8 px; aceite a 32 px do último campo */
+@media (max-width: 767px) {
+  .meus-dados-page .cadastro-linha-2:has(#email) {
+    gap: 8px;
+  }
+  .meus-dados-page .cadastro-aceite {
+    margin-top: 16px;
+  }
+}
+.meus-dados-page .title {
+  width: 236px;
+  max-width: 100%;
+}
+
+.meus-dados-page .meus-dados-container {
+  max-width: 800px;
+  gap: 24px;
+  padding: 24px 16px;
+  border-radius: 12px;
+}
+@media (min-width: 768px) {
+  .meus-dados-page .meus-dados-container {
+    gap: 32px;
+    padding: 32px;
+  }
+}
+
+/* CPF travado: cinza do Figma (o Cadastro força branco para .cadastro-form; aqui volta o cinza) */
+@layer base {
+  .meus-dados-page .cadastro-form .form-input:disabled {
+    background-color: #e0e0e0 !important;
+    color: #333;
+    cursor: not-allowed;
+  }
+}
+
+/* Botões: 32 abaixo do formulário (16 do gap + 16), 16 entre eles */
+.meus-dados-botoes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-top: 16px;
+}
+/* ---- Estados ----
+   O Figma não desenha botão desabilitado nem estados de campo (só o Checkbox tem estados: hover/focus com camada
+   de 40 px, disabled). Segue o padrão do Cadastro: botão indisponível com opacidade 0,5, sem o "pulo" do hover. */
+.meus-dados-botoes > button[type="submit"] {
+  width: 100%;
+  max-width: 356px;
+}
+.meus-dados-botoes > button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  translate: none;
+  filter: none;
+}
+/* "Excluir dados": área de clique do tamanho do texto (Figma 159 px), não a largura toda */
+.meus-dados-botoes > button[type="button"] {
+  width: auto;
+}
+.meus-dados-botoes > button:focus-visible {
+  outline: 2px solid #ffde40;
+  outline-offset: 4px;
+}
+
+/* Campo em foco: borda dourada (o site tira o contorno com focus:outline-0) */
+.meus-dados-page .cadastro-form .form-input:focus-visible {
+  border-color: #efae08;
+  box-shadow: 0 0 0 2px rgba(255, 222, 64, 0.6);
+}
+
+/* Checkbox: camada de 40 px no hover/foco, como o componente Checkboxes do Figma (State=Hovered/Focused) */
+.meus-dados-page .cadastro-aceite-linha input[type="checkbox"] {
+  transition: box-shadow 0.15s;
+}
+.meus-dados-page .cadastro-aceite-linha input[type="checkbox"]:hover {
+  box-shadow: 0 0 0 11px rgba(255, 255, 255, 0.08);
+}
+.meus-dados-page .cadastro-aceite-linha input[type="checkbox"]:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 11px rgba(255, 255, 255, 0.12);
+}
+.meus-dados-page .cadastro-aceite-texto {
+  cursor: pointer;
+}
+
+.meus-dados-erro {
+  color: #fff;
+  text-align: center;
+}
+.meus-dados-erro button {
+  color: #ffeb8b;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ---- Pop-up de exclusão (usa o mesmo .cadastro-modal-titulo do pop-up de sucesso) ---- */
+.meus-dados-excluir {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  color: #fff;
+  font-size: 16px;
+  line-height: 1.3;
+  text-align: center;
+}
+.meus-dados-excluir p {
+  margin: 0;
+}
+.meus-dados-excluir strong {
+  color: #ffde40;
+  font-size: 18px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.meus-dados-excluir-icone {
+  width: 48px;
+  height: 48px;
+  color: #ff6467;
+}
+.meus-dados-excluir-botoes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+.meus-dados-excluir-link .button-span {
+  font-family: var(--font-paragraph, inherit);
+  font-size: 12px;
+  font-weight: 400;
+  text-transform: none;
+}
+
+/* O layout (-space-y-20 do <main> em App.jsx) faz o conteúdo entrar 80 px sobre o Footer: folga no topo dele
+   só nesta página, para "Ficou com dúvidas?" não ficar coberto. Footer em si não é alterado. */
+.footer:has(~ main .meus-dados-page) {
+  padding-top: 9rem;
+}

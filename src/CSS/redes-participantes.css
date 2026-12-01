@@ -1,0 +1,241 @@
+/* Redes Participantes — medidas do Figma (mc-27, frames 30123:6327/6428 desktop e 30123:6746/6817 mobile).
+   Desktop 1366: conteúdo 1238 de largura, título → bloco 64, blocos internos 48.
+   Fontes AmsiPro/Museo Sans do Figma não existem no site → mapeadas para Montserrat (font-title / font-paragraph). */
+
+/* Caixa dourada do layout (busca, card, unidade): bg-cont-bg-sec + backdrop-blur-lg + shadow-cont-sec + before:bg-stroke-before */
+@layer components {
+  /* pt-8 só no mobile: o título fica em y=144 como no Figma (.section-internas dá 112 no mobile e 144 no desktop) */
+  .redes {
+    @apply w-full max-w-[1238px] mx-auto gap-12 md:gap-16 pt-8 md:pt-0;
+  }
+
+  /* Escopo desta página (sem mexer no CSS global das internas): rodapé +80 px no topo e fundo fixo na janela.
+     Mesmos motivos de produtos-participantes.css (.wrapper-internas entra 80 px sobre o rodapé; "cover" na página
+     alta pixelava a imagem de fundo). */
+  .footer:has(~ main #redes-participantes) {
+    @apply pt-32 md:pt-36;
+  }
+
+  .wrapper-internas:has(#redes-participantes) {
+    background-attachment: scroll, fixed;
+    background-size: 100% 800px, cover;
+    background-position: top, center;
+    background-repeat: no-repeat;
+  }
+
+  .redes-title {
+    @apply w-[294px] max-w-full;
+  }
+
+  .redes-conteudo {
+    @apply flex w-full flex-col items-center gap-12;
+  }
+
+  .redes-intro {
+    @apply max-w-[800px] text-center text-base text-white font-paragraph leading-[22px];
+  }
+
+  .redes-intro-destaque {
+    @apply font-title text-lg text-acc-500;
+  }
+
+  .redes-lista {
+    @apply flex w-full flex-col gap-12;
+  }
+
+  /* Busca */
+  .redes-busca {
+    @apply relative bg-cont-bg-sec backdrop-blur-lg shadow-cont-sec before:bg-stroke-before flex w-full flex-col gap-2 rounded-xl px-4 py-6 before:rounded-xl;
+  }
+
+  .redes-busca-label {
+    @apply font-title text-lg leading-none text-acc-500;
+  }
+
+  .redes-busca-campo {
+    @apply flex h-12 w-full items-center gap-2 rounded border border-[#d1d5dc] bg-white px-4;
+  }
+
+  .redes-busca-campo input {
+    @apply h-full w-full border-0 bg-transparent p-0 text-sm text-pri-700 outline-none placeholder:text-[#999] focus:ring-0;
+  }
+
+  .redes-busca-icone {
+    @apply h-auto w-3 shrink-0 text-acc-500;
+  }
+
+  /* Grade de redes: desktop cartões 176x256 com gap 24 centralizados; mobile 2 colunas */
+  .redes-grade {
+    @apply grid grid-cols-2 gap-6 md:flex md:flex-wrap md:justify-center;
+  }
+
+  .rede-card {
+    @apply relative bg-cont-bg-sec shadow-cont-sec before:bg-stroke-before flex h-64 w-full cursor-pointer flex-col items-center justify-center gap-4 rounded-2xl p-4 transition-transform duration-200 before:rounded-2xl hover:-translate-y-1 focus-visible:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-acc-500 md:w-44;
+  }
+
+  /* Brilho no hover/foco: faixa dourada diagonal atravessa o card uma vez (::before já é a borda dourada) */
+  .rede-card {
+    @apply overflow-hidden;
+  }
+
+  .rede-card::after {
+    content: "";
+    @apply pointer-events-none absolute inset-0 rounded-[inherit] -translate-x-[120%] transition-transform duration-700 ease-out motion-reduce:hidden;
+    background: linear-gradient(115deg, transparent 30%, rgb(255 248 197 / 0.35) 50%, transparent 70%);
+  }
+
+  .rede-card:hover::after,
+  .rede-card:focus-visible::after {
+    @apply translate-x-[120%];
+  }
+
+  .rede-card:hover .rede-card-img,
+  .rede-card:focus-visible .rede-card-img {
+    @apply scale-[1.03];
+  }
+
+  .rede-card-nome {
+    @apply line-clamp-2 min-h-[27px] w-full text-center font-title text-base leading-none text-white;
+  }
+
+  .rede-card-img {
+    @apply aspect-square w-full rounded-2xl rounded-br-4xl bg-white object-cover transition-transform duration-300 motion-reduce:transition-none;
+  }
+
+  .rede-card-acao {
+    @apply font-title text-lg leading-[13px] text-acc-300;
+  }
+
+  /* Entrada do card por CSS (sem motion por card) */
+  .rede-item {
+    animation: rede-entra 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes rede-entra {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rede-item {
+      animation: none;
+    }
+  }
+
+  /* Desktop: "Ver mais" e "Produtos participantes" lado a lado, mesmo tamanho (o wrapper do link é w-full: encolhe ao botão) */
+  .redes-rodape > * {
+    @apply md:w-auto md:shrink-0;
+  }
+
+  .redes-vazio {
+    @apply py-3 text-center font-title text-white;
+  }
+
+  .redes-rodape {
+    @apply flex w-full flex-col items-center gap-8 md:flex-row md:flex-wrap md:justify-center md:gap-6;
+  }
+
+  /* Aviso do rodapé: SÓ no mobile (Figma 30123:6815). Runs: ExtraBold 18 #ffde40 | Regular 16 branco | link ExtraBold 18 #ffeb8b
+     sublinhado; o print do Figma mostra os trechos em negrito em caixa alta. 78 px em 3 linhas = 26 px por linha. */
+  .redes-aviso {
+    @apply w-full text-center font-paragraph text-base text-white md:hidden;
+    line-height: 26px !important;
+  }
+
+  .redes-aviso-destaque {
+    @apply font-title text-lg uppercase text-acc-500;
+  }
+
+  .redes-aviso-link {
+    @apply font-title text-lg uppercase text-neon underline underline-offset-4 hover:text-acc-500;
+  }
+
+  .redes-botao-produtos {
+    /* Figma: 356x72, texto em 2 linhas (262x36) */
+    /* No mobile o Figma estoura (356 em 343): ocupa a largura toda (343) */
+    /* min-h 72 e md:w-[356px]: "Ver mais" (1 linha) tem o mesmo tamanho do botão de 2 linhas */
+    @apply min-h-[72px] w-full px-4 py-[18px] text-lg leading-none whitespace-pre-line md:w-[356px] md:px-8;
+  }
+
+  /* Detalhe da rede */
+  .rede-detalhe {
+    @apply flex w-full flex-col gap-4;
+  }
+
+  .rede-voltar {
+    @apply flex w-fit cursor-pointer items-center gap-2 font-title text-lg leading-[13px] text-white hover:text-acc-300;
+  }
+
+  .rede-detalhe-colunas {
+    @apply flex w-full flex-col gap-12 md:flex-row md:items-stretch;
+  }
+
+  .rede-detalhe-rede {
+    @apply flex flex-col items-center justify-center gap-16 md:w-[500px] md:shrink-0;
+  }
+
+  .rede-detalhe-nome {
+    @apply text-center font-title text-4xl leading-none text-acc-500;
+  }
+
+  .rede-detalhe-img {
+    /* <img> não tem ::before: borda dourada sólida no lugar do gradiente */
+    @apply size-[202px] rounded-2xl border-[3px] border-acc-500 bg-white object-cover shadow-cont-sec;
+  }
+
+  .rede-detalhe-unidades {
+    @apply flex min-w-0 flex-1 flex-col items-center gap-12;
+  }
+
+  .rede-detalhe-titulo {
+    @apply font-title text-4xl leading-none text-acc-500;
+  }
+
+  .rede-detalhe-filtro {
+    @apply -mt-8 text-center text-sm text-white;
+  }
+
+  .rede-detalhe-filtro button {
+    @apply cursor-pointer font-title text-acc-300 underline;
+  }
+
+  .rede-unidades {
+    @apply flex w-full flex-col gap-8;
+  }
+
+  .rede-unidade {
+    @apply relative bg-cont-bg-sec backdrop-blur-lg shadow-cont-sec before:bg-stroke-before flex flex-col gap-8 rounded-2xl px-8 py-4 before:rounded-2xl;
+  }
+
+  .rede-unidade-cabecalho {
+    @apply flex w-full cursor-pointer items-center gap-4 text-left font-title text-xl leading-none text-white;
+  }
+
+  .rede-unidade-cabecalho span {
+    @apply flex-1;
+  }
+
+  .rede-unidade-seta {
+    @apply h-auto w-4 shrink-0 transition-transform duration-200;
+  }
+
+  /* Invólucro animado do acordeão (altura 0 → auto); o gap de 32px do Figma vira margem do conteúdo,
+     senão o espaço ficaria fixo mesmo com a unidade fechando */
+  .rede-unidade-corpo-anim {
+    @apply -mt-8 overflow-hidden;
+  }
+
+  .rede-unidade-corpo {
+    @apply pt-8;
+  }
+
+  .rede-unidade-corpo {
+    @apply flex flex-col gap-4 text-base leading-5 text-white;
+  }
+
+  .rede-unidade-corpo a {
+    @apply w-fit font-title text-lg leading-[13px] text-acc-300 hover:text-acc-100;
+  }
+}

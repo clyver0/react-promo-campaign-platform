@@ -45,7 +45,7 @@ export const Input = ({
           />
         )}
         <input
-          className={`block form-input peer  ${
+          className={`block form-input peer${
             state.valid != null ? !state.valid && "!border-error" : ""
           } ${disabled ? "bg-gray-300!" : ""}`}
           id={name}
@@ -60,7 +60,7 @@ export const Input = ({
         {type === "password" && (
           <button
             type="button"
-            className="absolute top-[30%] flex justify-center items-center right-2 w-6 h-6"
+            className="absolute top-[55%]! items-center right-4 w-fit!"
             onClick={() => setShowPassword((prev) => !prev)}
           >
             {showPassword ? (

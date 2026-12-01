@@ -9,6 +9,9 @@ export const activeLinks = [
   "/minhas-compras/",
   "/meus-premios/",
   "/login/",
+  "/cadastrar/",
+  "/precadastro/",
+  "/recuperar-senha/",
 ];
 
 export function AppProvider({ children }) {

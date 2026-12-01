@@ -1,0 +1,280 @@
+/*
+  Meus Prêmios (/meus-premios/) — escopado em .meus-premios-page; CSS global intacto.
+  Medidas do Figma (desktop 1366 / mobile 375):
+  - título 296 px; título → conteúdo: 64 / 48
+  - "Você tem XX prêmios!" 30 (XX 48 / 36) · "Parece que você ainda não tem prêmios" 20 · → caixas: 48 (mobile sem prêmios: 32)
+  - caixas (container primário): 800 (mobile 100%), padding 32, gap 32, raio 12; título da caixa 24, 281 de largura
+  - card do prêmio 152×134, raio 16, fundo #ec008c 25 %, sombra dourada 0 8 0; 4 por vez (mobile 1), 16 entre eles
+  - setas 48 #ffeb8b, 16 do card · entre blocos 48 (mobile: "já ganhou" → resgate 32)
+  - botões 356 (mobile 100%), 16 entre eles
+*/
+
+.meus-premios-page {
+  gap: 48px;
+  padding-top: 32px;
+}
+/* desktop: a página é sempre logada e o layout já dá md:pt-48 à .section-internas (título a 192 px, como no Figma) */
+@media (min-width: 768px) {
+  .meus-premios-page {
+    gap: 64px;
+    padding-top: 0;
+  }
+}
+.meus-premios-page .title {
+  width: 296px;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 296 / 146.4; /* caixa do Figma (a imagem tem margem um pouco maior embaixo) */
+  object-fit: contain;
+}
+
+.meus-premios-conteudo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+  width: 100%;
+  max-width: 800px;
+}
+@media (max-width: 767px) {
+  .meus-premios-sem {
+    gap: 32px;
+  }
+}
+
+.meus-premios-contagem {
+  width: 100%;
+  margin: 0;
+  color: #fff;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+}
+.meus-premios-contagem span {
+  color: #ffde40;
+  font-size: 36px;
+}
+@media (min-width: 768px) {
+  .meus-premios-contagem {
+    line-height: 48px;
+  }
+  .meus-premios-contagem span {
+    font-size: 48px;
+    line-height: 0; /* uma linha de 48 px (Figma), sem o XX maior empurrar a linha */
+  }
+}
+.meus-premios-vazio {
+  width: 100%;
+  margin: 0;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.meus-premios-blocos,
+.meus-premios-ganhos {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .meus-premios-ganhos {
+    gap: 32px;
+  }
+}
+
+.meus-premios-caixa-wrap {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+.meus-premios-page .meus-premios-caixa {
+  align-items: center;
+  gap: 32px;
+  width: 100%;
+  max-width: 800px;
+  padding: 32px;
+  border-radius: 12px;
+}
+.meus-premios-caixa-titulo {
+  max-width: 281px;
+  margin: 0;
+  color: #ffde40;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* ---- Carrossel ---- */
+.premios-carrossel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  align-items: flex-start;
+  max-width: calc(100% + 48px); /* setas podem invadir o padding da caixa (Figma: 784 numa caixa de 736 úteis) */
+  /* -16: o .swiper global tem padding-bottom 1rem (onde aparece a sombra dourada 0 8 0 do card); não conta na
+     altura (Figma: linha de 134) */
+  margin: 0 -24px -16px;
+}
+.meus-premios-page .premios-swiper {
+  flex-shrink: 1;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+}
+.premios-slide {
+  width: 152px;
+}
+.premios-seta {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-top: 43px; /* centro do card de 134 */
+  color: #ffeb8b;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.2s, filter 0.2s;
+}
+.premios-seta svg {
+  width: 100%;
+  height: 100%;
+}
+.premios-seta:hover {
+  transform: scale(1.08);
+  filter: brightness(1.1);
+}
+.premios-seta-anterior svg {
+  transform: rotate(180deg);
+}
+.premios-seta:focus-visible {
+  outline: 2px solid #ffde40;
+  outline-offset: 2px;
+}
+
+.premio-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 152px;
+  height: 134px;
+  padding: 8px;
+  border-radius: 16px;
+  background-color: rgba(236, 0, 140, 0.25);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 8px 0 #ffde40;
+  font-weight: 800;
+  text-align: center;
+  text-transform: uppercase;
+}
+.premio-card-topo {
+  color: #fff;
+  font-size: 14px;
+  letter-spacing: 2px;
+  line-height: 32px;
+}
+.premio-card-valor {
+  font-size: 40px;
+  line-height: 40px;
+  background: linear-gradient(180deg, #fffad1 0%, #fff38b 14%, #ffe34e 36%, #fff58a 49%, #f7ce27 56%, #efb913 80%, #d48c05 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.premio-card-valor-pequeno {
+  font-size: 20px;
+  line-height: 24px;
+  overflow-wrap: anywhere;
+}
+
+/* ---- Resgate e chamada final ---- */
+.meus-premios-resgate,
+.meus-premios-chamada {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 768px;
+  text-align: center;
+}
+.meus-premios-resgate p {
+  width: 100%;
+  margin: 0;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 20px;
+}
+.meus-premios-chamada p {
+  margin: 0;
+  color: #fff;
+  font-size: 16px;
+  line-height: 19px;
+}
+.meus-premios-chamada strong {
+  color: #ffde40;
+  font-size: 18px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.meus-premios-botoes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+@media (min-width: 768px) {
+  .meus-premios-botoes {
+    flex-direction: row;
+    justify-content: center;
+  }
+}
+.meus-premios-page .button-link-wrapper {
+  display: flex;
+  width: 100%;
+  max-width: 356px;
+}
+@media (max-width: 767px) {
+  .meus-premios-page .button-link-wrapper {
+    max-width: 100%;
+  }
+}
+.meus-premios-page .meus-premios-botao {
+  width: 100%;
+  min-height: 54px; /* Button do Figma: 18 + 18 de padding */
+}
+.meus-premios-page .meus-premios-botao:focus-visible {
+  outline: 2px solid #ffde40;
+  outline-offset: 4px;
+}
+
+.meus-premios-erro {
+  color: #fff;
+  text-align: center;
+}
+.meus-premios-erro button {
+  color: #ffeb8b;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* O layout (-space-y-20 do <main> em App.jsx) faz o conteúdo entrar 80 px sobre o Footer: folga no topo dele
+   só nesta página, para "Ficou com dúvidas?" não ficar coberto. Footer em si não é alterado. */
+.footer:has(~ main .meus-premios-page) {
+  padding-top: 9rem;
+}

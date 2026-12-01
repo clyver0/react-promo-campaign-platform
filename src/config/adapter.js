@@ -3,6 +3,7 @@ export const adapterConfig = {
   documentoEntrar: 'numero_documento',
   nascimento: 'dt_nascimento',
   genero: 'sexo',
+  whatsapp: 'telefone',
   cep: 'cependereco',
   numero: 'numero_endereco',
   confirmarEmail: 'confirma_email',

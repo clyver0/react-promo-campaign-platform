@@ -21,7 +21,7 @@ export const ComoParticipar = () => {
       hashLink: false,
     },
     {
-      link: "/produtos-participantes/?aceleradores=true",
+      link: "/produtos-participantes/?impulsionador=true",
       hashLink: false,
     },
     { link: token ? "/cadastrar-compra/" : "/login/", hashLink: false },

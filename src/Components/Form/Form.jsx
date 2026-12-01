@@ -1,6 +1,4 @@
 import React, { useState } from "react"
-import { createRoot } from "react-dom/client"
-import { FaSpinner } from "react-icons/fa"
 
 import * as masks from "../../functions/form/masks"
 
@@ -14,7 +12,18 @@ import { Select } from "./Select"
 import { Textarea } from "./Textarea"
 import Container from "../Container"
 
-export const Form = ({ data, containerClass, containerSecondary=false, handleSubmit, label, button = [{}], secondary=false }) => {
+export const Form = ({
+  data,
+  containerClass,
+  containerSecondary = false,
+  handleSubmit,
+  label,
+  button = [{}],
+  secondary = false,
+  forceLoading = false,
+}) => {
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const isLoading = isSubmitting || forceLoading
   const [formData, setFormData] = useState(
     data.reduce((acumulador, objeto) => {
       acumulador[objeto.name] = ""
@@ -63,66 +72,44 @@ export const Form = ({ data, containerClass, containerSecondary=false, handleSub
 
   async function submitEvent(e) {
     e.preventDefault()
-    const button = e.target.lastElementChild.getElementsByTagName("button")[0]
-    const buttonText = button.innerHTML
-    const spinnerContainer = document.createElement("span")
-    spinnerContainer.className = "flex items-center justify-center"
+    if (isLoading) return
 
-    button.disabled = true
-    button.replaceChildren(spinnerContainer)
+    setIsSubmitting(true)
+    try {
+      let validForm = true
+      const form = new FormData(e.target)
+      let data = formData
 
-    if (!button._spinnerRoot) {
-      button._spinnerRoot = createRoot(spinnerContainer)
-    }
-
-    button._spinnerRoot.render(
-      <FaSpinner className="motion-safe:animate-spin h-4 w-4 text-sec-main" aria-label="Carregando..." />,
-    )
-
-    let validForm = true
-    const form = new FormData(e.target)
-    let data = formData
-
-    for (const i of form.entries()) {
-      data = {
-        ...data,
-        [i[0]]: i[1] === "on" ? true : i[1],
-      }
-    }
-
-    for (const campo in data) {
-      const validacao = await validate(campo, data[campo])
-
-      if (validacao !== true) {
-        document.getElementById(campo).focus()
-        document.getElementById(campo).blur()
-        if (document.getElementById(campo).type == "checkbox") {
-          document.getElementById(campo).click()
-          document.getElementById(campo).click()
+      for (const i of form.entries()) {
+        data = {
+          ...data,
+          [i[0]]: i[1] === "on" ? true : i[1],
         }
-        validForm = false
       }
-    }
 
-    if (validForm !== true) {
-      if (button._spinnerRoot) {
-        button._spinnerRoot.unmount()
-        delete button._spinnerRoot
+      for (const campo in data) {
+        const validacao = await validate(campo, data[campo])
+
+        if (validacao !== true) {
+          document.getElementById(campo).focus()
+          document.getElementById(campo).blur()
+          if (document.getElementById(campo).type == "checkbox") {
+            document.getElementById(campo).click()
+            document.getElementById(campo).click()
+          }
+          validForm = false
+        }
       }
-      button.innerHTML = buttonText
-      button.disabled = false
-      return
-    }
 
-    data = await adapter(data)
-    await handleSubmit(data)
+      if (validForm !== true) {
+        return
+      }
 
-    if (button._spinnerRoot) {
-      button._spinnerRoot.unmount()
-      delete button._spinnerRoot
+      data = await adapter(data)
+      await handleSubmit(data)
+    } finally {
+      setIsSubmitting(false)
     }
-    button.innerHTML = buttonText
-    button.disabled = false
   }
 
   return (
@@ -194,6 +181,7 @@ export const Form = ({ data, containerClass, containerSecondary=false, handleSub
                 label={input.label}
                 type={input.type}
                 name={input.name}
+                placeholder={input.placeholder}
                 disabled={input.disabled ? true : false}
                 value={formData[input.name]}
                 onInput={handleChange}
@@ -204,6 +192,9 @@ export const Form = ({ data, containerClass, containerSecondary=false, handleSub
         })}
         <div className='flex justify-center items-center w-full col-span-12 gap-4 flex-col '>
           {button.map((btn, index) => {
+            const btnType = btn.type || (btn.link ? "button" : "submit")
+            const btnLoading = btn.loading || (btnType === "submit" && isLoading)
+
             return (
               <Button
                 key={index}
@@ -217,10 +208,13 @@ export const Form = ({ data, containerClass, containerSecondary=false, handleSub
                 target={btn.target}
                 order={btn.order}
                 disabled={btn.disabled}
+                loading={btnLoading}
                 fill={btn.fill}
                 fullWidth={btn.fullWidth}
-                type={btn.type || (btn.link ? "button" : "submit")}
-              > {btn.title}</Button>
+                type={btnType}
+              >
+                {btn.title}
+              </Button>
             )
           })}
         </div>

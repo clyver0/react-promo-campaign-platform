@@ -1,23 +1,16 @@
 // utils/filterProducts.js
-export const filterProducts = ({ data, word, marca, chancesDobro, }) => {
+// Recebe os produtos já adaptados (src/services/produtos.js): `busca` é a chave sem acento/caixa e `acelerador` é boolean.
+import { semAcento, chaveMarca } from "../../services/produtos";
+
+export const filterProducts = ({ data, word, marca, chancesDobro }) => {
+  const search = semAcento(word);
+  const marcaChave = chaveMarca(marca);
+
   return data.filter((item) => {
-    const search = word?.toLowerCase();
+    const matchesWord = !search || item.busca.includes(search);
+    const matchesMarca = !marcaChave || chaveMarca(item.marca) === marcaChave;
+    const matchesChancesDobro = !chancesDobro || item.acelerador;
 
-    const matchesWord =
-      !search ||
-      item.produto?.toLowerCase().includes(search) ||
-      item.ean?.toLowerCase().includes(search) ||
-      item.marca?.toLowerCase().includes(search);
-
-    const matchesMarca =
-      !marca || item.marca?.toLowerCase() === marca?.toLowerCase();
-
-    const matchesChancesDobro =
-      !chancesDobro ||
-      String(item.produto_participante || "")
-        .trim()
-        .toUpperCase() === "I";
-
-    return matchesWord && matchesMarca && matchesChancesDobro;;
+    return matchesWord && matchesMarca && matchesChancesDobro;
   });
 };

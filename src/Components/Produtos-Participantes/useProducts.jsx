@@ -1,24 +1,28 @@
 // hooks/useProducts.js
 import { useQuery } from "@tanstack/react-query";
-import api from "../../services/api";
+import { buscarProdutos } from "../../services/produtos";
+// Referência estável enquanto carrega (um [] novo a cada render invalidaria os useMemo de quem usa o hook)
+const SEM_DADOS = [];
+
 export const useProducts = () => {
   const {
-    data: data = [],
+    data: resposta,
     isLoading,
     isError,
-    error,
+    refetch,
   } = useQuery({
     queryKey: ["products"],
-    queryFn: async () => {
-      return await api.get("/products");
-    },
+    // A lista de produtos quase não muda: 30 min em cache, sem refetch ao voltar para a aba (o padrão do app é 1 min)
+    staleTime: 1000 * 60 * 30,
+    refetchOnWindowFocus: false,
+    retry: 1,
+    queryFn: buscarProdutos, // src/services/produtos.js: GET /products + adaptador (único ponto que conhece o formato da API)
   });
 
-  {console.log(data)}
   return {
-    data,
+    data: resposta?.produtos ?? SEM_DADOS,
     loading: isLoading,
-    isError,
-    error,
+    erro: isError,
+    recarregar: refetch,
   };
 };

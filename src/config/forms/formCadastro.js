@@ -1,291 +1,83 @@
-export const form = [
-  {
-    name: 'documento',
-    type: 'text',
-    label: 'CPF',
-    disabled: true,
-    columns: {
-      xs: 12,
-      md: 6,
-    },
-  },
-  {
-    name: 'nome',
-    type: 'text',
-    label: 'Nome Completo',
-    columns: {
-      xs: 12,
-      md: 6,
-    },
-  },
-  // {
-  //   name: 'nascimento',
-  //   type: 'text',
-  //   label: 'Data de Nascimento',
-  //   columns: {
-  //     xs: 12,
-  //     md: 6,
-  //   },
-  // },
-  // {
-  //   name: 'genero',
-  //   type: 'select',
-  //   label: 'Gênero',
-  //   defaultOption: 'Selecione seu Gênero',
-  //   options: [
-  //     {
-  //       text: 'Masculino',
-  //       value: 'M',
-  //     },
-  //     {
-  //       text: 'Feminino',
-  //       value: 'F',
-  //     },
-  //     {
-  //       text: 'Outros',
-  //       value: 'O',
-  //     },
-  //   ],
-  //   columns: {
-  //     xs: 12,
-  //     md: 6,
-  //   },
-  // },
-  // {
-  //   name: 'cep',
-  //   type: 'text',
-  //   label: 'CEP',
-  //   columns: {
-  //     xs: 12,
-  //     md: 4,
-  //   },
-  // },
+// Cadastro (Figma 2026): opções dos selects e valores iniciais do formulário.
+// Os campos e o layout moram em Components/Cadastro/CadastroForm.jsx.
 
-  // {
-  //   name: 'endereco',
-  //   type: 'text',
-  //   label: 'Endereço',
-  //   columns: {
-  //     xs: 12,
-  //     md: 8,
-  //   },
-  // },
-  // {
-  //   name: 'bairro',
-  //   type: 'text',
-  //   label: 'Bairro',
-  //   columns: {
-  //     xs: 12,
-  //     md: 6,
-  //   },
-  // },
-  // {
-  //   name: 'numero',
-  //   type: 'text',
-  //   label: 'Número',
-  //   columns: {
-  //     xs: 6,
-  //     md: 3,
-  //   },
-  // },
-  // {
-  //   name: 'complemento',
-  //   type: 'text',
-  //   label: 'Complemento',
-  //   columns: {
-  //     xs: 6,
-  //     md: 3,
-  //   },
-  // },
-  // {
-  //   name: 'uf',
-  //   type: 'select',
-  //   label: 'Estado',
-  //   defaultOption: 'Selecione seu Estado',
-  //   options: [
-  //     {
-  //       text: 'AC',
-  //       value: 'AC',
-  //     },
-  //     {
-  //       text: 'AL',
-  //       value: 'AL',
-  //     },
-  //     {
-  //       text: 'AP',
-  //       value: 'AP',
-  //     },
-  //     {
-  //       text: 'AM',
-  //       value: 'AM',
-  //     },
-  //     {
-  //       text: 'BA',
-  //       value: 'BA',
-  //     },
-  //     {
-  //       text: 'CE',
-  //       value: 'CE',
-  //     },
-  //     {
-  //       text: 'DF',
-  //       value: 'DF',
-  //     },
-  //     {
-  //       text: 'ES',
-  //       value: 'ES',
-  //     },
-  //     {
-  //       text: 'GO',
-  //       value: 'GO',
-  //     },
-  //     {
-  //       text: 'MA',
-  //       value: 'MA',
-  //     },
-  //     {
-  //       text: 'MT',
-  //       value: 'MT',
-  //     },
-  //     {
-  //       text: 'MS',
-  //       value: 'MS',
-  //     },
-  //     {
-  //       text: 'MG',
-  //       value: 'MG',
-  //     },
-  //     {
-  //       text: 'PA',
-  //       value: 'PA',
-  //     },
-  //     {
-  //       text: 'PB',
-  //       value: 'PB',
-  //     },
-  //     {
-  //       text: 'PR',
-  //       value: 'PR',
-  //     },
-  //     {
-  //       text: 'PE',
-  //       value: 'PE',
-  //     },
-  //     {
-  //       text: 'PI',
-  //       value: 'PI',
-  //     },
-  //     {
-  //       text: 'RJ',
-  //       value: 'RJ',
-  //     },
-  //     {
-  //       text: 'RN',
-  //       value: 'RN',
-  //     },
-  //     {
-  //       text: 'RS',
-  //       value: 'RS',
-  //     },
-  //     {
-  //       text: 'RO',
-  //       value: 'RO',
-  //     },
-  //     {
-  //       text: 'RR',
-  //       value: 'RR',
-  //     },
-  //     {
-  //       text: 'SC',
-  //       value: 'SC',
-  //     },
-  //     {
-  //       text: 'SP',
-  //       value: 'SP',
-  //     },
-  //     {
-  //       text: 'SE',
-  //       value: 'SE',
-  //     },
-  //     {
-  //       text: 'TO',
-  //       value: 'TO',
-  //     },
-  //   ],
-  //   columns: {
-  //     xs: 6,
-  //     md: 3,
-  //   },
-  // },
-  // {
-  //   name: 'cidade',
-  //   type: 'text',
-  //   label: 'Cidade',
-  //   columns: {
-  //     xs: 6,
-  //     md: 9,
-  //   },
-  // },
-  // {
-  //   name: 'telefone',
-  //   type: 'text',
-  //   label: 'Telefone',
-  //   columns: {
-  //     xs: 12,
-  //     md: 12,
-  //   },
-  // },
-  {
-    name: 'email',
-    type: 'text',
-    label: 'E-mail',
-    columns: {
-      xs: 12,
-      md: 6,
-    },
-  },
-  {
-    name: 'confirmarEmail',
-    type: 'text',
-    label: 'Confirmar Email',
-    columns: {
-      xs: 12,
-      md: 6,
-    },
-  },
+export const generos = [
+  { text: "Masculino", value: "M" },
+  { text: "Feminino", value: "F" },
+  { text: "Outros", value: "O" },
+];
 
-  {
-    name: 'senha',
-    type: 'password',
-    label: 'Senha',
-    columns: {
-      xs: 12,
-      md: 6,
-    },
-  },
-  {
-    name: 'confirmarSenha',
-    type: 'password',
-    label: 'Confirmar Senha',
-    columns: {
-      xs: 12,
-      md: 6,
-    },
-  },
-  {
-    name: 'regulamento',
-    type: 'checkbox',
-    label: 'Li e aceito e concordo com os termos do ',
-  },
-  {
-    name: 'politica',
-    type: 'checkbox',
-    label: 'Li e aceito e concordo com os ',
-  },
-  {
-    name: 'mailing',
-    type: 'checkbox',
-    label:
-      'Aceito receber mensagens e promoções do Barbosa e empresas aderentes por e-mail, SMS e WhatsApp.',
-  },
+export const dias = Array.from({ length: 31 }, (_, i) => {
+  const d = String(i + 1).padStart(2, "0");
+  return { text: d, value: d };
+});
+
+export const meses = [
+  "Janeiro",
+  "Fevereiro",
+  "Março",
+  "Abril",
+  "Maio",
+  "Junho",
+  "Julho",
+  "Agosto",
+  "Setembro",
+  "Outubro",
+  "Novembro",
+  "Dezembro",
+].map((text, i) => ({ text, value: String(i + 1).padStart(2, "0") }));
+
+// do ano atual até 100 anos atrás (menores de 18 recebem a mensagem da validação)
+export const anos = Array.from({ length: 101 }, (_, i) => {
+  const a = String(new Date().getFullYear() - i);
+  return { text: a, value: a };
+});
+
+export const ufs = [
+  "AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG", "PA",
+  "PB", "PR", "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO",
+].map((uf) => ({ text: uf, value: uf }));
+
+export const valoresIniciais = {
+  documento: "",
+  nome: "",
+  diaNascimento: "",
+  mesNascimento: "",
+  anoNascimento: "",
+  genero: "",
+  cep: "",
+  endereco: "",
+  bairro: "",
+  numero: "",
+  complemento: "",
+  uf: "",
+  cidade: "",
+  whatsapp: "",
+  email: "",
+  confirmarEmail: "",
+  senha: "",
+  confirmarSenha: "",
+  regulamento: false,
+  politica: false,
+  mailing: false,
+};
+
+// Ordem de validação no envio (a primeira com erro recebe o foco)
+export const ordemValidacao = [
+  "nome",
+  "nascimento",
+  "genero",
+  "cep",
+  "endereco",
+  "bairro",
+  "numero",
+  "uf",
+  "cidade",
+  "whatsapp",
+  "email",
+  "confirmarEmail",
+  "senha",
+  "confirmarSenha",
+  "regulamento",
+  "politica",
 ];
