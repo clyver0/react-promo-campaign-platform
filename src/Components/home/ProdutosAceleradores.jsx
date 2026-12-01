@@ -29,13 +29,13 @@ export const ProdutosAceleradores = () => {
 
         <h3 className="text-imp ">
           Na compra dos{" "}
-          <span className="text-highlight-imp">produto impulsionador</span>,{" "}
+          <span className="text-highlight-imp">produto acelerador</span>,{" "}
           <br /> você ganha{" "}
           <span className="text-highlight-imp">o dobro de chances!</span>{" "}
         </h3>
 
         <MarcasSwiper
-          params={{ impulsionador: true }}
+          params={{ acelerador: true }}
           slideWrapperClassName="marcas-swiper-slide-wrapper swiper-swiper-div-marcas"
           itemClassName=""
           imageClassName="marcas-swiper-img img-imp floating"
@@ -55,11 +55,11 @@ export const ProdutosAceleradores = () => {
           </Button>
 
           <Button
-            link="/produtos-participantes/?impulsionador=true"
+            link="/produtos-participantes/?acelerador=true"
             color="secondary"
             icon={true}
           >
-            Ver produtos de chances em dobro
+            Ver produtos aceleradores
           </Button>
         </div>
       </div>

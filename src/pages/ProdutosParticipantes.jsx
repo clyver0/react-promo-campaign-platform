@@ -131,13 +131,13 @@ export const ProdutosParticipantes = () => {
             </div>
 
             <div className="pp-dobro">
-              <span className="pp-campo-label">Chances em dobro</span>
+              <span className="pp-campo-label">Produtos Aceleradores</span>
               <label className="pp-dobro-check">
                 <input
                   type="checkbox"
                   checked={chancesDobro}
                   onChange={(e) => mudar(setChancesDobro)(e.target.checked)}
-                  aria-label="Mostrar apenas produtos com chances em dobro"
+                  aria-label="Mostrar apenas produtos com aceleradores"
                 />
                 <span className="pp-dobro-caixa" aria-hidden="true">
                   <FaCheck />
