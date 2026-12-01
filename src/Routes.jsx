@@ -1,7 +1,7 @@
 import { Duvidas } from "./Components/home/Duvidas.jsx";
 import { AlterarSenha } from "./pages/AlterarSenha.jsx";
 import { Cadastrar } from "./pages/Cadastrar.jsx";
-import { CadastrarCupons } from "./pages/CadastrarCupons.jsx";
+import { CadastrarCompra } from "./pages/CadastrarCompra.jsx";
 import { ExcluirDados } from "./pages/ExcluirDados.jsx";
 import { Gameficacao } from "./pages/Gameficacao.jsx";
 import { Homepage } from "./pages/home/Homepage";
@@ -39,12 +39,12 @@ export const routeLinks = [
     element: <PreCadastro />,
   },
 
-  // {
-  //   name: "Cadastrar Cupons",
-  //   path: "/cadastrar-cupons/",
-  //   element: <CadastrarCupons />,
-  //   menu: "logged",
-  // },
+  {
+    name: "Cadastrar Compra",
+    path: "/cadastrar-compra/",
+    element: <CadastrarCompra />,
+    menu: "logged",
+  },
   {
     name: "Minhas Compras",
     path: "/minhas-compras/",

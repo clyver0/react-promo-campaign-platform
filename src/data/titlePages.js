@@ -50,8 +50,8 @@ export const titlePages = [
     title: `${nomeCampanha} - Ganhadores`,
   },
   {
-    path: '/cadastrar-cupons/',
-    title: `${nomeCampanha} - Cadastrar Cupons`,
+    path: '/cadastrar-compra/',
+    title: `${nomeCampanha} - Cadastrar Compra`,
   },
   {
     path: '/produtos-participantes/',

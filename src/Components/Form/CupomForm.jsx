@@ -1,3 +1,4 @@
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import QrScanner from "qr-scanner";
 import React, { useState } from "react";
 import Swal from "sweetalert2";
@@ -11,6 +12,25 @@ import Container from "../Container.jsx";
 
 export const CupomForm = () => {
   const [chaveAcesso, setChaveAcesso] = useState("");
+  const queryClient = useQueryClient();
+
+  const createCouponMutation = useMutation({
+    mutationFn: (codigo) => api.post("/coupon", { codigo }),
+    onSuccess: () => {
+      setChaveAcesso("");
+      queryClient.invalidateQueries({ queryKey: ["coupons"] });
+      triggerSwal(
+        "Cupom cadastrado com sucesso!",
+        "",
+        "success",
+        "",
+        "<a href='/minhas-compras/'>Ver Cupons</a>"
+      );
+    },
+    onError: (err) => {
+      console.error("Erro ao enviar:", err);
+    },
+  });
 
   const loadQR = async () => {
     Swal.fire({
@@ -25,19 +45,14 @@ export const CupomForm = () => {
         Swal.close();
       })
       .then(() => {
-        document.getElementById("chaveAcesso").focus();
+        document.getElementById("chaveAcesso")?.focus();
       });
 
     const qrScanner = new QrScanner(
       videoElem,
       ({ data }) => {
         const codigo = data.split("|")[0].replace(/\D/g, "");
-        setChaveAcesso(
-          codigo.replace(
-            /^(\d{4})(\d{4})(\d{4})(\d{4})(\d{4})(\d{4})(\d{4})(\d{4})(\d{4})(\d{4})(\d{4}).*/,
-            "$1 $2 $3 $4 $5 $6 $7 $8 $9 $10 $11"
-          )
-        );
+        setChaveAcesso(masks["chaveAcesso"](codigo));
         Swal.close();
         qrScanner.stop();
       },
@@ -49,72 +64,60 @@ export const CupomForm = () => {
 
   async function submitEvent(e) {
     e.preventDefault();
-    const validacao = await validate("pincode", chaveAcesso);
+    const validacao = await validate("chaveAcesso", chaveAcesso);
 
     if (validacao !== true) {
-      document.getElementById("pincode").focus();
+      document.getElementById("chaveAcesso")?.focus();
       return;
     }
 
-    await handleSubmit();
-  }
-
-  async function handleSubmit() {
     const formData = chaveAcesso.replaceAll(" ", "");
-
-    const loading = Swal.fire({
-
-
-      background: 'rgba(255,255,255,0.9)',
-      color: '#fff',
-      html: `<div> <h3 class="text-sec-500 text-3xl font-black"> Aguarde...</h3> <p> </p>  <div>`,
-      allowOutsideClick: false,
-      showConfirmButton: false,
-      didOpen: () => {
-        Swal.showLoading()
-      }
-    })
-
-    try {
-      await api.post("/coupon", { codigo: formData });
-      triggerSwal("Cupom cadastrado com sucesso!", "", "success", "", "<a href='/minhas-compras/'>Ver Cupons</a>");
-    } catch (err) {
-      console.error("Erro ao enviar:", err);
-    }
+    createCouponMutation.mutate(formData);
   }
 
   return (
-    <div className='flex flex-col gap-6 text-sec-500  max-w-5xl'>
-      <Container secondary className="" >
-        <form onSubmit={submitEvent} className="flex flex-col gap-8 md:w-full items-center justify-center w-full">
-          <div className="flex flex-col gap-4 w-full">
-            {/* <p>Informe abaixo a chave de acesso do seu cupom fiscal</p> */}
-            <p className="text-lg md:text-xl w-full md:w-auto -mt-2 text-center font-black text-sec-500">
-              Digite o <span className="text-sec-300">Pin-code</span>  da sua nota fiscal:
-            </p>
-            <Input
-              name="pincode"
-              type="text"
-              label="Pincode"
-              onInput={(e) => setChaveAcesso(masks["pincode"](e.target.value))}
-              value={chaveAcesso}
-            />
-          </div>
+    <Container
+      secondary
+      className="w-full max-w-[768px] px-4 py-6 md:p-8 gap-8"
+    >
+      <form
+        onSubmit={submitEvent}
+        className="flex flex-col gap-8 items-center justify-center w-full"
+      >
+        <p className="text-xl w-full text-center font-extrabold text-pri-highlight leading-none">
+          Digite a chave de acesso em seu cupom
+        </p>
 
-          <Button type="submit">CADASTRAR CUPOM</Button>
+        <div className="w-full">
+          <Input
+            name="chaveAcesso"
+            type="text"
+            label=""
+            placeholder="XXXXX XXXXX XXXXX XXXXX XXXXX"
+            onInput={(e) =>
+              setChaveAcesso(masks["chaveAcesso"](e.target.value))
+            }
+            value={chaveAcesso}
+            disabled={createCouponMutation.isPending}
+          />
+        </div>
 
-          {/* <Button
-            title="ESCANEAR QR CODE"
-            className="lg:hidden"
-            onClick={loadQR}
-            fill="outline"
-          >ESCANEAR QR CODE</Button> */}
-          <p><b>*Apenas compras maiores que R$150,00 serão considerados para promoção.</b></p>
+        <Button
+          type="submit"
+          loading={createCouponMutation.isPending}
+          className="max-w-[356px]"
+        >
+          CADASTRAR CUPOM
+        </Button>
 
-        </form>
-
-      </Container>
-
-    </div>
+        <p className="font-paragraph text-base text-pri-text text-center w-full">
+          Apenas pedidos maiores que{" "}
+          <strong className="font-bold text-pri-highlight">R$10,00</strong>{" "}
+          serão considerados para a promoção. Sua nota pode demorar até{" "}
+          <strong className="font-bold text-pri-highlight">72h</strong> para ser
+          efetivada após a realização do pedido.
+        </p>
+      </form>
+    </Container>
   );
 };

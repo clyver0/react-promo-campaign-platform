@@ -5,6 +5,7 @@ export const AppContext = createContext();
 
 export const activeLinks = [
   "/game/",
+  "/cadastrar-compra/",
   "/minhas-metas/",
   "/minhas-compras/",
   "/meus-premios/",
