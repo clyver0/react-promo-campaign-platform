@@ -148,7 +148,7 @@ function App() {
                     }`}
                   >
                     <section
-                      className={` section-internas  ${token ? "md:pt-48" : ""}`}
+                      className={` section-internas  ${token ? "md:pt-52" : ""}`}
                     >
                       <Outlet />
                     </section>
