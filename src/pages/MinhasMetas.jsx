@@ -47,49 +47,90 @@ export const MinhasMetas = () => {
           {isLoading ? (
            <Loading classNameIcon="!text-sec-highlight"/>
           ) : (
-            <div className="flex flex-col gap-12 w-full items-center justify-center ">
-              <div className="bg-pri-main/10  font-extrabold text-white   rounded-2xl rounded-br-4xl overflow-hidden">
-                <p className="w-full py-2 px-6 ">Faltam  <span className="text-sec-700 text-2xl"> R${100 - (saldo.saldo ?? 0)}</span> para você liberar  </p>
-                <p className="bg-white/10 text-sec-700 px-6 py-2 flex items-center gap-2 justify-center"> <span className="text-2xl">{totalChancesResgatar} </span>chances e números da sorte </p>
+            <div className="flex flex-col gap-12 w-full items-center justify-center">
+              <div className="relative bg-cont-bg-pri backdrop-blur-lg rounded-lg shadow-cont-mix-pri before:bg-stroke-before w-full md:w-fit font-extrabold text-pri-text flex flex-col items-center">
+                <p className="w-full px-4 py-6 md:px-8 md:py-4 text-center text-lg border-b-3 border-acc-700">
+                  Faltam{" "}
+                  <span className="text-alt-blue text-2xl">
+                    R${100 - (saldo.saldo ?? 0)}
+                  </span>{" "}
+                  para você liberar
+                </p>
+                <p className="w-full px-4 py-6 md:px-8 md:py-4 text-sec-highlight flex items-center gap-4 md:gap-8 justify-center">
+                  <span className="text-5xl leading-none">
+                    {totalChancesResgatar}
+                  </span>
+                  <span className="text-lg text-left md:text-center">
+                    chances e números da sorte
+                  </span>
+                </p>
               </div>
 
               <div className="flex flex-col gap-12 w-full">
-                <div >
+                <div className="flex flex-col gap-6 w-full items-center md:items-start">
                   <TitleMeta title={"Valor da Compra"} />
 
-                  <Saldo
-                    dividendo={100}
-                    saldo={saldo.saldo}
+                  <Saldo dividendo={100} saldo={saldo.saldo} />
 
-
-
-
-                  />
-                  <Button link="/redes-participantes/" className="!text-white " icon={true} fill="outline">Redes Participantes</Button>
+                  <Button
+                    link="/redes-participantes/"
+                    color="secondary"
+                    fill="outline"
+                    icon={true}
+                    linkClass="md:justify-start"
+                    className="max-w-[356px]"
+                  >
+                    Ver Redes Participantes
+                  </Button>
                 </div>
-                <div className="flex flex-col gap-4  w-full">
+
+                <div className="flex flex-col gap-6 w-full items-center md:items-start">
                   <TitleMeta title={"Produtos Participantes"} />
                   <SaldoProdutoParticipante
                     produtoParticipanteSaldo={produtosParticipantesSaldo}
                     chancesSaldo={chancesResgatarProdutosParticipantes}
                   />
-                  <Button link="/produtos-participantes/" className="!text-white " icon={true} fill="outline">Produtos Participantes</Button>
+                  <Button
+                    link="/produtos-participantes/"
+                    color="secondary"
+                    fill="outline"
+                    icon={true}
+                    linkClass="md:justify-start"
+                    className="max-w-[356px]"
+                  >
+                    Ver Produtos Participantes
+                  </Button>
                 </div>
-                <div className="flex flex-col gap-4 w-full">
-                  <TitleMeta title={"Produtos Impulsionadores"} />
+
+                <div className="flex flex-col gap-6 w-full items-center md:items-start">
+                  <TitleMeta title={"Produtos Aceleradores"} />
                   <SaldoProdutoImpulsionador
-                    chancesSaldoImpulsionador={chancesResgatarProdutosImpulsionadores}
+                    chancesSaldoImpulsionador={
+                      chancesResgatarProdutosImpulsionadores
+                    }
                   />
-                  <Button link="/produtos-participantes/?impulsionador=true" className="!text-white " icon={true} fill="outline">Produtos Impulsionadores</Button>
+                  <Button
+                    link="/produtos-participantes/?impulsionador=true"
+                    color="secondary"
+                    fill="outline"
+                    icon={true}
+                    linkClass="md:justify-start"
+                    className="max-w-[356px]"
+                  >
+                    Ver Produtos Aceleradores
+                  </Button>
                 </div>
-
-
               </div>
 
-              <p className="text-white max-w-4xl text-center">*Apenas <b>pedidos maiores que R$10,00</b> serão considerados para promoção. <b> Sua nota pode demorar até 72h para ser efetivada </b> após a realização da compra.</p>
-
-
-
+              <p className="text-pri-text max-w-3xl text-center text-sm md:text-base">
+                *Apenas{" "}
+                <b className="font-title text-base md:text-lg">
+                  pedidos maiores que R$10,00
+                </b>{" "}
+                serão considerados para promoção. Sua nota pode demorar até{" "}
+                <b className="font-title text-base md:text-lg">72h</b> para ser
+                efetivada após a realização da compra.
+              </p>
             </div>
           )}
 

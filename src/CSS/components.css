@@ -767,28 +767,28 @@
   /*minhas-metas Saldo*/
 
   .saldo {
-    @apply bg-pri-main/10 text-white  p-4 md:p-6 my-4 text-sm   w-full cursor-pointer  text-start rounded-lg rounded-br-xl md:rounded-br-xl justify-center backdrop-blur-xl items-center flex flex-col overflow-hidden;
+    @apply relative bg-cont-bg-pri text-pri-text px-4 py-6 md:p-8 text-sm w-full text-center md:text-left rounded-lg justify-center backdrop-blur-lg items-center flex flex-col shadow-cont-mix-pri before:bg-stroke-before;
   }
 
   .saldo-details-text {
-    @apply text-sec-700 font-extrabold;
+    @apply text-sec-highlight font-extrabold;
   }
 
   .saldo-barra {
-    @apply bg-sec-main;
+    @apply bg-sec-highlight;
   }
   .saldo-barra-bg {
-    @apply bg-sec-main;
+    @apply bg-alt-blue;
   }
 
   /*minhas-metas Saldo produtos participantes*/
 
   .saldo-produto {
-    @apply bg-pri-main/10 text-white  text-sm   w-full cursor-pointer  md:text-start rounded-lg rounded-br-xl md:rounded-br-xl justify-center backdrop-blur-xl items-center text-center flex flex-col md:flex-row overflow-hidden;
+    @apply relative bg-cont-bg-pri text-pri-text text-sm w-full md:text-start rounded-lg justify-center backdrop-blur-lg items-stretch text-center flex flex-col md:flex-row shadow-cont-mix-pri before:bg-stroke-before;
   }
 
   .saldo-bg-sec {
-    @apply bg-white/10  font-extrabold md:w-1/4 text-base   p-4 md:p-6 flex flex-col items-center justify-center;
+    @apply font-title md:w-[287px] shrink-0 text-base px-4 py-6 md:p-6 flex flex-col items-center justify-center gap-4 border-t-3 md:border-t-0 md:border-l-3 border-acc-700;
   }
 
   /* Botão Flutuante  */

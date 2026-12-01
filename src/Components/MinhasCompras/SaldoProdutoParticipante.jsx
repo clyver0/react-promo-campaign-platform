@@ -23,52 +23,70 @@ export const SaldoProdutoParticipante = ({ produtoParticipanteSaldo, chancesSald
     }
   }, [produtoParticipanteSaldo]);
 
+  const comprados = produtoParticipanteSaldo % 2;
+
   return (
-    <div className="saldo-produto  ">
+    <div className="saldo-produto">
+      <div className="text-pri-text flex-1 flex flex-col gap-4 px-4 py-6 md:p-8">
+        <div className="w-full flex flex-col gap-1">
+          <p className="font-title text-lg md:text-xl text-pri-text">
+            Ganhe{" "}
+            <span className="saldo-details-text">
+              4 números da sorte e 4 chances
+            </span>{" "}
+            a cada{" "}
+            <span className="saldo-details-text">2 produtos participantes</span>{" "}
+            acumulados.
+          </p>
+          <p className="font-paragraph text-sm md:text-base text-pri-text">
+            Válido após acumular ao menos R$100,00
+          </p>
+        </div>
 
-      <div className="text-white md:w-3/4  flex flex-col  p-4 md:p-6 ">
-
-        <p className="w-full mb-4  ">
-          <span className="font-extrabold font-paragraph text-base md:text-lg ">Ganhe <b className=" saldo-details-text">4 números da sorte</b> e <b className=" saldo-details-text">4 chances </b>a cada <b className=" saldo-details-text">2 produtos participantes</b> acumulados.</span> <br />
-          <span>*Válido após acumular ao menos R$100,00. </span>
-        </p>
-
-        <div className="flex justify-start items-center my-2">
+        <div className="flex justify-center md:justify-start items-center gap-4">
           {produtoInfo.icons.map((state, index) => (
             <BiSolidShoppingBag
               key={index}
-              className={`w-12 h-12 transition-all duration-300 text-sec-700 ${state === "full" ? "opacity-100" : "opacity-30"
-                }`}
+              className={`w-16 h-16 transition-all duration-300 text-sec-highlight ${
+                state === "full" ? "opacity-100" : "opacity-30"
+              }`}
             />
           ))}
-
-        </div>
-        <div className="flex justify-between w-full  text-sm md:text-base gap-2">
-          <span className="text-left">
-            <p className="  ">
-              Comprado: <b className="saldo-details-text">{produtoParticipanteSaldo % 2}</b>
-            </p>
-
-          </span>
-
-          <span className="tracking-wide font-bold ">
-            Faltam:<span className="text-sec-700"> {produtoInfo.text}</span>
-          </span>
         </div>
 
+        <div className="flex flex-col md:flex-row justify-between items-center w-full gap-4 text-lg md:text-xl font-extrabold">
+          <p className="text-pri-text">
+            Comprado{" "}
+            <span className="text-sec-highlight text-2xl">
+              {comprados} {comprados === 1 ? "produto" : "produtos"}
+            </span>
+          </p>
+
+          <p className="text-pri-text">
+            {produtoInfo.text === "1 produto" ? "Falta" : "Faltam"}{" "}
+            <span className="text-alt-blue text-2xl">{produtoInfo.text}</span>
+          </p>
+        </div>
       </div>
-      <div className="saldo-bg-sec  ">
-        <p className="text-center  text-base pb-4 ">
-          Acumulados por <span className="text-sec-700">produtos participantes</span>
+
+      <div className="saldo-bg-sec">
+        <p className="text-center text-lg font-title text-pri-text leading-tight">
+          COMPLETE
+          <span className="block text-sec-highlight">R$100,00 EM COMPRAS</span>
+          PARA LIBERAR:
         </p>
-        <div className="grid grid-cols-2 gap-4 text-center">
-          <div className="flex flex-col gap-1 items-center justify-between">
-            <p className="">Nºs da Sorte </p>
-            <p className="text-sec-700 text-2xl">{chancesSaldo}</p>
+        <div className="grid grid-cols-2 gap-4 text-center w-full">
+          <div className="flex flex-col gap-2 items-center justify-between">
+            <p className="text-lg font-title text-pri-text">Nºs da sorte</p>
+            <p className="text-sec-highlight text-3xl font-extrabold">
+              {chancesSaldo}
+            </p>
           </div>
-          <div className="flex flex-col gap-1 items-center justify-between">
-            <p>Chances </p>
-            <p className="text-sec-700 text-2xl">{chancesSaldo}</p>
+          <div className="flex flex-col gap-2 items-center justify-between">
+            <p className="text-lg font-title text-pri-text">Chances</p>
+            <p className="text-sec-highlight text-3xl font-extrabold">
+              {chancesSaldo}
+            </p>
           </div>
         </div>
       </div>

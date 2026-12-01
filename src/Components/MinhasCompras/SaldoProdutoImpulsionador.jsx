@@ -1,38 +1,39 @@
-import { BiSolidStar } from "react-icons/bi";
-
 export const SaldoProdutoImpulsionador = ({ chancesSaldoImpulsionador }) => {
-
   return (
     <div className="saldo-produto">
-
-      <div className="text-white md:w-3/4  flex flex-col  p-4 md:p-6  ">
-
-        <p className="w-full  flex gap-2  items-center ">
-
-          <span className="font-extrabold font-paragraph text-base md:text-lg  "> Ganhe <b className=" saldo-details-text">8 números da sorte</b> e <b className=" saldo-details-text">8  chances </b>a cada <b className=" saldo-details-text">produtos impulsionador</b>  </span><span className="bg-sec bg-cover h-8 w-8 rounded-full flex items-center justify-center aspect-square"> <BiSolidStar className="text-sec-700" /></span>       </p>
-        <p className=" "> *Válido após acumular ao menos R$100,00.
+      <div className="text-pri-text flex-1 flex flex-col justify-center gap-1 px-4 py-6 md:p-8">
+        <p className="font-title text-lg md:text-xl text-pri-text">
+          Ganhe <span className="saldo-details-text">8 números da sorte</span> e{" "}
+          <span className="saldo-details-text">8 chances</span> a cada{" "}
+          <span className="saldo-details-text">produto acelerador</span>*
         </p>
-
-
-
-
+        <p className="font-paragraph text-sm md:text-base text-pri-text">
+          *Válido após acumular ao menos R$100,00
+        </p>
       </div>
-      <div className="saldo-bg-sec  ">
-        <p className="text-center  pb-2 ">
-          Acumulados por <span className="text-sec-700">produtos impulsionadores</span>
+
+      <div className="saldo-bg-sec">
+        <p className="text-center text-lg font-title text-pri-text leading-tight">
+          COMPLETE
+          <span className="block text-sec-highlight">R$100,00 EM COMPRAS</span>
+          PARA LIBERAR:
         </p>
 
-        <div className="grid grid-cols-2 gap-4 text-center">
-          <div className="flex flex-col gap-1 items-center justify-between">
-            <p className="">Nºs da Sorte </p>
-            <p className="text-sec-700 text-2xl">{chancesSaldoImpulsionador}</p>
+        <div className="grid grid-cols-2 gap-4 text-center w-full">
+          <div className="flex flex-col gap-2 items-center justify-between">
+            <p className="text-lg font-title text-pri-text">Nºs da sorte</p>
+            <p className="text-sec-highlight text-3xl font-extrabold">
+              {chancesSaldoImpulsionador}
+            </p>
           </div>
-          <div className="flex flex-col gap-1 items-center justify-between">
-            <p>Chances </p>
-            <p className="text-sec-700 text-2xl">{chancesSaldoImpulsionador}</p>
+          <div className="flex flex-col gap-2 items-center justify-between">
+            <p className="text-lg font-title text-pri-text">Chances</p>
+            <p className="text-sec-highlight text-3xl font-extrabold">
+              {chancesSaldoImpulsionador}
+            </p>
           </div>
         </div>
       </div>
-    </div >
+    </div>
   );
 };
