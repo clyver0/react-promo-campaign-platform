@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Outlet, useLocation, matchPath } from "react-router-dom";
 import { CookieModal } from "./Components/CookieModal.jsx";
 import { Footer } from "./Components/Footer.jsx";
+import { SectionFooter } from "./Components/SectionFooter.jsx";
 import { Header } from "./Components/Header/Header.jsx";
 import { ScrollToTop } from "./Components/ScrollToTop.jsx";
 import { titlePages } from "./data/titlePages.js";
@@ -139,7 +140,7 @@ function App() {
               <>
                 {/* {token && <BtnCsat />} */}
                 <main
-                  className={`min-h-screen   flex flex-col-reverse -space-y-20 `}
+                  className={`min-h-screen   flex flex-col-reverse  `}
                 >
                   <div
                     className={`wrapper-internas ${
@@ -151,6 +152,7 @@ function App() {
                     >
                       <Outlet />
                     </section>
+                    <SectionFooter />
                   </div>
 
                   <div />
