@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import api from "../services/api.js";
 import { Title } from "../Components/Title.jsx";
 import { Menu } from "../Components/MinhasCompras/Menu.jsx";
@@ -12,27 +12,17 @@ import { Loading } from "../Components/Loading.jsx";
 
 
 export const MinhasMetas = () => {
-  const [loading, setLoading] = useState(true);
-  const [produtosParticipantesSaldo, setProdutosParticipantesSaldo] =
-    useState();
-  const [produtosImpusionadoresSaldo, setProdutosImpusionadoresSaldo] =
-    useState();
-  const [data, setData] = useState({});
+  const { data = {}, isLoading } = useQuery({
+    queryKey: ["coupons"],
+    queryFn: async () => {
+      const response = await api.get("/coupon");
+      return response;
+    },
+  });
 
-
-
-  useEffect(() => {
-    api.get("/coupon").then((response) => {
-      setData(response);
-      setProdutosParticipantesSaldo(response.saldo.produto_participante_saldo);
-      setProdutosImpusionadoresSaldo(
-        response.saldo.produto_impulsionador_saldo
-      );
-
-      setLoading(false);
-
-    });
-  }, []);
+  const saldo = data?.saldo ?? {};
+  const produtosParticipantesSaldo = saldo.produto_participante_saldo ?? 0;
+  const produtosImpusionadoresSaldo = saldo.produto_impulsionador_saldo ?? 0;
 
 
   const chancesResgatarProdutosParticipantes =
@@ -51,15 +41,15 @@ export const MinhasMetas = () => {
   return (
     <>
       <section className="main-internas">
-        <Title titleImg={"/images/titles/minhas-metas.webp"} alt={'Minhas Metas'} className={'w-40!'} />
+        <Title titleImg={"/images/titles/minhas-metas.webp"} alt={'Minhas Metas'} />
 
         <div className="w-full max-w-6xl  flex flex-col gap-4 justify-center items-center text-center md:text-left ">
-          {loading ? (
+          {isLoading ? (
            <Loading classNameIcon="!text-sec-highlight"/>
           ) : (
             <div className="flex flex-col gap-12 w-full items-center justify-center ">
               <div className="bg-pri-main/10  font-extrabold text-white   rounded-2xl rounded-br-4xl overflow-hidden">
-                <p className="w-full py-2 px-6 ">Faltam  <span className="text-sec-700 text-2xl"> R${100 - data.saldo.saldo}</span> para você liberar  </p>
+                <p className="w-full py-2 px-6 ">Faltam  <span className="text-sec-700 text-2xl"> R${100 - (saldo.saldo ?? 0)}</span> para você liberar  </p>
                 <p className="bg-white/10 text-sec-700 px-6 py-2 flex items-center gap-2 justify-center"> <span className="text-2xl">{totalChancesResgatar} </span>chances e números da sorte </p>
               </div>
 
@@ -69,7 +59,7 @@ export const MinhasMetas = () => {
 
                   <Saldo
                     dividendo={100}
-                    saldo={data.saldo.saldo}
+                    saldo={saldo.saldo}
 
 
 
