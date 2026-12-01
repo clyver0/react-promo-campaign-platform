@@ -14,6 +14,7 @@ import { PreCadastro } from "./pages/PreCadastro.jsx";
 import { Ganhadores } from "./pages/Ganhadores.jsx";
 import { ProdutosParticipantes } from "./pages/ProdutosParticipantes.jsx";
 import { RedesParticipantes } from "./pages/RedesParticipantes.jsx";
+import { MinhasMetas } from "./pages/MinhasMetas.jsx";
 
 export const routeLinks = [
   {
@@ -50,11 +51,12 @@ export const routeLinks = [
     element: <MinhasCompras />,
     menu: "logged",
   },
-  // {
-  //   path: "/minhas-metas/",
-  //   element: <MinhasMetas />,
-  //   internal: true,
-  // },
+  {
+    name: "Minhas Metas",
+    path: "/minhas-metas/",
+    element: <MinhasMetas />,
+    menu: "logged",
+  },
   {
     name: "Alterar Senha",
     path: "/alterar-senha/",
