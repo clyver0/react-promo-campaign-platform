@@ -743,15 +743,15 @@
   /*meus-cupons*/
 
   .meus-cupons-cupom {
-    @apply bg-cont-bg-sec [box-shadow:var(--shadow-cont-sec),var(--shadow-cont-pri-blur)]  rounded-lg backdrop-blur-lg w-full cursor-pointer text-sec-text text-start   justify-center  items-center flex flex-col overflow-hidden;
+    @apply w-full cursor-pointer text-pri-text text-start flex flex-col isolate;
   }
 
   .meus-cupons-text {
-    @apply text-sec-text text-sec-500 text-sm;
+    @apply text-pri-text text-base;
   }
 
   .meus-cupons-cupom-text-details {
-    @apply text-sm font-bold;
+    @apply text-base font-bold text-pri-highlight;
   }
 
   .meus-cupons-menu-value {

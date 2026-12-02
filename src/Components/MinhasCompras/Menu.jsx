@@ -68,128 +68,87 @@ export const Menu = ({ totalValor, chances, cupons, sorte, gameLiberado }) => {
 
   const itens = [
     {
-      value: cupons,
-      title: "Compras Participantes",
-      // textValue: "text-pri-500",
-      // classNameLabel: " text-pri-200",
-
+      value: cupons ?? 0,
+      title: "Compras Cadastradas",
       button: {
-        text: "Ver Lojas Participantes",
+        text: "Cadastrar Compra",
         color: "primary",
         fill: "outline",
-        icon: false,
-        classNameMD: "text-sm",
-
-        // className:
-        //   "text-card-chances-button-text bg-card-chances-button border-card-chances-button-text",
-        // classNameMD:
-        //   "text-card-chances-button-text bg-card-chances-button border-card-chances-button-text",
-        function: () => navigate("/lojas-participantes/"),
+        icon: true,
+        function: () => navigate("/cadastrar-compra/"),
       },
     },
     {
       value: Number(
-        totalValor ? totalValor : "0".replace(",", "."),
+        totalValor ? String(totalValor).replace(",", ".") : 0,
       ).toLocaleString("pt-BR", {
         style: "currency",
         currency: "BRL",
       }),
-
       title: "Total em Compras",
-
-      // textValue: "text-pri-500",
-      // classNameLabel: " text-pri-200",
-      button: false,
+      button: {
+        text: "Ver Minhas Metas",
+        color: "primary",
+        fill: "outline",
+        icon: true,
+        function: () => navigate("/minhas-metas/"),
+      },
     },
     {
-      value: sorte.length,
+      value: sorte?.length ?? 0,
       title: "Números da Sorte",
-      // classNameLabel: " text-pri-100",
       button: {
-        text: "Ver Números da Sorte",
+        text: "Ver Meus Números",
         color: "primary",
-        fill: "transparent",
-        icon: false,
+        fill: "outline",
+        icon: true,
         function: openNumerosSorte,
       },
     },
-
     {
-      value: chances,
-      title: "Chances na Baú Premiado",
-      // textValue: "text-pri-500",
-      // classNameLabel: "text-pri-200",
+      value: chances ?? 0,
+      title: "Chances no Baú Premiado",
       button: !gameFinalizado
         ? {
-            text: "Jogar Baú Premiado",
+            text: "Jogar Agora",
             color: "primary",
+            fill: "solid",
             icon: true,
-
-            // className:
-            //   "text-card-chances-button-text bg-card-chances-button border-card-chances-button-text",
-            // classNameMD:
-            //   "text-card-chances-button-text bg-card-chances-button border-card-chances-button-text",
             function: () => navigate("/game/"),
           }
         : false,
     },
   ];
   return (
-    <Container className="flex w-full flex-col gap-4 max-w-7xl!    bg-fixed bg-cover bg-no-repeat  ">
-      <div className="flex flex-col md:flex-row gap-4 items-start justify-start w-full animate-fade-up animate-ease-linear px-2 md:px-4 flex-wrap">
+    <Container className="flex w-full flex-col gap-6 max-w-7xl! px-4 py-6 md:p-8">
+      <div className="flex flex-col md:flex-row gap-8 items-stretch justify-between w-full animate-fade-up animate-ease-linear">
         {itens.map((i, index) => (
           <div
             key={index}
-            className="flex flex-1 flex-col  w-full justify-self-start relative"
+            className="flex flex-1 flex-col items-center justify-between gap-4 w-full min-w-0"
           >
-            <div className="  flex flex-col w-full h-full items-center gap-4 container-sm  ">
-              <div
-                className={`flex items-center md:justify-center relative w-full h-full meus-cupons-menu-value   ${i.button ? "justify-between" : "justify-center"}`}
-              >
-                <div
-                  className={`flex flex-col text-sm text-center  justify-center items-center container   w-full md:gap-0  ${
-                    i.button ? "gap-2" : "gap-4"
-                  }`}
-                >
-                  <p
-                    className={`text-3xl min-w-fit w-full md:text-4xl    ${i.textValue}  text-pri-highlight font-title px-8 md:p-0 `}
-                  >
-                    {i.value}
-                    {/* R$1005,92 */}
-                  </p>
-                  <div
-                    className={`flex justify-center min-w-min meus-cupons-menu-label ${i.classNameLabel}
-                    } w-full  items-center px-8 md:px-0 md:p-2`}
-                  >
-                    <h3
-                      className={` text-pri-text text-center  leading-none px-6  font-bold flex justify-center items-center md:text-base ${
-                        i.button ? "text-xs" : "text-sm"
-                      } `}
-                    >
-                      {i.title}
-                    </h3>
-                  </div>
-                </div>
-              </div>
-              {i.button && (
-                <Button
-                  onClick={i.button.function}
-                  className={`${i.button.classNameMD} text-base  max-w-full`}
-                  color={i.button.color}
-                  fill={i.button.fill}
-                  icon={i.button.icon}
-                >
-                  {" "}
-                  {i.button.text}
-                </Button>
-              )}
+            <div className="flex flex-col items-center gap-3 w-full">
+              <p className="text-4xl md:text-5xl text-pri-highlight font-title font-extrabold leading-none text-center uppercase">
+                {i.value}
+              </p>
+              <h3 className="text-lg md:text-xl text-pri-text font-title font-extrabold uppercase text-center leading-tight">
+                {i.title}
+              </h3>
             </div>
+
+            {i.button && (
+              <Button
+                onClick={i.button.function}
+                className="w-full max-w-[356px] text-base mt-auto"
+                color={i.button.color}
+                fill={i.button.fill}
+                icon={i.button.icon}
+              >
+                {i.button.text}
+              </Button>
+            )}
           </div>
         ))}
-        {/* <h2 className="text-pri-highlight w-full text-center  px-2 rounded-lg  ">
-          *Apenas <b>compras maiores que R$50,00</b> serão considerados para promoção. <br />
-
-        </h2> */}
       </div>
     </Container>
   );

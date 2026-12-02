@@ -32,10 +32,17 @@ export const MinhasCompras = () => {
 
   const cupons = data?.cupons ?? [];
   const saldo = data?.saldo ?? {};
-  const sorte = data?.sorte;
+  const sorte = data?.sorte ?? [];
 
   return (
     <section className="main-internas">
+      {/* TODO: Substituir placeholder pelo Banner da indústria */}
+      <div className="hidden md:flex w-full max-w-7xl h-[206px] items-center justify-center rounded-2xl border-3 border-acc-700 bg-cont-bg-pri backdrop-blur-md shadow-cont-pri">
+        <span className="font-title text-lg uppercase text-pri-text/70">
+          Banner (placeholder)
+        </span>
+      </div>
+
       <Title
         titleImg="/images/titles/minhas-compras.webp"
         alt="Minhas Compras"
