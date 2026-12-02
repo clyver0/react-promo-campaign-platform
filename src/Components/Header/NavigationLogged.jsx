@@ -6,7 +6,7 @@ import { Link, useLocation } from "react-router-dom";
 import { useGame } from "../../hooks/useGame"
 
 export const NavigationLogged = ({ isOpen, onClick }) => {
-  const { bgPrimaryTop } = useContext(AppContext);
+  const { bgPrimaryTop, isHeroInView } = useContext(AppContext);
   const { gameFinalizado } = useGame();
 
   const [active, setActive] = useState("");
@@ -30,7 +30,7 @@ export const NavigationLogged = ({ isOpen, onClick }) => {
         ? "bg-cont-bg-sec shadow-cont-pri"
         : "bg-cont-bg-pri shadow-cont-sec"
         }  ${isOpen
-          ? "max-h-64 opacity-100 translate-y-0 pointer-events-auto"
+          ? `max-h-64 ${isHeroInView ? "opacity-100 md:opacity-25 md:hover:opacity-100" : "opacity-100"} translate-y-0 pointer-events-auto`
           : "max-h-0 opacity-0 -translate-y-4 pointer-events-none"
         }  `}
     >

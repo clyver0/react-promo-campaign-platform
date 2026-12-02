@@ -1,3 +1,5 @@
+import { useContext, useEffect } from "react";
+import { AppContext } from "../../../../data/AppContext";
 import { useTrackSection } from "../../../../data/useTrackSection";
 import { BrandLogos } from "../../components/BrandLogos";
 import { useIsMobile } from "../../../../data/useIsMobile";
@@ -7,9 +9,15 @@ import { Animation } from "../../../../data/Animation";
 import { SectionFooter } from "../../../../Components/SectionFooter";
 
 export const Hero = () => {
-  const { ref } = useTrackSection();
+  const { ref, inViewTop } = useTrackSection();
+  const { setIsHeroInView } = useContext(AppContext);
   const token = localStorage.getItem("token");
   const { isMobile } = useIsMobile(768);
+
+  useEffect(() => {
+    setIsHeroInView(inViewTop);
+    return () => setIsHeroInView(false);
+  }, [inViewTop, setIsHeroInView]);
   
 
   return (

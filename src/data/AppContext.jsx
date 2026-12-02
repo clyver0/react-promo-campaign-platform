@@ -18,6 +18,7 @@ export const activeLinks = [
 export function AppProvider({ children }) {
   const [bgPrimaryTop, setBgPrimaryTop] = useState(false);
   const [bgPrimaryBottom, setBgPrimaryBottom] = useState(false);
+  const [isHeroInView, setIsHeroInView] = useState(false);
 
   const location = useLocation();
 
@@ -35,6 +36,8 @@ export function AppProvider({ children }) {
         setBgPrimaryBottom,
         bgPrimaryTop,
         setBgPrimaryTop,
+        isHeroInView,
+        setIsHeroInView,
       }}
     >
       {children}
