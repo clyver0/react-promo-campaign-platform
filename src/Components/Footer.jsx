@@ -122,7 +122,7 @@ export const Footer = () => {
               <p>Reprodução e Realização</p>
 
               <a
-                href="https://www.barbosasupermercados.com.br/"
+                href="https://apas.com.br/"
                 target="_blank"
                 rel="noreferrer"
               >

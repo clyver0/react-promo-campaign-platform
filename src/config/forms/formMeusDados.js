@@ -256,6 +256,6 @@ export const form = [
     name: 'mailing',
     type: 'checkbox',
     label:
-      'Aceito receber mensagens e promoções do Barbosa a e empresas aderentes por e-mail, SMS e WhatsApp.',
+      'Aceito receber mensagens e promoções do Marcas Campeãs 2027 a e empresas aderentes por e-mail, SMS e WhatsApp.',
   },
 ];
