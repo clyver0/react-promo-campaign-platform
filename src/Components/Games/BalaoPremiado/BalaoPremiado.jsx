@@ -5,26 +5,26 @@ import { motion } from "motion/react";
 const receitasIniciais = [
   {
     id: 1,
-    image: "/gameficacao/balão/caixinha_fechada.png",
-    modal: "/gameficacao/balão/caixinha_fechada.png",
+    image: "/gameficacao/balão/caixinha_fechada.webp",
+    modal: "/gameficacao/balão/caixinha_fechada.webp",
     alt: "Receita 1",
   },
   {
     id: 2,
-    image: "/gameficacao/balão/caixinha_fechada.png",
-    modal: "/gameficacao/balão/caixinha_fechada.png",
+    image: "/gameficacao/balão/caixinha_fechada.webp",
+    modal: "/gameficacao/balão/caixinha_fechada.webp",
     alt: "Receita 2",
   },
   {
     id: 3,
-    image: "/gameficacao/balão/caixinha_fechada.png",
-    modal: "/gameficacao/balão/caixinha_fechada.png",
+    image: "/gameficacao/balão/caixinha_fechada.webp",
+    modal: "/gameficacao/balão/caixinha_fechada.webp",
     alt: "Receita 3",
   },
   {
     id: 4,
-    image: "/gameficacao/balão/caixinha_fechada.png",
-    modal: "/gameficacao/balão/caixinha_fechada.png",
+    image: "/gameficacao/balão/caixinha_fechada.webp",
+    modal: "/gameficacao/balão/caixinha_fechada.webp",
     alt: "Receita 4",
   },
 ];
@@ -103,7 +103,7 @@ export const BalaoPremiado = ({ handleGamificacao, chances, isLoading }) => {
         html: `
           <img
             class="mx-auto block w-[60%] wiggle"
-            src="/gameficacao/balão/caixinha_aberta.png"
+            src="/gameficacao/balão/caixinha_aberta.webp"
             alt="${receita.alt}"
           />
         `,
@@ -139,18 +139,20 @@ export const BalaoPremiado = ({ handleGamificacao, chances, isLoading }) => {
       await Swal.fire({
         showConfirmButton: false,
         showCloseButton: true,
+        width: "auto",
+        padding: 0,
 
         html: `
           <img
-            class="mx-auto cursor-pointer"
+            class="mx-auto block w-full max-w-lg max-h-[85vh] object-contain cursor-pointer"
             onclick="document.querySelector('.swal2-close').click()"
-            src="data:image/png;base64,${data.modal}"
+            src="data:image/webp;base64,${data.modal}"
             alt=""
           />
         `,
 
         customClass: {
-          popup: "bg-transparent! backdrop-blur-none!",
+          popup: "bg-transparent! backdrop-blur-none! w-full! max-w-lg! p-0!",
         },
       });
 
@@ -221,7 +223,7 @@ export const BalaoPremiado = ({ handleGamificacao, chances, isLoading }) => {
                     }
                   : undefined
               }
-              className={` box-card relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-[24px] border-[2.5px] border-white/50 p-2.5 outline-none transition-[border-color,box-shadow,filter] duration-300 disabled:cursor-not-allowed md:w-1/4 md:max-w-[260px] ${chances <= 0 ? "grayscale" : "hover:brightness-110"} `}
+              className={` box-card relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-[24px] border-[2.5px] border-white/50 bg-white p-1.5 shadow-[0px_0px_27.6px_#FFEE9D] outline-none transition-[border-color,box-shadow,filter] duration-300 disabled:cursor-not-allowed md:w-1/4 md:max-w-[260px] ${chances <= 0 ? "grayscale" : "hover:brightness-110"} `}
               onClick={() => selecionarReceita(receita)}
             >
          
@@ -244,7 +246,6 @@ export const BalaoPremiado = ({ handleGamificacao, chances, isLoading }) => {
     object-contain
   "
               />
-              ```
             </motion.button>
           );
         })}
