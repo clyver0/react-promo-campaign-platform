@@ -74,12 +74,6 @@ function App() {
   useEffect(() => {
     const storedPwd = localStorage.getItem("pwd");
     if (storedPwd !== pwdToken) {
-      if (!isPrd) {
-        localStorage.setItem("pwd", pwdToken);
-        window.location.reload();
-        return;
-      }
-
       const urlParams = new URLSearchParams(window.location.search);
       const pwdParam = urlParams.get("pwd");
       if (pwdParam) {
