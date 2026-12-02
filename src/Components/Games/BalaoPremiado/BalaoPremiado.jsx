@@ -37,6 +37,8 @@ function delay(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+const LINK_PREMIO = "https://card.linkpremiocard.com/onboarding";
+
 export const BalaoPremiado = ({ handleGamificacao, chances, isLoading }) => {
   const [receitasVisiveis, setReceitasVisiveis] = useState(() =>
     shuffle(receitasIniciais),
@@ -145,7 +147,6 @@ export const BalaoPremiado = ({ handleGamificacao, chances, isLoading }) => {
         html: `
           <img
             class="mx-auto block w-full max-w-lg max-h-[85vh] object-contain cursor-pointer"
-            onclick="document.querySelector('.swal2-close').click()"
             src="data:image/webp;base64,${data.modal}"
             alt=""
           />
@@ -153,6 +154,29 @@ export const BalaoPremiado = ({ handleGamificacao, chances, isLoading }) => {
 
         customClass: {
           popup: "bg-transparent! backdrop-blur-none! w-full! max-w-lg! p-0!",
+        },
+
+        didOpen: (popup) => {
+          const premioGanho =
+            data.premio !== false &&
+            data.premio !== null &&
+            data.premio !== undefined;
+
+          if (!premioGanho) return;
+
+          popup.style.cursor = "pointer";
+
+          popup.addEventListener("click", (event) => {
+            if (
+              event.target instanceof Element &&
+              event.target.closest(".swal2-close")
+            ) {
+              return;
+            }
+
+            window.open(LINK_PREMIO, "_blank", "noopener,noreferrer");
+            Swal.close();
+          });
         },
       });
 
