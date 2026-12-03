@@ -11,6 +11,7 @@ import { Loading } from "../Components/Loading";
 import { VoltarAoTopo } from "../Components/VoltarAoTopo";
 import { Animation } from "../data/Animation";
 import { chaveMarca } from "../services/produtos";
+import { BannerIndustria } from "../Components/BannerIndustriaSwiper";
 
 // Layout: Figma "mc-27" → produtos-participantes (desktop 30123:6244, mobile 30123:6670).
 // Lista longa (milhares de produtos): os cards são montados em lotes, a cada clique em "Ver mais" (a rolagem infinita
@@ -82,6 +83,8 @@ export const ProdutosParticipantes = () => {
           alt="Produtos Participantes"
           className="pp-title"
         />
+
+        <BannerIndustria/>
 
         <div className="pp-conteudo">
           {/* Mesma animação do título (Animation), em cascata: título → texto → filtros → cards → rodapé */}

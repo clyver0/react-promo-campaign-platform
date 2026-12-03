@@ -7,6 +7,7 @@ import { Title } from "../Components/Title.jsx";
 import { Menu } from "../Components/MinhasCompras/Menu.jsx";
 import { Loading } from "../Components/Loading.jsx";
 import { FeedbackModal } from "../Components/MinhasCompras/CouponFeedback/FeedbackModal.jsx";
+import { BannerIndustria } from "../Components/BannerIndustriaSwiper.jsx";
 
 export const MinhasCompras = () => {
   const [open, setOpen] = useState(null);
@@ -36,12 +37,7 @@ export const MinhasCompras = () => {
 
   return (
     <section className="main-internas">
-      {/* TODO: Substituir placeholder pelo Banner da indústria */}
-      <div className="hidden md:flex w-full max-w-7xl h-[206px] items-center justify-center rounded-2xl border-3 border-acc-700 bg-cont-bg-pri backdrop-blur-md shadow-cont-pri">
-        <span className="font-title text-lg uppercase text-pri-text/70">
-          Banner (placeholder)
-        </span>
-      </div>
+      <BannerIndustria />
 
       <Title
         titleImg="/images/titles/minhas-compras.webp"
