@@ -37,7 +37,7 @@ export const Cadastrar = () => {
 
   return (
     <main className="main-internas cadastrar-page">
-      <Title titleImg="/images/titles/cadastrar.webp" alt="Cadastrar" />
+      <Title titleImg="/images/titles/cadastrar.webp" alt="Cadastrar" className="title-cadastrar" />
       {/* cascata de entrada: título (0) → formulário (0,2 s).
           Bloco alto: com scale(0) o centro dele fica abaixo da tela e o whileInView nunca dispara
           (formulário invisível). Por isso anima ao montar (animate), não ao entrar na tela. */}

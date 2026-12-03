@@ -22,10 +22,6 @@
     background-repeat: no-repeat;
   }
 
-  .redes-title {
-    @apply w-[294px] max-w-full;
-  }
-
   .redes-conteudo {
     @apply flex w-full flex-col items-center gap-12;
   }

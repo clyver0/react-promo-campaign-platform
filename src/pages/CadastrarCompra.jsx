@@ -7,6 +7,7 @@ export const CadastrarCompra = () => {
       <Title
         titleImg={"/images/titles/cadastrar-compra.webp"}
         alt={"Cadastrar Compra"}
+        className="title-cadastrar-compra"
       />
       <div className="flex flex-col lg:flex-row items-center justify-center w-full gap-8 lg:gap-16">
         <CupomForm />

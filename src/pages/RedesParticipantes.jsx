@@ -120,7 +120,7 @@ export const RedesParticipantes = () => {
       <Title
         titleImg="/images/titles/redes-participantes.webp"
         alt="Redes Participantes"
-        className="redes-title"
+        className="title-redes-participantes"
       />
 
       {selecionada == null ? (

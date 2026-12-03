@@ -89,7 +89,7 @@ export const RecuperarSenha = () => {
 
   return (
     <main className="main-internas senha-page recuperar-senha-page">
-      <Title titleImg="/images/titles/recuperar-senha.webp" alt="Recuperar Senha" />
+      <Title titleImg="/images/titles/recuperar-senha.webp" alt="Recuperar Senha" className="title-recuperar-senha" />
 
       {/* cascata: título (0, no próprio Title) → container (0,2) → botão (0,4) */}
       <motion.div className="w-full flex justify-center" {...Animation(0.2)}>

@@ -81,7 +81,7 @@ export const ProdutosParticipantes = () => {
         <Title
           titleImg="/images/titles/produtos-participantes.webp"
           alt="Produtos Participantes"
-          className="pp-title"
+          className="title-produtos-participantes"
         />
 
         <BannerIndustria/>

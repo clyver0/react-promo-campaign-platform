@@ -52,7 +52,7 @@ export const MeusPremios = () => {
 
   return (
     <main className="main-internas meus-premios-page">
-      <Title titleImg="/images/titles/meus-premios.webp" alt="Meus Prêmios" />
+      <Title titleImg="/images/titles/meus-premios.webp" alt="Meus Prêmios" className="title-meus-premios" />
 
       {isLoading && <Loading />}
 

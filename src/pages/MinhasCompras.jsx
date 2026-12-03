@@ -42,6 +42,7 @@ export const MinhasCompras = () => {
       <Title
         titleImg="/images/titles/minhas-compras.webp"
         alt="Minhas Compras"
+        className="title-minhas-compras"
       />
 
       <div className="w-full flex flex-col gap-4 justify-center items-center">

@@ -37,7 +37,7 @@ export const ExcluirDados = () => {
     >
 
 
-      <Title titleImg={"/images/titles/excluir-dados.webp"} alt={'Excluir Dados'} />
+      <Title titleImg={"/images/titles/excluir-dados.webp"} alt={'Excluir Dados'} className="title-excluir-dados" />
 
       <Container secondary>
         <form

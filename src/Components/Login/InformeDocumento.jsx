@@ -45,9 +45,9 @@ export const InformeDocumento = ({ setUser = null }) => {
   return (
     <main className="main-internas login-page">
       <Title
-       
         titleImg="/images/titles/entrar.webp"
         alt="Entrar"
+        className="title-entrar"
       />
 
       <div className="items-center justify-center flex w-full">

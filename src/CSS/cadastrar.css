@@ -13,15 +13,6 @@
     padding-top: 48px;
   }
 }
-.cadastrar-page .title {
-  width: 320px;
-  max-width: 100%;
-}
-@media (min-width: 768px) {
-  .cadastrar-page .title {
-    width: 399px;
-  }
-}
 
 .cadastrar-page .cadastro-container {
   max-width: 800px;

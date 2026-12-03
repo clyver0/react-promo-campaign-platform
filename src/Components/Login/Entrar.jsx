@@ -126,7 +126,7 @@ export const Entrar = ({ documento = "" }) => {
 
   return (
     <main className='main-internas login-page'>
-      <Title titleImg={"/images/titles/entrar.webp"} alt={'Entrar'} />
+      <Title titleImg={"/images/titles/entrar.webp"} alt={'Entrar'} className="title-entrar" />
 
 
       {Object.keys(formData).length > 0 && (

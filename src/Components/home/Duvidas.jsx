@@ -61,7 +61,7 @@ export const Duvidas = () => {
       <Title
         alt="Dúvidas"
         titleImg="/images/titles/duvidas.webp"
-
+        className="title-duvidas"
       />
       <div className="content-internas">
         <motion.div

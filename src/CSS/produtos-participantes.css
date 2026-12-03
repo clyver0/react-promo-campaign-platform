@@ -26,11 +26,6 @@
     background-repeat: no-repeat;
   }
 
-  .pp-title {
-    /* Figma desktop: 362x161,3 (a imagem do título tem proporção ligeiramente diferente → altura fixa, object-contain) */
-    @apply w-[343px] md:w-[362px] md:h-[161.3px] max-w-full;
-  }
-
   .pp-conteudo {
     @apply flex w-full flex-col items-center gap-12;
   }

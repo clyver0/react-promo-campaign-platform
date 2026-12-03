@@ -41,7 +41,7 @@ export const MinhasMetas = () => {
   return (
     <>
       <section className="main-internas">
-        <Title titleImg={"/images/titles/minhas-metas.webp"} alt={'Minhas Metas'} />
+        <Title titleImg={"/images/titles/minhas-metas.webp"} alt={'Minhas Metas'} className="title-minhas-metas" />
 
         <div className="w-full max-w-6xl  flex flex-col gap-4 justify-center items-center text-center md:text-left ">
           {isLoading ? (

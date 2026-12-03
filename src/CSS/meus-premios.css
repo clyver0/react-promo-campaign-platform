@@ -9,14 +9,6 @@
   - botões 356 (mobile 100%), 16 entre eles
 */
 
-.meus-premios-page .title {
-  width: 296px;
-  max-width: 100%;
-  height: auto;
-  aspect-ratio: 296 / 146.4; /* caixa do Figma (a imagem tem margem um pouco maior embaixo) */
-  object-fit: contain;
-}
-
 .meus-premios-conteudo {
   display: flex;
   flex-direction: column;

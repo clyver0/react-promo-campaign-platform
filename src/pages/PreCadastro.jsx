@@ -25,7 +25,7 @@ export const PreCadastro = () => {
 
   return (
     <main className="main-internas login-page">
-      <Title titleImg="/images/titles/entrar.webp" alt="Entrar" />
+      <Title titleImg="/images/titles/entrar.webp" alt="Entrar" className="title-entrar" />
       <Container>
         <span className="text-center text-md md:text-xl text-pri-500 max-w-2xl">
           Você participou da promoção

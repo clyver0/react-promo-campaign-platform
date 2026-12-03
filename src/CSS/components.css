@@ -110,6 +110,67 @@
   .title-video {
     @apply w-40 md:w-48 xl:w-56;
   }
+
+  /* Títulos das páginas internas — escala proporcional à referência .title-como-participar (32% / 40% / 48%) */
+  .title-entrar {
+    @apply w-[176px] md:w-[220px] xl:w-[264px] max-w-full;
+  }
+
+  .title-cadastrar {
+    @apply w-[264px] md:w-[330px] xl:w-[396px] max-w-full md:max-w-none;
+  }
+
+  .title-cadastrar-compra {
+    @apply w-[264px] md:w-[330px] xl:w-[396px] max-w-full md:max-w-none;
+  }
+
+  .title-minhas-compras {
+    @apply w-[216px] md:w-[270px] xl:w-[324px] max-w-full;
+  }
+
+  .title-minhas-metas {
+    @apply w-[148px] md:w-[184px] xl:w-[222px] max-w-full;
+  }
+
+  .title-alterar-senha {
+    @apply w-[154px] md:w-[192px] xl:w-[230px] max-w-full;
+  }
+
+  .title-recuperar-senha {
+    @apply w-[154px] md:w-[192px] xl:w-[230px] max-w-full;
+  }
+
+  .title-meus-dados {
+    @apply w-[158px] md:w-[198px] xl:w-[238px] max-w-full;
+  }
+
+  .title-meus-premios {
+    @apply w-[196px] md:w-[246px] xl:w-[296px] max-w-full;
+  }
+
+  .title-game {
+    @apply w-[234px] md:w-[292px] xl:w-[350px] max-w-full;
+  }
+
+  .title-excluir-dados {
+    @apply w-[194px] md:w-[243px] xl:w-[292px] max-w-full;
+  }
+
+  .title-ganhadores {
+    @apply w-[304px] md:w-[380px] xl:w-[456px] max-w-full md:max-w-none;
+  }
+
+  .title-produtos-participantes {
+    @apply w-[240px] md:w-[300px] xl:w-[360px] max-w-full;
+  }
+
+  .title-redes-participantes {
+    @apply w-[188px] md:w-[236px] xl:w-[284px] max-w-full;
+  }
+
+  .title-duvidas {
+    @apply w-[198px] md:w-[248px] xl:w-[296px] max-w-full;
+  }
 /* 
   .title-primary {
     @apply drop-shadow-neon-xs;
@@ -477,10 +538,6 @@
 
   /*ganhadores*/
 
-  .ganhadores-title {
-    @apply md:max-w-60 xl:max-w-96;
-  }
-
   .ganhadores-accordion {
     @apply bg-cont-bg-sec w-full  text-center rounded-lg  justify-center  items-center flex flex-col px-6 py-8 md:p-8;
   }
@@ -606,10 +663,6 @@
   }
 
   /* duvidas */
-
-  .duvidas-title {
-    @apply w-52 md:w-64 xl:w-76;
-  }
 
   .duvidas-category {
     @apply w-full font-title text-lg md:text-xl font-bold p-0 text-sec-click flex flex-row hover:brightness-115 transition-all !mb-4 max-w-none rounded-lg items-center justify-center;

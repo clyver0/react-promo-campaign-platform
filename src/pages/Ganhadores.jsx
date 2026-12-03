@@ -284,7 +284,7 @@ export const Ganhadores = () => {
       <Title
         titleImg="/images/titles/ganhadores.webp"
         alt="Ganhadores"
-        className="!w-[277px] !h-[96.4px] md:!w-[462px] md:!h-[120.4px] !max-w-none object-contain"
+        className="title-ganhadores"
       />
 
       <div className="ganhadores-lista">
