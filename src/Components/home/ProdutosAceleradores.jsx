@@ -2,12 +2,16 @@ import { Button } from "../Button";
 import { Title } from "../Title";
 import { Detalhe } from "./Detalhe";
 import { SectionFooter } from "../SectionFooter";
+import { useTrackSection } from "../../data/useTrackSection";
 import { MarcasSwiper } from "./MarcasParticipantes/MarcasSwiper";
 
 export const ProdutosAceleradores = () => {
+  const { ref } = useTrackSection();
+
   return (
     <section
       id="produtos-aceleradores"
+      ref={ref}
       className="section-home bg-pri"
     >
       {/* <Detalhe
@@ -29,8 +33,8 @@ export const ProdutosAceleradores = () => {
 
         <h3 className="text-imp ">
           Na compra dos{" "}
-          <span className="text-highlight-imp">produto acelerador</span>,{" "}
-          <br /> você ganha{" "}
+          <span className="text-highlight-imp">produto acelerador</span>, <br />{" "}
+          você ganha{" "}
           <span className="text-highlight-imp">o dobro de chances!</span>{" "}
         </h3>
 
@@ -63,7 +67,7 @@ export const ProdutosAceleradores = () => {
           </Button>
         </div>
       </div>
-      <SectionFooter/>
+      <SectionFooter />
     </section>
   );
 };

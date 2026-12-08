@@ -9,12 +9,12 @@ import { Button } from "../../../../Components/Button";
 import { SectionFooter } from "../../../../Components/SectionFooter";
 
 export const Premios = ({ shadow = true }) => {
-  // const { ref } = useTrackSection();
+  const { ref } = useTrackSection();
   const { isMobile } = useIsMobile(768);
   const token = localStorage.getItem("token");
   return (
     <section
-      // ref={ref}
+      ref={ref}
       id="premios"
       className={`section-home section-home-primary `}
     >

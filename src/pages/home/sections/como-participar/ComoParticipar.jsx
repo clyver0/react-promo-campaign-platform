@@ -11,7 +11,7 @@ import "./como-participar.css";
 export const ComoParticipar = () => {
   const { isMobile } = useIsMobile(768);
 
-  const { ref } = useTrackSection();
+  // const { ref } = useTrackSection();
 
   const token = localStorage.getItem("token");
   const cards = [
@@ -30,7 +30,7 @@ export const ComoParticipar = () => {
   ];
   return (
     <section
-      ref={ref}
+      // ref={ref}
       id="como-participar"
       className={`section-home section-home-secondary`}
     >

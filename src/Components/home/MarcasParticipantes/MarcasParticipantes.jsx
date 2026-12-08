@@ -11,10 +11,10 @@ import { SectionFooter } from "../../SectionFooter";
 export const MarcasParticipantes = () => {
   const { isMobile } = useIsMobile(768);
 
-  const { ref } = useTrackSection();
+  // const { ref } = useTrackSection();
   return (
     <section
-      ref={ref}
+      // ref={ref}
       id="marcas-participantes"
       className="section-home section-home-secondary marcas-section"
     >
