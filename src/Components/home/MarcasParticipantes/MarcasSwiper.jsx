@@ -16,7 +16,8 @@ export const MarcasSwiper = ({
   slideWrapperClassName = "",
   itemClassName = "marcas-swiper-slide-wrapper-item floating",
   imageClassName = "marcas-swiper-slide-wrapper-item-img",
-  getMarcaLink,
+  getMarcaLink = (marca) =>
+    `/produtos-participantes/?marca=${encodeURIComponent(marca.marca.toLowerCase())}`,
 }) => {
   const swiperId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const {
@@ -86,18 +87,18 @@ export const MarcasSwiper = ({
                           .join(" ")}
                       >
                         {getMarcaLink ? (
-                          <Link to={getMarcaLink(marca)}>
+                          <Link to={getMarcaLink(marca)} className="block w-full h-full">
                             <img
                               src={marca.img}
                               alt={marca.marca}
-                              className={`${imageClassName} animation-delay-${animIndex}`}
+                              className={imageClassName}
                             />
                           </Link>
                         ) : (
                           <img
                             src={marca.img}
                             alt={marca.marca}
-                            className={`${imageClassName} animation-delay-${animIndex}`}
+                            className={imageClassName}
                           />
                         )}
                       </div>

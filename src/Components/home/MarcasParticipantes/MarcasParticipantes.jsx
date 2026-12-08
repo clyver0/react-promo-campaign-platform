@@ -40,7 +40,11 @@ export const MarcasParticipantes = () => {
             acumulados.*
           </h3>
 
-          <MarcasSwiper />
+          <MarcasSwiper
+            getMarcaLink={(marca) =>
+              `/produtos-participantes/?marca=${encodeURIComponent(marca.marca.toLowerCase())}`
+            }
+          />
           {/* {isMobile ? <MarcasSwiper /> : <MarcasList />} */}
         </div>
       </div>

@@ -286,11 +286,11 @@
     @apply flex flex-wrap justify-center items-center !w-full gap-4 md:gap-6 ;
   }
   .marcas-swiper-slide-wrapper-item {
-    @apply transition-all  h-auto w-16 md:w-24  rounded-full aspect-square bg-pri bg-cover bg-center overflow-hidden outline-sec-highlight outline-3;
+    @apply relative overflow-clip transition-all h-auto w-16 md:w-24 rounded-full aspect-square bg-pri bg-cover bg-center outline-sec-highlight outline-3 hover:scale-105 hover:brightness-125 hover:cursor-pointer;
   }
 
   .marcas-swiper-slide-wrapper-item-img {
-    @apply object-contain w-64 aspect-square bg-white  overflow-hidden bg-cover object-cover bg-center ;
+    @apply object-contain w-full h-full aspect-square bg-white overflow-hidden bg-cover object-cover bg-center;
   }
 
   .marcas-swiper-img {
@@ -334,8 +334,12 @@
     @apply font-bold text-sec-700;
   }
 
+  .marcas-swiper-item-imp {
+    @apply relative overflow-clip transition-all h-auto w-20 md:w-24 xl:w-30 2xl:w-36 rounded-full aspect-square bg-sec hover:scale-105 hover:brightness-125 hover:cursor-pointer;
+  }
+
   .img-imp {
-    @apply object-contain w-20 md:w-24 xl:w-30 2xl:w-36 rounded-full bg-sec;
+    @apply object-contain w-full h-full rounded-full bg-sec;
   }
 
   /* Video  */
@@ -366,7 +370,9 @@
   .button-primary-solid::after,
   .button-primary-outline::after,
   .button-secondary-solid::after,
-  .button-secondary-outline::after {
+  .button-secondary-outline::after,
+  .marcas-swiper-slide-wrapper-item::after,
+  .marcas-swiper-item-imp::after {
     content: "";
     @apply pointer-events-none absolute inset-0 rounded-[inherit] -translate-x-[120%] transition-transform duration-700 ease-out motion-reduce:hidden;
     background: linear-gradient(115deg, transparent 30%, rgb(255 248 197 / 0.35) 50%, transparent 70%);
@@ -375,7 +381,9 @@
   .button-primary-solid:not(:disabled):hover::after,
   .button-primary-outline:not(:disabled):hover::after,
   .button-secondary-solid:not(:disabled):hover::after,
-  .button-secondary-outline:not(:disabled):hover::after {
+  .button-secondary-outline:not(:disabled):hover::after,
+  .marcas-swiper-slide-wrapper-item:hover::after,
+  .marcas-swiper-item-imp:hover::after {
     @apply translate-x-[120%];
   }
 

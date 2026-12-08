@@ -41,10 +41,10 @@ export const ProdutosAceleradores = () => {
         <MarcasSwiper
           params={{ acelerador: true }}
           slideWrapperClassName="marcas-swiper-slide-wrapper swiper-swiper-div-marcas"
-          itemClassName=""
-          imageClassName="marcas-swiper-img img-imp floating"
+          itemClassName="marcas-swiper-item-imp floating"
+          imageClassName="img-imp"
           getMarcaLink={(marca) =>
-            `/produtos-participantes/?marca=${marca.marca.toLowerCase()}`
+            `/produtos-participantes/?marca=${encodeURIComponent(marca.marca.toLowerCase())}&aceleradores=true`
           }
         />
 
