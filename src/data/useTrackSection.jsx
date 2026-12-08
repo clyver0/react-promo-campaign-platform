@@ -1,11 +1,13 @@
 import { useInView } from "react-intersection-observer";
-import { useContext, useEffect, useCallback } from "react";
+import { useContext, useEffect, useCallback, useRef } from "react";
 import { AppContext, activeLinks } from "./AppContext";
 import { useLocation } from "react-router-dom";
 
 export const useTrackSection = () => {
   const { setBgPrimaryTop, setBgPrimaryBottom } = useContext(AppContext);
   const location = useLocation();
+  const prevTopInView = useRef(false);
+  const prevBottomInView = useRef(false);
 
   const linkIsPrimary = activeLinks.includes(location.pathname);
 
@@ -21,12 +23,18 @@ export const useTrackSection = () => {
 
   useEffect(() => {
     if (linkIsPrimary) return;
-    setBgPrimaryTop(top.inView);
+    if (top.inView || prevTopInView.current) {
+      setBgPrimaryTop(top.inView);
+    }
+    prevTopInView.current = top.inView;
   }, [top.inView, linkIsPrimary, setBgPrimaryTop]);
 
   useEffect(() => {
     if (linkIsPrimary) return;
-    setBgPrimaryBottom(bottom.inView);
+    if (bottom.inView || prevBottomInView.current) {
+      setBgPrimaryBottom(bottom.inView);
+    }
+    prevBottomInView.current = bottom.inView;
   }, [bottom.inView, linkIsPrimary, setBgPrimaryBottom]);
 
   const ref = useCallback((el) => {
