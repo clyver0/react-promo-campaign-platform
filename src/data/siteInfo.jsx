@@ -44,6 +44,11 @@ export const useSiteInfo = () => {
   };
 
   const whatsappNumber = campaignData?.wpp_atendimento;
+  const whatsappDigits = whatsappNumber?.replace(/\D/g, "") || "";
+  const whatsappFullNumber =
+    whatsappDigits && !whatsappDigits.startsWith("55")
+      ? `55${whatsappDigits}`
+      : whatsappDigits;
   const videoFormatted = videoLinktoEmbed(campaignData?.link_video);
   const campaignNameFormatted = campaignData?.nome_campanha?.trim() || "";
   const rcFormatted = isLink(campaignData?.rede_rc);
@@ -57,8 +62,8 @@ export const useSiteInfo = () => {
     sac: {
       email: campaignData?.email_sac,
       whatsapp: whatsappNumber,
-      whatsappLink: whatsappNumber
-        ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(`Olá, gostaria de saber mais sobre a promoção ${campaignNameFormatted}`)}`
+      whatsappLink: whatsappFullNumber
+        ? `https://wa.me/${whatsappFullNumber}?text=${encodeURIComponent(`Olá, gostaria de saber mais sobre a promoção ${campaignNameFormatted}`)}`
         : null,
     },
     video: videoFormatted,
