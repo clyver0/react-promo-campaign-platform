@@ -36,7 +36,7 @@ export const SwalModal = async ({
     >
       <Container
         secondary={secondary}
-        className={` !max-w-lg  ${secondary ? "text-sec-text bg-sec-main" : "bg-pri-main drop-shadow-lg text-pri-text"}  ${containerClass}`}
+        className={` !max-w-lg  ${secondary ? "text-sec-text bg-pri-main" : "bg-pri-main drop-shadow-lg text-pri-text"}  ${containerClass}`}
       >
         {icon && <IoCheckmarkDoneCircleSharp className={`text-6xl ${iconClass}`} />}
         {children}
