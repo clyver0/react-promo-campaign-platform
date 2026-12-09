@@ -45,6 +45,7 @@ export const BalaoPremiado = ({ handleGamificacao, chances, isLoading }) => {
   );
 
   const [selectedId, setSelectedId] = useState(null);
+  const [hoveredId, setHoveredId] = useState(null);
   const [loading, setLoading] = useState(false);
   const [shuffling, setShuffling] = useState(false);
 
@@ -84,11 +85,13 @@ export const BalaoPremiado = ({ handleGamificacao, chances, isLoading }) => {
     setShuffling(false);
   }
 
-  async function selecionarReceita(receita) {
+  async function selecionarReceita(receita, event) {
     if (jogoBloqueado) {
       return;
     }
 
+    event?.currentTarget?.blur();
+    setHoveredId(null);
     setSelectedId(receita.id);
     setLoading(true);
 
@@ -162,8 +165,6 @@ export const BalaoPremiado = ({ handleGamificacao, chances, isLoading }) => {
             data.premio !== null &&
             data.premio !== undefined;
 
-          if (!premioGanho) return;
-
           popup.style.cursor = "pointer";
 
           popup.addEventListener("click", (event) => {
@@ -174,19 +175,24 @@ export const BalaoPremiado = ({ handleGamificacao, chances, isLoading }) => {
               return;
             }
 
-            window.open(LINK_PREMIO, "_blank", "noopener,noreferrer");
+            if (premioGanho) {
+              window.open(LINK_PREMIO, "_blank", "noopener,noreferrer");
+            }
+
             Swal.close();
           });
         },
       });
 
-      await executarShuffle();
-
       setSelectedId(null);
+      setHoveredId(null);
+
+      await executarShuffle();
     } catch (error) {
       console.error(error);
 
       setSelectedId(null);
+      setHoveredId(null);
       setShuffling(false);
     } finally {
       setLoading(false);
@@ -216,6 +222,7 @@ export const BalaoPremiado = ({ handleGamificacao, chances, isLoading }) => {
       >
         {receitasVisiveis.map((receita) => {
           const selected = selectedId === receita.id;
+          const hovered = !jogoBloqueado && hoveredId === receita.id;
 
           return (
             <motion.button
@@ -230,16 +237,9 @@ export const BalaoPremiado = ({ handleGamificacao, chances, isLoading }) => {
                 },
               }}
               animate={{
-                scale: selected ? 1.08 : 1,
+                scale: selected ? 1.08 : hovered ? 1.1 : 1,
+                rotate: hovered ? 4 : 0,
               }}
-              whileHover={
-                !jogoBloqueado
-                  ? {
-                      scale: 1.1,
-                      rotate: 4,
-                    }
-                  : undefined
-              }
               whileTap={
                 !jogoBloqueado
                   ? {
@@ -247,8 +247,16 @@ export const BalaoPremiado = ({ handleGamificacao, chances, isLoading }) => {
                     }
                   : undefined
               }
+              onPointerEnter={(event) => {
+                if (!jogoBloqueado && event.pointerType !== "touch") {
+                  setHoveredId(receita.id);
+                }
+              }}
+              onPointerLeave={() => {
+                setHoveredId((prev) => (prev === receita.id ? null : prev));
+              }}
               className={` box-card relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-[24px] border-[2.5px] border-white/50 bg-white p-1.5 shadow-[0px_0px_27.6px_#FFEE9D] outline-none transition-[border-color,box-shadow,filter] duration-300 disabled:cursor-not-allowed md:w-1/4 md:max-w-[260px] ${chances <= 0 ? "grayscale" : "hover:brightness-110"} `}
-              onClick={() => selecionarReceita(receita)}
+              onClick={(event) => selecionarReceita(receita, event)}
             >
          
               {/* Brilho superior do quadro */}
