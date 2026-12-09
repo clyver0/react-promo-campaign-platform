@@ -95,7 +95,11 @@ export const MinhasCompras = () => {
         )}
       </div>
 
-      <FeedbackModal />
+      <FeedbackModal
+        cuponsCount={cupons.length || Number(saldo.cupons_cadastrados || 0)}
+        jogadasCount={Number(saldo.jogadas || 0)}
+        isLoading={isLoading}
+      />
     </section>
   );
 };

@@ -492,11 +492,11 @@
   } */
 
   .header-navigation {
-    @apply flex  flex-col md:flex-row md:flex-wrap lg:flex-row  items-center justify-center w-fit md:w-full  max-w-5xl md:max-w-none p-2 md:p-0 gap-2 md:gap-2 lg:gap-4 xl:gap-4 2xl:gap-8 mt-2 md:mt-0;
+    @apply flex  flex-col md:flex-row md:flex-wrap lg:flex-row  items-center justify-center w-full md:w-full  max-w-5xl md:max-w-none p-2 md:p-0 gap-2 md:gap-2 lg:gap-4 xl:gap-4 2xl:gap-8 mt-2 md:mt-0;
   }
 
   .header-navigation-logged {
-    @apply relative z-0 flex flex-col md:flex-row w-full justify-center items-center p-4 py-4 px-6 pb-8 md:p-3  gap-0 text-center rounded-lg overflow-hidden transition-all duration-300 backdrop-blur-md -mt-4 md:pt-9 pt-10;
+    @apply relative z-0 flex flex-col md:flex-row w-full justify-center items-center p-4 py-4 px-6 pb-8 md:p-3  gap-0 text-center rounded-lg overflow-hidden transition-all duration-300 backdrop-blur-md -mt-4 md:pt-9 pt-14;
   }
 
   .header-navigation-logged-wrapper {
@@ -504,7 +504,7 @@
   }
 
   .header-navigation-btn {
-    @apply  md:text-xs lg:text-base  xl:text-lg  whitespace-pre-line;
+    @apply md:text-xs lg:text-base xl:text-lg whitespace-normal md:whitespace-pre-line;
   }
 
   .header-navigation-btn-logged {
@@ -852,27 +852,21 @@
     @apply text-sec-500  font-title;
   }
 
-  .meus-cupons-feedback-popup {
-    @apply !rounded-t-xl !rounded-b-xl !backdrop-blur-lg bg-pri !p-8 !flex !flex-col shadow-md;
-  }
-  .meus-cupons-feedback-close {
-    @apply hover:!scale-110 !transition-all;
-  }
-  .meus-cupons-feedback-a {
-    @apply flex flex-col gap-5 items-center justify-center text-sec-500 pb-2;
-  }
-  .meus-cupons-feedback-stars {
-    @apply flex flex-row;
-  }
-  .meus-cupons-feedback-star {
-    @apply w-8 h-auto;
-  }
-  .meus-cupons-feedback-star-middle {
-    @apply w-12 mb-2 h-auto;
+  /* Feedback Modal (mesma estrutura da modal de cadastro: 356px, #1c1565, padding 32) */
+  .container-main.feedback-modal-container {
+    @apply !max-w-xs w-full p-8 gap-6 ;
   }
 
-  .meus-cupons-feedback-h3 {
-    @apply font-bold text-2xl;
+  .feedback-modal-estrela {
+    @apply text-acc-500 text-7xl shrink-0;
+  }
+
+  .feedback-modal-titulo {
+    @apply m-0 text-acc-500 font-title text-2xl font-extrabold leading-[1.1] text-center uppercase;
+  }
+
+  .feedback-modal-texto {
+    @apply m-0 text-white font-paragraph text-base leading-snug text-center;
   }
 
   /*minhas-metas*/

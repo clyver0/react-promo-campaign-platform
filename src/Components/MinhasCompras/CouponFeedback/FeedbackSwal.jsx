@@ -1,45 +1,42 @@
-import withReactContent from "sweetalert2-react-content";
-import Swal from "sweetalert2";
 import { AiFillStar } from "react-icons/ai";
 import { Button } from "../../Button";
+import { SwalModal } from "../../SwalModal";
 
-export const showFeedbackSwal = (onClick) => {
-  const MySwal = withReactContent(Swal);
+const FEEDBACK_FORM_URL = "https://forms.cloud.microsoft/r/HqjNHut6KR";
 
-  MySwal.fire({
-    showConfirmButton: false,
+export const showFeedbackSwal = (onConfirm) => {
+  return SwalModal({
+    icon: false,
+    secondary: false,
     showCloseButton: true,
-    background: "transparent",
-    backdrop: "transparent",
-    customClass: {
-      popup: "meus-cupons-feedback-popup",
-      closeButton: "meus-cupons-feedback-close",
-    },
-
-    html: (
-      <a
-        href="https://forms.cloud.microsoft/r/HqjNHut6KR"
-        target="_blank"
-        className="meus-cupons-feedback-a"
-        onClick={onClick}
-      >
-        <div className="meus-cupons-feedback-stars">
-          <AiFillStar className="meus-cupons-feedback-star" />
-          <AiFillStar className="meus-cupons-feedback-star-middle" />
-          <AiFillStar className="meus-cupons-feedback-star" />
-        </div>
-
-        <h3 className="meus-cupons-feedback-h3">
+    allowOutsideClick: true,
+    allowEscapeKey: true,
+    containerClass: "feedback-modal-container",
+    children: (
+      <>
+        <AiFillStar className="feedback-modal-estrela" aria-hidden="true" />
+        <h2 className="feedback-modal-titulo">
           Avalie sua experiência na promoção!
-        </h3>
-
-        <p>
-          Seu feedback ajuda a melhorar a experiência.{" "}
-          <strong>Dura menos de 2 minutos!</strong>
+        </h2>
+        <p className="feedback-modal-texto">
+          Seu feedback vai nos ajudar a trazer uma experiência cada vez melhor!
+          Dura menos de 2 minutos!
         </p>
-
-        <Button icon={true} >AVALIAR</Button>
-      </a>
+      </>
+    ),
+    button: (
+      <Button
+        fill="solid"
+        color="secondary"
+        icon
+        className="w-full"
+        onClick={() => {
+          onConfirm?.();
+          window.open(FEEDBACK_FORM_URL, "_blank", "noopener,noreferrer");
+        }}
+      >
+        AVALIAR
+      </Button>
     ),
   });
 };
