@@ -16,8 +16,9 @@ import { Animation } from "../data/Animation";
 
 const LINK_HUB4PAY = "https://card.linkpremiocard.com/login"; // carteira digital usada em 2026
 
-// "Você ainda pode ganhar": vale-compras do baú (Figma desktop-sem); o back não tem rota para isso
-const PODE_GANHAR = [100, 300, 400, 500].map((v) => ({ topo: "vale-compras", valor: `R$${v}` }));
+// "Você ainda pode ganhar": vale-compras do baú (Figma desktop-sem); o back não tem rota para isso.
+// Sem R$400: o Figma tem, mas o baú não vai ter esse valor (Andrey, 09/12/2026).
+const PODE_GANHAR = [100, 300, 500].map((v) => ({ topo: "vale-compras", valor: `R$${v}` }));
 
 // premio_categoria (banco da campanha)
 const CATEGORIAS = { 1: "Casa", 2: "Carro", 3: "Motocicleta", 4: "Smartphone", 5: "Videogame", 6: "TV" };
