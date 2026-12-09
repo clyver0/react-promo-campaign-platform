@@ -1,10 +1,11 @@
-import { useDeferredValue, useEffect, useMemo, useState } from "react";
+import { useCallback, useDeferredValue, useEffect, useMemo, useState } from "react";
 import { MotionConfig, motion } from "motion/react";
 import { FaChevronDown, FaMagnifyingGlass, FaCheck } from "react-icons/fa6";
 import { Link, useSearchParams } from "react-router-dom";
 import { useProducts } from "../Components/Produtos-Participantes/useProducts";
 import { filterProducts } from "../Components/Produtos-Participantes/filterProducts";
 import { CardProduto } from "../Components/Produtos-Participantes/CardProduto";
+import { ModalProduto } from "../Components/Produtos-Participantes/ModalProduto";
 import { Title } from "../Components/Title";
 import { Button } from "../Components/Button";
 import { Loading } from "../Components/Loading";
@@ -31,6 +32,8 @@ export const ProdutosParticipantes = () => {
   const [marca, setMarca] = useState(marcaParam);
   const [chancesDobro, setChancesDobro] = useState(dobroParam);
   const [qtdVisivel, setQtdVisivel] = useState(LOTE);
+  const [produtoSelecionado, setProdutoSelecionado] = useState(null);
+  const fecharModal = useCallback(() => setProdutoSelecionado(null), []);
 
   // Mantém os filtros em sincronia com a URL (link novo com a página já aberta, botão voltar/avançar)
   useEffect(() => {
@@ -171,6 +174,7 @@ export const ProdutosParticipantes = () => {
                     produto={item}
                     indice={i}
                     atrasoBase={atrasoInicial}
+                    onClick={setProdutoSelecionado}
                   />
                 ))}
               </ul>
@@ -203,6 +207,10 @@ export const ProdutosParticipantes = () => {
         </div>
 
         <VoltarAoTopo focarSeletor="#pp-busca" />
+        <ModalProduto
+          produto={produtoSelecionado}
+          onClose={fecharModal}
+        />
       </section>
     </MotionConfig>
   );

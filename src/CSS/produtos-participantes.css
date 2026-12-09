@@ -258,4 +258,49 @@
     /* min-h 72: "Ver mais" (1 linha) tem a mesma altura do botão de 2 linhas */
     @apply min-h-[72px] w-full px-4 py-[18px] text-lg leading-none whitespace-pre-line md:w-[356px] md:px-8;
   }
+
+  /* Modal de detalhe/zoom do produto */
+  .pp-modal-overlay {
+    @apply fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm;
+  }
+
+  .pp-modal-card {
+    @apply relative flex w-full max-w-md flex-col items-center gap-5 rounded-2xl bg-cont-bg-sec p-6 pt-10 shadow-cont-sec backdrop-blur-lg before:rounded-2xl before:bg-stroke-before;
+  }
+
+  .pp-modal-card.pp-card-acelerador {
+    @apply bg-alt-pink backdrop-blur-none;
+  }
+
+  .pp-modal-fechar {
+    @apply absolute top-3 right-3 z-10 flex size-9 cursor-pointer items-center justify-center rounded-full bg-white/15 text-2xl text-white transition-colors hover:bg-white/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acc-500;
+  }
+
+  .pp-modal-nome {
+    @apply w-full text-center font-title text-base uppercase leading-snug text-white md:text-lg;
+  }
+
+  .pp-modal-img-wrap {
+    @apply relative aspect-square w-full max-w-[320px] cursor-zoom-in overflow-hidden rounded-2xl bg-white;
+  }
+
+  .pp-modal-img-wrap.is-zoomed {
+    @apply cursor-zoom-out;
+  }
+
+  .pp-modal-img {
+    @apply h-full w-full object-contain transition-transform duration-200 ease-out motion-reduce:transition-none;
+  }
+
+  .pp-modal-zoom-badge {
+    @apply pointer-events-none absolute right-2.5 bottom-2.5 flex size-8 items-center justify-center rounded-full bg-pri-700/80 text-sm text-white shadow;
+  }
+
+  .pp-modal-ean {
+    @apply w-full break-all text-center font-paragraph text-sm text-white md:text-base;
+  }
+
+  .pp-modal-ean strong {
+    @apply font-bold;
+  }
 }
