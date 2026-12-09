@@ -39,7 +39,9 @@ export const PremiosCarrossel = ({ premios, rotulo }) => {
         key={porVez} // recria ao trocar desktop ↔ mobile (largura e quantidade por vez mudam)
         className="premios-swiper"
         style={{ width: largura }}
-        slidesPerView={porVez}
+        // Mesma conta da largura: com menos cards que `porVez`, dividir por `porVez` encolhe o slide (2 prêmios → 68 px)
+        // e o card de 152 px encavala no vizinho.
+        slidesPerView={visiveis}
         slidesPerGroup={1}
         spaceBetween={GAP}
         rewind
