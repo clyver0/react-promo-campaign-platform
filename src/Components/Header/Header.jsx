@@ -61,7 +61,7 @@ export const Header = () => {
         {isMobile && (
           <div
             className={`
-      overflow-hidden transition-all duration-300
+      overflow-hidden transition-all duration-300 w-full
       ${isOpen
                 ? "max-h-64 opacity-100 translate-y-0 pointer-events-auto"
                 : "max-h-0 opacity-0 -translate-y-4 pointer-events-none"
