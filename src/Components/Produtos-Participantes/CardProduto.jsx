@@ -12,7 +12,7 @@ const aoFalharImagem = (e) => {
 // gradiente #2E397E → #FF3FDC) a 2 px das bordas. Círculo e estrela no MESMO SVG: antes eram um <span> CSS + um SVG, e em
 // posições fracionárias o navegador encaixava cada um num pixel diferente (estrela ~0,4 px fora do centro).
 // Inline, sem requisição extra.
-const EstrelaSelo = () => {
+export const EstrelaSelo = () => {
   // id único por card (vários SVGs na página não podem repetir o mesmo id)
   const base = `pp-estrela-${useId().replace(/:/g, "")}`;
   const grad = `${base}-e`;
@@ -41,19 +41,41 @@ const EstrelaSelo = () => {
 };
 
 // memo: ao digitar na busca ou carregar o próximo lote, só os cards novos/alterados renderizam (a lista pode ter centenas).
-export const CardProduto = memo(function CardProduto({ produto, indice = 0, atrasoBase = 0 }) {
+export const CardProduto = memo(function CardProduto({
+  produto,
+  indice = 0,
+  atrasoBase = 0,
+  as: Tag = "li",
+  className = "",
+  onClick,
+}) {
   const { acelerador } = produto; // já calculado pelo adaptador (src/services/produtos.js)
   // O brilho do selo só toca depois que o card terminou de entrar (senão, na 1ª fileira, passava com o card ainda invisível)
   const [entrou, setEntrou] = useState(false);
 
+  const interativoProps = onClick
+    ? {
+        role: "button",
+        tabIndex: 0,
+        onClick: () => onClick(produto),
+        onKeyDown: (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            onClick(produto);
+          }
+        },
+      }
+    : {};
+
   return (
     // Entrada por CSS (keyframe pp-entra), não por motion: com milhares de cards, layout/whileInView/exit por card
     // (um observer e uma medição de layout cada) eram o que travava a página.
-    <li
-      className={`pp-card ${acelerador ? "pp-card-acelerador" : ""}`}
+    <Tag
+      className={`pp-card ${acelerador ? "pp-card-acelerador" : ""} ${onClick ? "cursor-pointer" : ""} ${className}`.trim()}
       // cascata por coluna (até 6), para a fileira entrar da esquerda para a direita
       style={{ animationDelay: `${atrasoBase + (indice % 6) * 0.04}s` }}
       onAnimationEnd={(e) => e.target === e.currentTarget && !entrou && setEntrou(true)}
+      {...interativoProps}
     >
       <div className="pp-card-texto">
         {acelerador && (
@@ -80,6 +102,6 @@ export const CardProduto = memo(function CardProduto({ produto, indice = 0, atra
       <p className="pp-card-ean">
         <strong>EAN:</strong> {produto.ean}
       </p>
-    </li>
+    </Tag>
   );
 });

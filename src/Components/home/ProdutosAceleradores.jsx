@@ -3,7 +3,7 @@ import { Title } from "../Title";
 import { Detalhe } from "./Detalhe";
 import { SectionFooter } from "../SectionFooter";
 import { useTrackSection } from "../../data/useTrackSection";
-import { MarcasSwiper } from "./MarcasParticipantes/MarcasSwiper";
+import { ProdutosAceleradoresSwiper } from "./ProdutosAceleradoresSwiper";
 
 export const ProdutosAceleradores = () => {
   const { ref } = useTrackSection();
@@ -38,17 +38,9 @@ export const ProdutosAceleradores = () => {
           <span className="text-highlight-imp">o dobro de chances!</span>{" "}
         </h3>
 
-        <MarcasSwiper
-          params={{ acelerador: true }}
-          slideWrapperClassName="marcas-swiper-slide-wrapper swiper-swiper-div-marcas"
-          itemClassName="marcas-swiper-item-imp floating"
-          imageClassName="img-imp"
-          getMarcaLink={(marca) =>
-            `/produtos-participantes/?marca=${encodeURIComponent(marca.marca.toLowerCase())}&aceleradores=true`
-          }
-        />
+        <ProdutosAceleradoresSwiper limite={50} />
 
-        <div className="text-wrapper-imp-button  ">
+        <div className="text-wrapper-imp-button  flex w-full flex-col-reverse md:flex-row ">
           <Button
             link="/produtos-participantes/"
             color="secondary"
@@ -59,7 +51,7 @@ export const ProdutosAceleradores = () => {
           </Button>
 
           <Button
-            link="/produtos-participantes/?acelerador=true"
+            link="/produtos-participantes/?aceleradores=true"
             color="secondary"
             icon={true}
           >

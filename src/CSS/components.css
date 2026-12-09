@@ -342,6 +342,35 @@
     @apply object-contain w-full h-full rounded-full bg-sec;
   }
 
+  .imp-swiper-div {
+    @apply !max-w-7xl;
+  }
+
+  .imp-produtos-swiper {
+    @apply !overflow-visible py-3;
+  }
+
+  .imp-produtos-grid {
+    @apply flex flex-wrap justify-center items-stretch w-full gap-3 md:gap-4;
+  }
+
+  .imp-produto-item {
+    @apply w-[calc((100%-0.75rem)/2)] md:w-[calc((100%-2rem)/3)] lg:w-[calc((100%-5rem)/6)];
+  }
+
+  .imp-produto-link {
+    @apply block h-full w-full transition-opacity;
+  }
+
+  .pp-card.imp-produto-card {
+    @apply w-full md:w-full h-full justify-between p-3 gap-2.5 cursor-pointer;
+    animation: none;
+  }
+
+  .imp-produto-card .pp-card-img {
+    @apply w-full max-w-[112px] md:max-w-[128px] lg:max-w-[120px] xl:max-w-[136px];
+  }
+
   /* Video  */
 
   .video-iframe {

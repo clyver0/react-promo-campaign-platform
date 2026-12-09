@@ -58,6 +58,57 @@ export const adaptarProdutos =(resposta) => {
     });
 };
 
+const compararTexto = (a, b) => a.localeCompare(b, "pt-BR", { sensitivity: "base" });
+
+// Seleciona até `limite` produtos impulsionadores (acelerador + com imagem), intercalando por marca em ordem
+// alfabética (round-robin) e ordenando os produtos de cada marca alfabeticamente, sem nunca repetir a mesma marca
+// em sequência.
+export const selecionarProdutosImpulsionadores = (produtos, limite = 50) => {
+  const lista = Array.isArray(produtos) ? produtos : [];
+  const porMarca = new Map();
+
+  for (const item of lista) {
+    if (!item?.acelerador || !item?.img || !item?.marca) continue;
+    const chave = chaveMarca(item.marca);
+    if (!chave) continue;
+
+    let grupo = porMarca.get(chave);
+    if (!grupo) {
+      grupo = { chave, marca: item.marca, itens: [] };
+      porMarca.set(chave, grupo);
+    }
+    grupo.itens.push(item);
+  }
+
+  const gruposPorMarca = [...porMarca.values()].sort((a, b) => compararTexto(a.marca, b.marca));
+  for (const grupo of gruposPorMarca) {
+    grupo.itens.sort((a, b) => compararTexto(a.produto, b.produto));
+  }
+
+  const resultado = [];
+  let ultimaChave = null;
+  let rodada = 0;
+
+  while (resultado.length < limite) {
+    let adicionouNaRodada = false;
+
+    for (const grupo of gruposPorMarca) {
+      if (resultado.length >= limite) break;
+      if (rodada >= grupo.itens.length) continue;
+      if (grupo.chave === ultimaChave) return resultado;
+
+      resultado.push(grupo.itens[rodada]);
+      ultimaChave = grupo.chave;
+      adicionouNaRodada = true;
+    }
+
+    if (!adicionouNaRodada) break;
+    rodada += 1;
+  }
+
+  return resultado;
+};
+
 // Busca os produtos. Em erro PROPAGA o erro (a página mostra a falha com "tentar de novo", em vez de uma lista vazia
 // que parece "sem resultados").
 export const buscarProdutos = async () => {
