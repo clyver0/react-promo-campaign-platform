@@ -1,6 +1,6 @@
 import { Button } from "./Button";
 import { Logo } from "./Logo";
-import { FaWhatsapp } from "react-icons/fa6";
+import { FaWhatsapp, FaGithub } from "react-icons/fa6";
 import { ModalPDF } from "./ModalPDF";
 import { useState, useEffect } from "react";
 import { useSiteInfo } from "../data/siteInfo.jsx";
@@ -127,29 +127,16 @@ export const Footer = () => {
             </div>
 
             <div className="footer-logo">
-              <p>Reprodução e Realização</p>
+              <p>Realização</p>
 
               <a
-                href="https://apas.com.br/"
+                href="https://github.com/clyver0/"
                 target="_blank"
                 rel="noreferrer"
+                className="flex items-center gap-2 text-white font-bold text-base hover:opacity-80 transition"
               >
-                <Logo primary alt="Logo" />
-              </a>
-            </div>
-
-            <div className="footer-logo">
-              <p>Administração e Realização</p>
-
-              <a
-                href={rcSite}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <img
-                  src="/images/base/logo-rc-trade-mkt.png"
-                  alt="Logo Rodapé"
-                />
+                <FaGithub className="text-3xl shrink-0" />
+                <span>Leonardo Florencio</span>
               </a>
             </div>
           </div>
