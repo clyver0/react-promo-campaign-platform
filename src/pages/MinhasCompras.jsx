@@ -37,7 +37,7 @@ export const MinhasCompras = () => {
 
   return (
     <section className="main-internas">
-      <BannerIndustria />
+      {/* <BannerIndustria /> */}
 
       <Title
         titleImg="/images/titles/minhas-compras.webp"

@@ -87,7 +87,7 @@ export const ProdutosParticipantes = () => {
           className="title-produtos-participantes"
         />
 
-        <BannerIndustria/>
+        {/* <BannerIndustria/> */}
 
         <div className="pp-conteudo">
           {/* Mesma animação do título (Animation), em cascata: título → texto → filtros → cards → rodapé */}
