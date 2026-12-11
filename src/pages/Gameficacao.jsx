@@ -32,6 +32,8 @@ export const Gameficacao = () => {
 
     onSuccess: (data) => {
       queryClient.setQueryData(["game"], Number(data.chances_disponiveis));
+      queryClient.invalidateQueries({ queryKey: ["awards"] });
+      queryClient.invalidateQueries({ queryKey: ["coupons"] });
     },
 
     onError: (error) => {

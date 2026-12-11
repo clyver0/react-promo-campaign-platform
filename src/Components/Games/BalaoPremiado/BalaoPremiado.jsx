@@ -149,14 +149,15 @@ export const BalaoPremiado = ({ handleGamificacao, chances, isLoading }) => {
 
         html: `
           <img
-            class="mx-auto block w-full max-w-lg max-h-[85vh] object-contain cursor-pointer"
-            src="data:image/webp;base64,${data.modal}"
+            class="mx-auto block w-auto max-w-[90vw] sm:max-w-md max-h-[85vh] object-contain cursor-pointer rounded-2xl"
+            src="data:image/png;base64,${data.modal}"
             alt=""
           />
         `,
 
         customClass: {
-          popup: "bg-transparent! backdrop-blur-none! w-full! max-w-lg! p-0!",
+          popup: "bg-transparent! backdrop-blur-none! shadow-none! w-auto! max-w-[92vw]! p-0!",
+          closeButton: "!top-2 !right-2 !w-10 !h-10 !rounded-full !bg-black/55 hover:!bg-black/80 !text-white !text-2xl !flex !items-center !justify-center !transition",
         },
 
         didOpen: (popup) => {
