@@ -63,8 +63,8 @@ Componentes React
 
 ```bash
 # 1. Clone o repositório
-git clone <url-do-seu-repositorio>
-cd portfolio-mc-27
+git clone https://github.com/clyver0/react-promo-campaign-platform.git
+cd react-promo-campaign-platform
 
 # 2. Instale as dependências
 npm install
