@@ -1,6 +1,6 @@
 # Promoção Marcas Campeãs — Frontend React (Versão Portfólio)
 
-> **Live Demo:** _[Adicione aqui o link da Vercel após o deploy]_  
+> **Live Demo:** https://react-promo-campaign-platform.vercel.app/  
 > **Modo Portfólio Interativo:** esta versão pública funciona **100% no navegador sem banco de dados externo**, mantendo intacta toda a arquitetura real de integração **REST + Axios + TanStack React Query**.
 
 ---
