@@ -52,7 +52,7 @@ export const MinhasMetas = () => {
                 <p className="w-full px-4 py-6 md:px-8 md:py-4 text-center text-lg border-b-3 border-acc-700">
                   Faltam{" "}
                   <span className="text-alt-blue text-2xl">
-                    R${100 - (saldo.saldo ?? 0)}
+                    R${Math.max(0, 100 - (saldo.saldo ?? 0)).toFixed(2)}
                   </span>{" "}
                   para você liberar
                 </p>
