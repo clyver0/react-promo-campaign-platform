@@ -56,6 +56,9 @@ export const useSiteInfo = () => {
   const faceFormatted = isLink(campaignData?.rede_facebook);
   const ytFormatted = isLink(campaignData?.rede_youtube);
 
+  const isDemoMode = import.meta.env.VITE_DEMO_MODE === "true";
+  const baseArquivos = isDemoMode ? "/arquivos" : `https://${url}/public/arquivos`;
+
   return {
     campaignName: campaignNameFormatted,
     rcSite: rcFormatted,
@@ -68,10 +71,10 @@ export const useSiteInfo = () => {
     },
     video: videoFormatted,
     clientWebsite: campaignData?.site_cliente,
-    politica: `https://${url}/public/arquivos/politica-de-privacidade.pdf`,
+    politica: `${baseArquivos}/politica-de-privacidade.pdf`,
     regulamento: {
-      sorteio: `https://${url}/public/arquivos/regulamento-sorteio.pdf`,
-      valeBrinde: `https://${url}/public/arquivos/regulamento-vale-brinde.pdf`,
+      sorteio: `${baseArquivos}/regulamento-sorteio.pdf`,
+      valeBrinde: `${baseArquivos}/regulamento-vale-brinde.pdf`,
     },
     socialLinks: [
       campaignData?.rede_instagram && {
