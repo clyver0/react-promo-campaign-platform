@@ -13,6 +13,13 @@ import Container from "../Container.jsx";
 export const CupomForm = () => {
   const [chaveAcesso, setChaveAcesso] = useState("");
   const queryClient = useQueryClient();
+  const isDemoMode = import.meta.env.VITE_DEMO_MODE === "true";
+
+  const preencherChaveDemo = () => {
+    const sufixo = String(Math.floor(100000000 + Math.random() * 899999999));
+    const chave44 = `352612123456780001996500100${sufixo}${sufixo.slice(0, 8)}`;
+    setChaveAcesso(masks["chaveAcesso"](chave44));
+  };
 
   const createCouponMutation = useMutation({
     mutationFn: (codigo) => api.post("/coupon", { codigo }),
@@ -104,7 +111,7 @@ export const CupomForm = () => {
           Digite a chave de acesso em seu cupom
         </p>
 
-        <div className="w-full">
+        <div className="w-full flex flex-col gap-3">
           <Input
             name="chaveAcesso"
             type="text"
@@ -116,6 +123,23 @@ export const CupomForm = () => {
             value={chaveAcesso}
             disabled={createCouponMutation.isPending}
           />
+
+          {isDemoMode && (
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-2 rounded-lg border border-dashed border-pri-highlight/50 bg-pri-highlight/10 px-4 py-3 text-center sm:text-left">
+              <span className="text-sm text-pri-text">
+                <strong>Modo Demo:</strong> gere uma chave válida de 44 dígitos
+                para testar o cadastro de cupom.
+              </span>
+              <button
+                type="button"
+                onClick={preencherChaveDemo}
+                disabled={createCouponMutation.isPending}
+                className="shrink-0 cursor-pointer rounded-md bg-pri-highlight px-3 py-1.5 text-xs font-bold text-black transition hover:opacity-90 disabled:opacity-50"
+              >
+                Preencher chave demo
+              </button>
+            </div>
+          )}
         </div>
 
         <Button
