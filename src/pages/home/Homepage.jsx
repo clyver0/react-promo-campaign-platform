@@ -16,10 +16,8 @@ export const Homepage = () => {
   const [data, setData] = useState([]);
   const { video: siteVideo } = useSiteInfo();
   const { isMobile } = useIsMobile(768);
-  const hostname = window.location.hostname;
-  const isLocal = hostname.includes("localhost");
-  const isHml = hostname.includes("rcmkt");
-  const isPrd = !isLocal && !isHml;
+  const isDemoMode = import.meta.env.VITE_DEMO_MODE === "true";
+  const isPrd = !isDemoMode && !window.location.hostname.includes("localhost");
   // const isPrd = true;
 
   useEffect(() => {

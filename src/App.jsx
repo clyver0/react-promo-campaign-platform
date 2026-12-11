@@ -15,6 +15,7 @@ import api from "./services/api.js";
 import { Loading } from "./Components/Loading.jsx";
 import { GameProvider } from "./contexts/GameContext.jsx";
 import { activeLinks } from "./data/AppContext.jsx";
+import { DemoBanner } from "./Components/DemoBanner.jsx";
 
 function App() {
   const internalRoutes = routeLinks.filter(
@@ -24,12 +25,10 @@ function App() {
   const location = useLocation();
   const token = localStorage.getItem("token");
   // const token = true;
-  const pwdToken = "4102705";
+  const pwdToken = import.meta.env.VITE_CONSTRUCT_PWD || "";
+  const isDemoMode = import.meta.env.VITE_DEMO_MODE === "true";
   const [campaignReady, setCampaignReady] = useState(false);
   const [data, setData] = useState([]);
-  const isLocal = hostname.includes("localhost");
-  const isHml = hostname.includes("rcmkt");
-  const isPrd = !isLocal && !isHml;
 
 
   const isInternalPage = internalRoutes.some((route) =>
@@ -109,6 +108,8 @@ function App() {
       </div>
     );
   } else if (
+    !isDemoMode &&
+    pwdToken &&
     localStorage.getItem("pwd") !== pwdToken &&
     currentDate < dtInicioCampanha
   ) {
@@ -124,6 +125,7 @@ function App() {
     <>
       <AppProvider>
         <GameProvider endDate={dtFimCampanha}>
+          <DemoBanner />
           <Header />
           <div className="flex flex-col-reverse">
             <Footer />

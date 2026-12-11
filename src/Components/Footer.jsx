@@ -12,9 +12,17 @@ export const Footer = () => {
   const { sac, politica, regulamento, socialLinks, isLoading, campaignName, rcSite } = useSiteInfo();
 
   useEffect(() => {
+    if (import.meta.env.VITE_DEMO_MODE === "true") {
+      setTextoLegal(
+        "Versão de demonstração para portfólio. Os dados exibidos nesta aplicação são fictícios e simulados localmente no navegador."
+      );
+      return;
+    }
+
     fetch(`https://${url}/public/arquivos/textolegal.txt`)
       .then((res) => res.text())
-      .then(setTextoLegal);
+      .then(setTextoLegal)
+      .catch(() => setTextoLegal(""));
   }, []);
 
   if (isLoading) {

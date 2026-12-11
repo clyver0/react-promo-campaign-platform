@@ -4,6 +4,7 @@ import { form } from "../../config/forms/formInformeDocumento";
 import api from "../../services/api";
 import { Form } from "../Form/Form";
 import { Title } from "../Title";
+import { DEMO_TOKEN } from "../../mocks/demoData";
 
 export const InformeDocumento = ({ setUser = null }) => {
   const [formData, setFormData] = useState({});
@@ -50,7 +51,7 @@ export const InformeDocumento = ({ setUser = null }) => {
         className="title-entrar"
       />
 
-      <div className="items-center justify-center flex w-full">
+      <div className="items-center justify-center flex flex-col gap-4 w-full">
         {Object.keys(formData).length > 0 && (
           <Form
             label="Informe seu CPF com que realizou suas compras."
@@ -64,6 +65,19 @@ export const InformeDocumento = ({ setUser = null }) => {
               },
             ]}
           />
+        )}
+
+        {import.meta.env.VITE_DEMO_MODE === "true" && (
+          <button
+            type="button"
+            onClick={() => {
+              localStorage.setItem("token", DEMO_TOKEN);
+              window.location.href = "/minhas-compras/";
+            }}
+            className="cursor-pointer rounded-xl bg-amber-400 px-6 py-3 font-bold text-slate-950 shadow-md transition hover:bg-amber-300"
+          >
+            Entrar com conta Demo (1 clique)
+          </button>
         )}
       </div>
     </main>

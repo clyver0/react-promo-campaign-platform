@@ -1,22 +1,21 @@
 import axios from 'axios';
 import { triggerSwal } from '../functions/swal';
+import { demoAdapter } from '../mocks/demoAdapter';
 
-const token = localStorage.getItem('token');
-
-const hostname = window.location.hostname;
-
-const url =
-  hostname === 'localhost'
-    ? `http://${hostname}/`
-    : hostname.includes('rcmkt')
-      ? `https://api${hostname}/`
-      : `https://api.${hostname}/`;
+const isDemoMode = import.meta.env.VITE_DEMO_MODE === 'true';
+const url = import.meta.env.VITE_API_URL || 'http://localhost/';
 
 const api = axios.create({
   baseURL: url,
-  headers: {
-    Authorization: token ? token : '',
-  },
+  ...(isDemoMode ? { adapter: demoAdapter } : {}),
+});
+
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem('token');
+  if (token) {
+    config.headers.Authorization = token;
+  }
+  return config;
 });
 
 // Add a response interceptor
